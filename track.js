@@ -108,7 +108,7 @@
     const parts = url.pathname.split("/").filter(Boolean);
     const repo = parts.slice(0, 2).join("/");
     if (repo === "sintlab/sintbot") return url.pathname.includes("/docs/") ? "sintbot-docs" : "sintbot";
-    if (repo === "sintlab/sintbot-desktop") return "sintbot-desktop";
+    if (repo === "sint908/sintbot-desktop") return "sintbot-desktop";
     if (repo === "WaterTian/cc-bot") return "cc-bot";
     return parts[0] || "github";
   }

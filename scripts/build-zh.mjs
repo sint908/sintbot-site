@@ -34,7 +34,7 @@ for (const k of ["meta.title", "meta.description", "meta.ogAlt"]) {
 }
 // The desktop download link on the page is the one source for the app version and its URL.
 const pageSrc = readFileSync(join(root, "index.html"), "utf8");
-const dmgs = [...new Set(pageSrc.match(/https:\/\/github\.com\/sintlab\/sintbot-desktop\/releases\/latest\/download\/SintBot_\d+\.\d+\.\d+_aarch64\.dmg/g) || [])];
+const dmgs = [...new Set(pageSrc.match(/https:\/\/github\.com\/sint908\/sintbot-desktop\/releases\/latest\/download\/SintBot_\d+\.\d+\.\d+_aarch64\.dmg/g) || [])];
 if (dmgs.length !== 1) fail(`expected one desktop download URL in index.html, found ${dmgs.length}`);
 const DMG = dmgs[0];
 const DESKTOP = DMG.match(/SintBot_(\d+\.\d+\.\d+)_/)[1];
@@ -241,7 +241,7 @@ ${facts("en")}
 - [更新记录](${SITE}/zh/changelog/): 每个版本改了什么，由该版标签里的更新说明生成
 - [Full documentation](${SITE}/llms-full.txt): these facts, the FAQ and all guide pages as Markdown, in English and Chinese
 - [SintBot on GitHub](https://github.com/sintlab/sintbot): code and documentation for SintBot
-- [SintBot for macOS on GitHub](https://github.com/sintlab/sintbot-desktop): the desktop app; releases carry the signed and notarized disk image
+- [SintBot for macOS on GitHub](https://github.com/sint908/sintbot-desktop): the desktop app; releases carry the signed and notarized disk image
 - [sintbot on npm](https://www.npmjs.com/package/sintbot): exact version ${VERSION}; use the isolated installer and versioned guide on the website
 - [SintLab](https://sintlab.com/): the author and publisher of SintBot
 - [Terms of Service](${SITE}/terms.html): licensing and acceptable use

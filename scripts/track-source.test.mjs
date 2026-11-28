@@ -6,7 +6,7 @@ const script=readFileSync(new URL('../track.js',import.meta.url),'utf8');
 function run({url='https://sintbot.com/',ref='',session=new Map(),disabled=false,blocked=false,now=10000000}={}){
  const calls=[],listeners={};
  const storage={getItem:k=>{if(blocked)throw Error('blocked');return session.get(k)||null},setItem:(k,v)=>{if(blocked)throw Error('blocked');session.set(k,v)},removeItem:k=>{if(blocked)throw Error('blocked');session.delete(k)}};
- class Element {closest(selector){return selector==='a[href]'?this:null}getAttribute(){return 'https://github.com/sintlab/sintbot-desktop/releases/latest/download/SintBot_0.1.2_aarch64.dmg'}matches(){return false}}
+ class Element {closest(selector){return selector==='a[href]'?this:null}getAttribute(){return 'https://github.com/sint908/sintbot-desktop/releases/latest/download/SintBot_0.1.2_aarch64.dmg'}matches(){return false}}
  const clock={now:()=>now};const context={URL,URLSearchParams,Element,Date:clock,location:new URL(url),sessionStorage:storage,localStorage:{getItem:()=>disabled?'1':null},window:{umami:{track:(name,data)=>calls.push({name,data})}},document:{documentElement:{lang:'en'},referrer:ref,visibilityState:'visible',getElementById:()=>null,addEventListener:(k,f)=>listeners[k]=f,querySelectorAll:()=>[]},setTimeout:()=>1,setInterval:()=>1,clearInterval:()=>{},addEventListener:()=>{}};
  vm.runInNewContext(script,context);
  return {calls,session,download:()=>listeners.click?.({target:new Element()}),advance:ms=>{now+=ms}};
