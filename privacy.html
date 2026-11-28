@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>Privacy Policy — SintBot</title>
+    <meta name="description" content="SintBot privacy policy: anonymous website analytics and local software settings. No site accounts or cross-site tracking." />
+    <meta name="theme-color" content="#e8e8e8" />
+<script>try{var th=localStorage.getItem("sintbot-theme");if(th!=="dark"&&th!=="light")th=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";document.documentElement.dataset.theme=th;if(th==="dark")document.querySelector('meta[name="theme-color"]').content="#0c0c0d"}catch(e){}</script>
+    <link rel="canonical" href="https://sintbot.com/privacy.html" />
+    <link rel="stylesheet" href="./styles.css?v=20261127ag" />
+    <link rel="preload" href="/assets/fonts/aspekta-vf.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="icon" type="image/svg+xml" href="./assets/favicon.svg" />
+    <style>
+      .doc {
+        max-width: 720px;
+        margin: 0 auto;
+        padding: clamp(36px, 7vw, 80px) var(--gut) clamp(60px, 9vw, 110px);
+      }
+      .doc__back {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        font-family: var(--f-mono);
+        font-size: 13px;
+        letter-spacing: 0.04em;
+        color: var(--bone-2);
+        margin-bottom: clamp(28px, 5vw, 48px);
+        transition: color 220ms var(--ease-out);
+      }
+      .doc__back:hover { color: var(--signal); }
+      .doc h1 {
+        font-family: var(--f-display);
+        font-weight: 500;
+        font-size: clamp(34px, 6vw, 58px);
+        line-height: 1.04;
+        letter-spacing: -0.03em;
+        margin: 0 0 10px;
+        color: var(--bone);
+      }
+      .doc__updated {
+        font-family: var(--f-mono);
+        font-size: 12px;
+        color: var(--muted);
+        margin: 0 0 clamp(28px, 5vw, 44px);
+      }
+      .doc h2 {
+        font-family: var(--f-display);
+        font-weight: 500;
+        font-size: clamp(20px, 2.6vw, 26px);
+        letter-spacing: -0.02em;
+        margin: clamp(30px, 5vw, 44px) 0 12px;
+        color: var(--signal);
+      }
+      .doc p, .doc li {
+        font-size: 15.5px;
+        line-height: 1.7;
+        color: var(--bone-2);
+      }
+      .doc ul { padding-left: 22px; margin: 0 0 14px; }
+      .doc li { margin-bottom: 8px; }
+      .doc a:not(.doc__back) {
+        color: var(--ink);
+        border-bottom: 1px solid currentColor;
+      }
+
+      /* 点击目标 ≥24px(守护进程的布局体检 1280/1000/430 三档都在报)。
+         ⚠ 用 padding-block 而不是 inline-block:行内元素的纵向 padding 撑大点击区却**不撑行高**
+         (正文行距 26.3px,撑到 25px 仍不与相邻行相交);inline-block 会让长链接整段不能折行,
+         窄屏必横向溢出 —— 正文里的链接和页脚里的不是一回事,不能照抄首页那条。 */
+      .doc a:not(.doc__back), .doc a.inline { padding-block: 2.5px; }
+      .doc__back { min-height: 24px; }
+      /* 行内代码是标识符,不许断在词中间(privacy 页上 cc-bot 曾被折成「cc-」+「bot」两行) */
+      .doc code { white-space: nowrap; }
+      .doc code {
+        background: color-mix(in srgb, currentColor 7%, transparent);
+        padding: 1px 3px;
+        border-radius: 2px;
+        font-size: 13px;
+      }
+      .doc__lang {
+        border-top: 1px solid var(--hair);
+        margin-top: clamp(40px, 7vw, 70px);
+        padding-top: clamp(36px, 6vw, 60px);
+      }
+      .doc__lang[lang="zh"] { line-height: 1.8; }
+      .doc__lang[lang="zh"] h2 { font-family: var(--f-display); font-weight: 500; }
+    </style>
+      <!-- Analytics: Umami (privacy-first, no cookies) + /track.js intent events; ?notrack=1 marks this browser as ours, ?notrack=0 undoes it -->
+    <script>try{var nt=new URLSearchParams(location.search).get("notrack");if(nt==="1")localStorage.setItem("umami.disabled","1");else if(nt==="0")localStorage.removeItem("umami.disabled")}catch(e){}</script>
+    <script defer src="https://cloud.umami.is/script.js" data-website-id="9ea8a003-6b41-41b9-9b1f-af5c0a22d845" data-domains="sintbot.com"></script>
+    <script defer src="/track.js"></script>
+<script defer src="/theme.js?v=20261127ag"></script>
+  </head>
+  <body>
+    <div class="grain" aria-hidden="true"></div>
+    <main class="doc">
+      <a class="doc__back" href="./index.html"><img src="/assets/favicon.svg" alt="" width="26" height="26" />← SintBot · sintbot.com</a>
+
+      <!-- English -->
+      <section lang="en">
+        <h1>Privacy Policy</h1>
+        <p class="doc__updated">Last updated: November 27, 2026</p>
+
+        <p>SintBot ("we", "us") operates the website <a href="https://sintbot.com">sintbot.com</a> and publishes two pieces of free software: <code>sintbot</code>, the self-hosted daemon, and <code>cc-bot</code>, the Claude Code plugin. This policy explains what little data the site touches, and what the software does and does not send. We keep it deliberately minimal.</p>
+
+        <h2>No accounts, no direct collection</h2>
+        <p>The website has no login, no account system, and no forms. We do not directly collect names, emails, or other personal information when you browse the site.</p>
+
+        <h2>Anonymous analytics</h2>
+        <p>We use <a href="https://umami.is" target="_blank" rel="noopener">Umami</a> for privacy-first, aggregate analytics. It sets no cookies, does not track you across sites, and does not collect personally identifiable information. We only see anonymous, aggregated stats: page views and referrers, which buttons and links are used (such as downloads, copy buttons and opened questions), how far pages are scrolled and how long they stay open. ChatGPT and DeepSeek referrals are recognized from a known source domain or UTM source label. We keep only that source label, its detection method and a timestamp in this tab’s session storage for up to 30 minutes, so subsequent guide, install and download events can be attributed to that source. This creates no visitor identifier and stores no full referring URL or query string. Closing the tab or opting out clears this attribution. Traffic without a source signal cannot reliably be attributed. Nothing you type is recorded. Add <code>?notrack=1</code> to any page address to stop counting your visits in this browser.</p>
+
+        <h2>Local storage</h2>
+        <p>Your browser's <code>localStorage</code> is used only to remember your language preference (English or Chinese) and whether you chose the light or the dark appearance. Nothing is sent to us.</p>
+
+        <h2>The cc-bot software</h2>
+        <p>The <code>cc-bot</code> software runs entirely on your own machine. It does not send your code, credentials, or data to us. It communicates only with the services you configure (such as your Slack or Lark workspace and the AI models you connect).</p>
+
+        <h2>The sintbot daemon</h2>
+        <p>The <code>sintbot</code> daemon runs on your own machines. We run no server for it and receive nothing from it: no telemetry, no usage data. Its records — sessions, run logs, usage counters — are written on the machine it runs on and stay there. What leaves that machine goes only to the services you set up: prompts, group messages and the files and command output the model reads go to the model provider you chose for that group (through the <code>claude</code> or <code>codex</code> command-line tools, whose own behavior is up to their providers); messages, files and cards go through your chat platform; quota and balance lookups for the console use the logins or keys already on the machine. Its local console page loads fonts from Google Fonts in the browser that opens it. Outgoing messages are redacted first, masking strings that look like secrets before they reach your workspace.</p>
+        <p>Your workspace provider and your chosen AI providers handle data under their own privacy policies. Which providers see your data is entirely determined by how you configure the daemon.</p>
+
+        <h2>The install script</h2>
+        <p>If you run <code>https://sintbot.com/install.sh</code>, it downloads packages from the npm registry (or the npmmirror mirror when the official one is unreachable) and, if you agree, Node.js through Homebrew. Those services handle the downloads under their own policies; the script sends nothing to us.</p>
+
+        <h2>The desktop pet</h2>
+        <p>The desktop pet mentioned on our site is in development and is not yet released or distributed. It collects nothing today. If and when it ships, this policy will be updated before it is made available.</p>
+
+        <h2>Contact</h2>
+        <p>Questions about privacy? Email <a href="mailto:support@sintbot.com">support@sintbot.com</a>.</p>
+      </section>
+
+      <!-- 中文 -->
+      <section class="doc__lang" lang="zh">
+        <h1>隐私政策</h1>
+        <p class="doc__updated">最后更新：2026 年 11 月 27 日</p>
+
+        <p>SintBot（「我们」）运营网站 <a href="https://sintbot.com">sintbot.com</a>，并发布两个免费软件：自托管守护进程 <code>sintbot</code> 与 Claude Code 插件 <code>cc-bot</code>。本政策说明本站接触到的极少量数据，以及这些软件会与不会发送什么。我们刻意把它做到最简。</p>
+
+        <h2>无账号、不直接收集</h2>
+        <p>本站没有登录、没有账号系统、没有表单。你浏览本站时，我们不会直接收集姓名、邮箱或其他个人信息。</p>
+
+        <h2>匿名统计</h2>
+        <p>我们使用 <a href="https://umami.is" target="_blank" rel="noopener">Umami</a> 做隐私优先的聚合统计。它不设 cookie、不跨站追踪、不收集可识别个人身份的信息。我们只看到匿名的聚合数据：页面浏览量和来源，哪些按钮和链接被使用（如下载、复制按钮、展开的问题），页面滚动到哪里、停留多久。来自 ChatGPT 和 DeepSeek 的访问通过已知来源域名或 UTM 来源标签识别；仅将来源标签、识别方式与时间戳保存在当前标签页的会话存储中，最多保留30分钟，用于关联后续指南阅读、安装与下载事件，不生成访客标识，不保存完整来源网址或查询参数。关闭标签页或退出统计后清除该归因；没有来源信号的访问无法可靠归因。不记录你输入的任何内容。在任一页面地址后加 <code>?notrack=1</code>，这个浏览器的访问就不再计入。</p>
+
+        <h2>本地存储</h2>
+        <p>浏览器的 <code>localStorage</code> 仅用于记住你的语言偏好（英文或中文）和你选的浅色或深色外观，不会向我们发送任何内容。</p>
+
+        <h2>cc-bot 软件</h2>
+        <p><code>cc-bot</code> 软件完全运行在你自己的机器上，不会把你的代码、凭证或数据传给我们。它只与你自己配置的服务通信（比如你的 Slack / 飞书 workspace 和你接入的 AI 模型）。</p>
+
+        <h2>sintbot 守护进程</h2>
+        <p><code>sintbot</code> 守护进程运行在你自己的机器上。我们没有为它运行任何服务器，也不从它接收任何东西：没有遥测、没有使用数据。它产生的记录——会话、运行日志、用量计数——写在它所运行的那台机器上并留在那里。会离开这台机器的只发往你自己设置的服务：每一轮的提示词、群消息以及模型读到的文件与命令输出，经 <code>claude</code> 或 <code>codex</code> 命令行发给你给这个群选的模型服务商（这两个命令行自身的行为由其提供方决定）；消息、文件与卡片经你的聊天平台收发；控制台查询额度与余额时，用的是这台机器上已有的登录态或 key。它的本地控制台页面会在打开它的浏览器里从 Google Fonts 加载字体。出站消息会先经过脱敏，把疑似密钥的字符串遮掉，再发进你的 workspace。</p>
+        <p>你的 workspace 服务商与你选用的 AI 服务商，按它们各自的隐私政策处理数据。哪些服务商会看到你的数据，完全由你如何配置这个守护进程决定。</p>
+
+        <h2>一键安装脚本</h2>
+        <p>如果你运行 <code>https://sintbot.com/install.sh</code>，它会从 npm 官方源（官方源连不上时从国内镜像 npmmirror）下载软件包，经你同意后还会通过 Homebrew 安装 Node.js。这些下载由相应服务按它们自己的政策处理；脚本不会向我们发送任何东西。</p>
+
+        <h2>桌宠</h2>
+        <p>本站提到的桌宠仍在研发中，尚未发布、也未对外分发，目前不收集任何数据。若将来上线，我们会在它对外提供之前先更新本政策。</p>
+
+        <h2>联系</h2>
+        <p>有隐私方面的问题？请写信至 <a href="mailto:support@sintbot.com">support@sintbot.com</a>。</p>
+      </section>
+    </main>
+  </body>
+</html>

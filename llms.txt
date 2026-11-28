@@ -1,0 +1,129 @@
+# SintBot
+
+> SintBot is a free, open-source personal AI agent on your own Mac. Message it in Slack, Feishu or WeCom and it works with Claude Code or Codex, alone or in a team channel.
+
+Generated from https://sintbot.com/ by scripts/build-zh.mjs — the same facts as the page. The full guides as Markdown: https://sintbot.com/llms-full.txt
+
+## Key facts
+
+- Cost: free and open source, with no paid tier and no SintBot account. The only costs are the model plans or API keys you choose.
+- License: PolyForm Shield 1.0.0 (https://polyformproject.org/licenses/shield/1.0.0).
+- Runs on: Macs with Apple silicon or Intel, macOS 12 or later; needs a Claude or ChatGPT account or a model API key, and setup installs Claude Code and Codex.
+- Chat platforms: Slack channels and direct messages, Feishu groups, WeCom groups and direct chats; or a local conversation in the app with no chat account.
+- Models: Claude through Claude Code, GPT through Codex; GLM, MiniMax, DeepSeek, Kimi and other services through compatible endpoints and your own API keys.
+- Install (recommended, desktop app 0.2.0): download https://github.com/sintlab/sintbot-desktop/releases/latest/download/SintBot_0.2.0_aarch64.dmg (Intel: https://github.com/sintlab/sintbot-desktop/releases/latest/download/SintBot_0.2.0_x64.dmg), move SintBot to Applications and open it. The app includes the SintBot service and Node.js.
+- Install (terminal, needs Node.js 22+): `curl -fsSL https://sintbot.com/install.sh | bash`, then follow https://sintbot.com/guide/install/#terminal
+- Current versions: service 1.5.4 (npm package `sintbot`), desktop app 0.2.0.
+- Updates: from the console, Settings → Software updates.
+- Data: projects, notes and settings are ordinary files on your Mac; chat platforms and model services need a network connection.
+- Author and publisher: SintLab.
+
+## Pages
+
+- [SintBot (English)](https://sintbot.com/): product workflow, chat platforms, Claude Code and Codex, model choices, visual collaboration and project management
+- [SintBot（中文）](https://sintbot.com/zh/): 同一页面的中文版
+- [Installation guide](https://sintbot.com/guide/install/): desktop app download, connecting Slack, Feishu or WeCom, the terminal alternative and the first task
+- [Usage guide](https://sintbot.com/guide/usage/): task briefs, model selection, project notes and daily workflows
+- Platform walkthroughs: [Slack](https://sintbot.com/guide/slack/), [Feishu](https://sintbot.com/guide/feishu/), [WeCom](https://sintbot.com/guide/wecom/)
+- [Run Claude Code or Codex from chat on your own Mac](https://sintbot.com/guide/claude-code-codex-chat/): how SintBot differs from cloud Slack integrations, what you need, limits and safety
+- [Use Claude Code with a DeepSeek, GLM, Kimi or MiniMax API key, from chat](https://sintbot.com/guide/claude-code-api-key/): no subscription needed; presets, setup from scratch, verification failures, limits
+- [Changelog](https://sintbot.com/changelog/): what changed in each release, generated from the release notes at the version's tag
+- [安装指南](https://sintbot.com/zh/guide/install/): 桌面版下载，连接 Slack、飞书、企业微信，终端安装与第一条任务
+- [使用说明](https://sintbot.com/zh/guide/usage/): 派活、模型、记忆与协作
+- 平台专题：[Slack](https://sintbot.com/zh/guide/slack/)、[飞书](https://sintbot.com/zh/guide/feishu/)、[企业微信](https://sintbot.com/zh/guide/wecom/)
+- [在飞书、企业微信或 Slack 里用本机的 Claude Code、Codex](https://sintbot.com/zh/guide/claude-code-codex-chat/): 与云端方案的区别、准备事项、边界与安全
+- [用国产模型 API Key 跑 Claude Code，在群里改代码](https://sintbot.com/zh/guide/claude-code-api-key/): 不需要 Claude 订阅；四家预设、从零开始、验证失败的原因、边界
+- [更新记录](https://sintbot.com/zh/changelog/): 每个版本改了什么，由该版标签里的更新说明生成
+- [Full documentation](https://sintbot.com/llms-full.txt): these facts, the FAQ and all guide pages as Markdown, in English and Chinese
+- [SintBot on GitHub](https://github.com/sintlab/sintbot): code and documentation for SintBot
+- [SintBot for macOS on GitHub](https://github.com/sintlab/sintbot-desktop): the desktop app; releases carry the signed and notarized disk image
+- [sintbot on npm](https://www.npmjs.com/package/sintbot): exact version 1.5.4; use the isolated installer and versioned guide on the website
+- [SintLab](https://sintlab.com/): the author and publisher of SintBot
+- [Terms of Service](https://sintbot.com/terms.html): licensing and acceptable use
+- [Privacy Policy](https://sintbot.com/privacy.html): what the site and the software do and do not send
+
+## FAQ
+
+### What is SintBot?
+
+A coding assistant that connects a project group to Claude Code or Codex on your own machine. Give it tasks in the group, choose the agent and model, and keep project files and saved notes together.
+
+### Which chat platforms can I use?
+
+SintBot connects to Slack channels and direct messages, Feishu groups and WeCom chats. Each conversation binds to a project, with progress and results returned in the conversation.
+
+### How do teams manage projects?
+
+Bind each group to its own project directory and configure its agent, model and permissions. Use the console to review group status, running tasks, queues and schedules.
+
+### Does everything work offline?
+
+No. SintBot and the project run on your machine, but the chat platform and configured model services require a network connection. Model requests follow the selected agent’s configuration and the service provider’s data policy.
+
+### What do I need to install it?
+
+A Mac with Apple silicon or Intel running macOS 12 or later, and a Claude or ChatGPT account or a model API key. The desktop app includes Node.js, and setup installs Claude Code and Codex for you. Local conversations need no chat account. Slack needs a workspace where you can install an app (a free one works); connecting Feishu needs a China team identity and phone confirmation. Terminal installation requires Node.js 22+.
+
+### Which models can SintBot use?
+
+Use Claude through Claude Code, GPT through Codex, or add DeepSeek, GLM, Kimi or MiniMax to Claude Code with your own API key: pick the preset, paste the key, then choose the model for each group. Other compatible services can use custom endpoints.
+
+### What stays when I switch models?
+
+Project files and saved shared notes remain. Switching starts a fresh conversation; record decisions and unfinished work in the project so the next agent can read them and continue.
+
+### Is SintBot free?
+
+Yes. SintBot is free and open source, with no paid tier and no SintBot account to create. It works through the Claude Code or Codex you already use, so the only costs are the model plans or API keys you choose. Projects, notes and settings stay as ordinary files on your Mac, and updates install from the console.
+
+## 中文
+
+> SintBot 是跑在你自己 Mac 上的免费开源个人 AI 助理：在飞书、企业微信或 Slack 里交代一句，本机的 Claude Code / Codex 就开工。一个人用或进项目群都行，模型可选 GPT、Claude、GLM、DeepSeek、MiniMax、Kimi，项目文件与共享记忆留在本机。
+
+## 要点
+
+- 费用：免费开源，没有付费版，不用注册 SintBot 账号。费用只来自你自己选的模型套餐或 API Key。
+- 许可：PolyForm Shield 1.0.0（https://polyformproject.org/licenses/shield/1.0.0）。
+- 运行环境：macOS 12 及以上的 Mac（M 芯片或 Intel 芯片）；需要一个 Claude 或 ChatGPT 账号，或一个模型 API Key，Claude Code 和 Codex 由接入页自动安装。
+- 聊天平台：飞书群、企业微信的群和单聊、Slack 的频道和私聊；也可以不接聊天平台，在 App 里本机对话。
+- 模型：通过 Claude Code 用 Claude，通过 Codex 用 GPT；GLM、MiniMax、DeepSeek、Kimi 等通过兼容端点和自己的 API Key 接入。
+- 安装（推荐，桌面版 0.2.0）：下载 https://github.com/sintlab/sintbot-desktop/releases/latest/download/SintBot_0.2.0_aarch64.dmg （Intel 芯片：https://github.com/sintlab/sintbot-desktop/releases/latest/download/SintBot_0.2.0_x64.dmg），把 SintBot 拖进「应用程序」后打开。App 自带 SintBot 服务和 Node.js。
+- 安装（终端，需要 Node.js 22 及以上）：`curl -fsSL https://sintbot.com/install.sh | bash`，后续步骤见 https://sintbot.com/zh/guide/install/#terminal
+- 当前版本：服务 1.5.4（npm 包 `sintbot`），桌面版 0.2.0。
+- 更新：在控制台「设置 → 软件更新」里完成。
+- 数据：项目、笔记和设置是你 Mac 上的普通文件；聊天平台和模型服务需要联网。
+- 作者和发布方：SintLab。
+
+## 常见问题
+
+### SintBot 是什么？
+
+把项目群连接到自己机器上的 Claude Code 或 Codex 的编码助手。在群里派活，按任务选择执行器与模型，让代码、素材和已保存的项目记忆留在同一个项目里。
+
+### 可以接入哪些聊天平台？
+
+SintBot 可接入飞书群、企业微信的群和单聊、Slack 的频道和私聊。每个群绑定自己的项目，任务进度和结果回到原来的对话里。
+
+### 多个项目如何管理？
+
+每个群绑定独立的项目目录，配置自己的执行器、模型和权限。在控制台查看各群状态、正在执行的任务、消息队列和定时安排。
+
+### 全部处理都在离线环境完成吗？
+
+不是。SintBot 和项目在本机运行，聊天平台及配置的模型服务仍需联网。模型请求遵循所选执行器的配置及服务商的数据政策。
+
+### 安装需要准备什么？
+
+桌面版需要 macOS 12 及以上的 Mac（M 芯片或 Intel 芯片均可），以及一个 Claude 或 ChatGPT 账号，或一个模型 API Key。App 自带 Node.js，Claude Code 和 Codex 由接入页自动安装。本机对话无需飞书身份；连接飞书时才需要中国版的企业或团队身份和手机扫码确认。终端安装需要 Node.js 22 及以上。
+
+### SintBot 可以使用哪些模型？
+
+通过 Claude Code 使用 Claude，通过 Codex 使用 GPT；也可在 Claude Code 中用自己的 API Key 接入 DeepSeek、GLM、Kimi、MiniMax：选好预设、填入 Key，再按群选型号。其他兼容服务可使用自定义端点。
+
+### 换模型之后，什么会保留？
+
+项目文件和已保存的共享笔记保留。切换会开启新对话；把决定和待办写进项目，下一位助手即可读取记录，接着推进。
+
+### SintBot 收费吗？
+
+不收费。SintBot 免费开源，没有付费版，也不用注册 SintBot 账号。它通过你已经在用的 Claude Code 或 Codex 工作，费用只来自你自己选的模型套餐或 API Key。项目、笔记和设置都是你 Mac 上的普通文件，更新在控制台里完成。

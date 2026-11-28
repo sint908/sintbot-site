@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>Terms of Service — SintBot</title>
+    <meta name="description" content="SintBot terms: distributed under PolyForm Shield 1.0.0 with a built-in core; cc-bot is MIT-licensed; both are provided as is." />
+    <meta name="theme-color" content="#e8e8e8" />
+<script>try{var th=localStorage.getItem("sintbot-theme");if(th!=="dark"&&th!=="light")th=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";document.documentElement.dataset.theme=th;if(th==="dark")document.querySelector('meta[name="theme-color"]').content="#0c0c0d"}catch(e){}</script>
+    <link rel="canonical" href="https://sintbot.com/terms.html" />
+    <link rel="stylesheet" href="./styles.css?v=20261127ag" />
+    <link rel="preload" href="/assets/fonts/aspekta-vf.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="icon" type="image/svg+xml" href="./assets/favicon.svg" />
+    <style>
+      .doc {
+        max-width: 720px;
+        margin: 0 auto;
+        padding: clamp(36px, 7vw, 80px) var(--gut) clamp(60px, 9vw, 110px);
+      }
+      .doc__back {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        font-family: var(--f-mono);
+        font-size: 13px;
+        letter-spacing: 0.04em;
+        color: var(--bone-2);
+        margin-bottom: clamp(28px, 5vw, 48px);
+        transition: color 220ms var(--ease-out);
+      }
+      .doc__back:hover { color: var(--signal); }
+      .doc h1 {
+        font-family: var(--f-display);
+        font-weight: 500;
+        font-size: clamp(34px, 6vw, 58px);
+        line-height: 1.04;
+        letter-spacing: -0.03em;
+        margin: 0 0 10px;
+        color: var(--bone);
+      }
+      .doc__updated {
+        font-family: var(--f-mono);
+        font-size: 12px;
+        color: var(--muted);
+        margin: 0 0 clamp(28px, 5vw, 44px);
+      }
+      .doc h2 {
+        font-family: var(--f-display);
+        font-weight: 500;
+        font-size: clamp(20px, 2.6vw, 26px);
+        letter-spacing: -0.02em;
+        margin: clamp(30px, 5vw, 44px) 0 12px;
+        color: var(--signal);
+      }
+      .doc p, .doc li {
+        font-size: 15.5px;
+        line-height: 1.7;
+        color: var(--bone-2);
+      }
+      .doc ul { padding-left: 22px; margin: 0 0 14px; }
+      .doc li { margin-bottom: 8px; }
+      .doc a:not(.doc__back) {
+        color: var(--ink);
+        border-bottom: 1px solid currentColor;
+      }
+
+      /* 点击目标 ≥24px(守护进程的布局体检 1280/1000/430 三档都在报)。
+         ⚠ 用 padding-block 而不是 inline-block:行内元素的纵向 padding 撑大点击区却**不撑行高**
+         (正文行距 26.3px,撑到 25px 仍不与相邻行相交);inline-block 会让长链接整段不能折行,
+         窄屏必横向溢出 —— 正文里的链接和页脚里的不是一回事,不能照抄首页那条。 */
+      .doc a:not(.doc__back), .doc a.inline { padding-block: 2.5px; }
+      .doc__back { min-height: 24px; }
+      /* 行内代码是标识符,不许断在词中间(privacy 页上 cc-bot 曾被折成「cc-」+「bot」两行) */
+      .doc code { white-space: nowrap; }
+      .doc code {
+        background: color-mix(in srgb, currentColor 7%, transparent);
+        padding: 1px 3px;
+        border-radius: 2px;
+        font-size: 13px;
+      }
+      .doc__lang {
+        border-top: 1px solid var(--hair);
+        margin-top: clamp(40px, 7vw, 70px);
+        padding-top: clamp(36px, 6vw, 60px);
+      }
+      .doc__lang[lang="zh"] { line-height: 1.8; }
+      .doc__lang[lang="zh"] h2 { font-family: var(--f-display); font-weight: 500; }
+    </style>
+      <!-- Analytics: Umami (privacy-first, no cookies) + /track.js intent events; ?notrack=1 marks this browser as ours, ?notrack=0 undoes it -->
+    <script>try{var nt=new URLSearchParams(location.search).get("notrack");if(nt==="1")localStorage.setItem("umami.disabled","1");else if(nt==="0")localStorage.removeItem("umami.disabled")}catch(e){}</script>
+    <script defer src="https://cloud.umami.is/script.js" data-website-id="9ea8a003-6b41-41b9-9b1f-af5c0a22d845" data-domains="sintbot.com"></script>
+    <script defer src="/track.js"></script>
+<script defer src="/theme.js?v=20261127ag"></script>
+  </head>
+  <body>
+    <div class="grain" aria-hidden="true"></div>
+    <main class="doc">
+      <a class="doc__back" href="./index.html"><img src="/assets/favicon.svg" alt="" width="26" height="26" />← SintBot · sintbot.com</a>
+
+      <!-- English -->
+      <section lang="en">
+        <h1>Terms of Service</h1>
+        <p class="doc__updated">Last updated: November 16, 2026</p>
+
+        <p>These terms govern your use of the website <a href="https://sintbot.com">sintbot.com</a> and of the free software published from it: <code>sintbot</code> (SintBot, the standalone daemon) and <code>cc-bot</code> (the Claude Code plugin). By using the site or the software, you agree to these terms.</p>
+
+        <h2>The software</h2>
+        <p><code>sintbot</code> and <code>cc-bot</code> are free software provided "as is", without warranty of any kind. The installable <code>sintbot</code> package includes a built-in core. SintBot is distributed under PolyForm Shield 1.0.0; dependency terms are listed in the package notices. <code>cc-bot</code> is released under the MIT License. Review the license and notices included with your installed package. The SintBot project and docs are at <a href="https://github.com/sintlab/sintbot" target="_blank" rel="noopener">github.com/sintlab/sintbot</a>; the cc-bot license is at <a href="https://github.com/WaterTian/cc-bot" target="_blank" rel="noopener">github.com/WaterTian/cc-bot</a>. Where these terms and a license differ about the software, the license governs.</p>
+        <p>SintBot is free to download and use, with no paid tier. The SintBot Pro subscription offered earlier has ended; everything it delivered is part of the free release.</p>
+
+        <h2>Your responsibilities</h2>
+        <p>The software runs on machines you control and talks to services you choose. You are responsible for how you use it, including complying with applicable law and with the terms of the chat platforms and AI providers you connect. In particular, serving a multi-person group from a personal Claude or ChatGPT subscription may not be permitted by the provider — check before you do it.</p>
+
+        <h2>Using this website</h2>
+        <p>Do not attempt to disrupt, overload or gain unauthorized access to sintbot.com, and do not use it to distribute malware, spam or unlawful content.</p>
+
+        <h2>Disclaimer & limitation of liability</h2>
+        <p>The website and the software are provided without warranties of any kind, express or implied. To the maximum extent permitted by law, we are not liable for any direct, indirect, incidental or consequential damages arising from your use of the website or the software.</p>
+
+        <h2>Changes</h2>
+        <p>We may update these terms from time to time. Continued use after an update constitutes acceptance of the revised terms.</p>
+
+        <h2>Contact</h2>
+        <p>Questions? Email <a href="mailto:support@sintbot.com">support@sintbot.com</a>.</p>
+      </section>
+
+      <!-- 中文 -->
+      <section class="doc__lang" lang="zh">
+        <h1>服务条款</h1>
+        <p class="doc__updated">最后更新：2026 年 11 月 16 日</p>
+
+        <p>本条款约束你对网站 <a href="https://sintbot.com">sintbot.com</a> 以及从这里发布的免费软件的使用：<code>sintbot</code>（SintBot，独立守护进程）与 <code>cc-bot</code>（Claude Code 插件）。使用本站或这些软件即表示你接受本条款。</p>
+
+        <h2>软件</h2>
+        <p><code>sintbot</code> 与 <code>cc-bot</code> 都是免费软件，「按原样」提供，不附带任何形式的担保。<code>sintbot</code> 安装包包含内置核心，按 PolyForm Shield 1.0.0 分发；依赖条款见随包声明。<code>cc-bot</code> 按 MIT 许可发布。使用前请查看所安装软件附带的许可和声明。SintBot 项目和文档见 <a href="https://github.com/sintlab/sintbot" target="_blank" rel="noopener">github.com/sintlab/sintbot</a>；cc-bot 的许可见 <a href="https://github.com/WaterTian/cc-bot" target="_blank" rel="noopener">github.com/WaterTian/cc-bot</a>。就软件本身而言，本条款与许可不一致之处，以许可为准。</p>
+        <p>SintBot 下载和使用均免费，没有付费版。早先的 SintBot Pro 订阅已结束，它提供的内容都已包含在免费版本中。</p>
+
+        <h2>你的责任</h2>
+        <p>软件运行在你控制的机器上，与你选择的服务通信。如何使用它由你负责，包括遵守适用法律，以及你接入的聊天平台与 AI 服务商的条款。特别是：用个人的 Claude 或 ChatGPT 订阅来服务多人群聊，提供方未必允许——使用前请自行确认。</p>
+
+        <h2>使用本站</h2>
+        <p>请勿试图干扰、压垮或未经授权访问 sintbot.com，也不要借本站分发恶意软件、垃圾信息或违法内容。</p>
+
+        <h2>免责与责任限制</h2>
+        <p>本站与软件不附带任何明示或暗示的担保。在法律允许的最大范围内，我们对你使用本站或软件所引起的任何直接、间接、附带或后果性损失不承担责任。</p>
+
+        <h2>条款变更</h2>
+        <p>我们可能不时更新本条款。更新后继续使用即视为接受修订后的条款。</p>
+
+        <h2>联系</h2>
+        <p>有问题？请写信至 <a href="mailto:support@sintbot.com">support@sintbot.com</a>。</p>
+      </section>
+    </main>
+  </body>
+</html>

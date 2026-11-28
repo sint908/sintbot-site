@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" width="96" height="96" role="img" aria-label="SintBot">
+  <!-- The bot's own face for the example chat windows, in black, white and grey: its head is a chat bubble, since it lives in the group chat;
+       one eye is a four-point spark, the same one as in the brand mark. Full-bleed square so the page can round it either way (Slack squares, Feishu circles). -->
+  <defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fafafa"/><stop offset=".55" stop-color="#dfe1e4"/><stop offset="1" stop-color="#b4b8be"/></linearGradient>
+    <radialGradient id="h" cx=".28" cy=".2" r=".7"><stop offset="0" stop-color="#fff" stop-opacity=".7"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient>
+    <linearGradient id="v" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2a2f36"/><stop offset="1" stop-color="#13161a"/></linearGradient></defs>
+  <style>.e,.s{transform-box:fill-box;transform-origin:50% 50%}.e{animation:b 4.6s infinite}.s{animation:t 4.6s ease-in-out infinite}@keyframes b{0%,45%,53%,100%{transform:scaleY(1)}49%{transform:scaleY(.1)}}@keyframes t{0%,58%,100%{transform:none}78%{transform:scale(.8) rotate(45deg)}}@media(prefers-reduced-motion:reduce){.e,.s{animation:none}}</style>
+  <rect width="100" height="100" fill="url(#g)"/><rect width="100" height="100" fill="url(#h)"/>
+  <g transform="translate(0 3) rotate(-6 50 50)"><rect x="16" y="21" width="68" height="50" rx="24" fill="url(#v)"/><rect x="16.75" y="21.75" width="66.5" height="48.5" rx="23.25" fill="none" stroke="#fff" stroke-opacity=".14" stroke-width="1.5"/><path d="M31 64 27 79 47 69Z" fill="#14171b" stroke="#14171b" stroke-width="5" stroke-linejoin="round"/><rect class="e" x="34.6" y="36.5" width="9" height="19" rx="4.5" fill="#fff"/><path class="s" fill="#fff" d="M59.28 36.83Q60.2 35 61.12 36.83L62.95 40.5Q63.87 42.33 65.7 43.25L69.37 45.08Q71.2 46 69.37 46.92L65.7 48.75Q63.87 49.67 62.95 51.5L61.12 55.17Q60.2 57 59.28 55.17L57.45 51.5Q56.53 49.67 54.7 48.75L51.03 46.92Q49.2 46 51.03 45.08L54.7 43.25Q56.53 42.33 57.45 40.5Z"/></g>
+</svg>
