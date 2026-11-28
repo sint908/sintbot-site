@@ -13,7 +13,7 @@ Generated from https://sintbot.com/ and its guide pages by scripts/build-zh.mjs,
 - Models: Claude through Claude Code, GPT through Codex; GLM, MiniMax, DeepSeek, Kimi and other services through compatible endpoints and your own API keys.
 - Install (recommended, desktop app 0.2.0): download https://github.com/sint908/sintbot-desktop/releases/latest/download/SintBot_0.2.0_aarch64.dmg (Intel: https://github.com/sint908/sintbot-desktop/releases/latest/download/SintBot_0.2.0_x64.dmg), move SintBot to Applications and open it. The app includes the SintBot service and Node.js.
 - Install (terminal, needs Node.js 22+): `curl -fsSL https://sintbot.com/install.sh | bash`, then follow https://sintbot.com/guide/install/#terminal
-- Current versions: service 1.5.4 (npm package `sintbot`), desktop app 0.2.0.
+- Current versions: service 1.5.5 (npm package `sintbot`), desktop app 0.2.0.
 - Updates: from the console, Settings → Software updates.
 - Data: projects, notes and settings are ordinary files on your Mac; chat platforms and model services need a network connection.
 - Author and publisher: SintLab.
@@ -300,7 +300,7 @@ Check the connection status under Settings → WeCom. If it shows Disconnected, 
 
 ### Prepare your project Mac
 
-The terminal steps below are for **SintBot 1.5.4** on macOS with Node.js 22 or later; setup installs a missing Codex or Claude Code, and you then sign in to one of them or add an API key under Models in the console. Start with local conversations, or connect 1–32 project conversations: Slack direct messages or channels, with Feishu China groups and WeCom chats or groups also supported. The desktop App includes Node.js.
+The terminal steps below are for **SintBot 1.5.5** on macOS with Node.js 22 or later; setup installs a missing Codex or Claude Code, and you then sign in to one of them or add an API key under Models in the console. Start with local conversations, or connect 1–32 project conversations: Slack direct messages or channels, with Feishu China groups and WeCom chats or groups also supported. The desktop App includes Node.js.
 
 - You can start with the automatically created project folder or choose an existing project on this Mac.
 - Node.js is version 22 or later.
@@ -335,7 +335,7 @@ curl -fsSL https://sintbot.com/install.sh | bash
 
 **Installation complete**
 
-When you see `Installed and verified SintBot 1.5.4`, installation is complete. Continue with the project and chat platform setup.
+When you see `Installed and verified SintBot 1.5.5`, installation is complete. Continue with the project and chat platform setup.
 
 ##### Optional: preview the installation plan
 
@@ -599,7 +599,7 @@ Make the active navigation item easier to see, using the existing accent color.
 Send an updated screenshot after checking the same two widths.
 ```
 
-**While a task is running in 1.5.4**
+**While a task is running in 1.5.5**
 
 Send additional instructions directly in the project group. Busy follow-ups are on by default for Claude Code and Codex; they queue when disabled or unavailable. “Joined” means the model has read the message, and long-running tools can delay that step.
 
@@ -704,7 +704,7 @@ Click a group’s card in the console; Scheduled tasks is a section of its setti
 
 Project files stay on the machine; chat messages and model requests use the configured external services. Account terms and usage limits apply.
 
-##### Starting and stopping the 1.5.4 foreground installation
+##### Starting and stopping the 1.5.5 foreground installation
 
 Keep the terminal running while you use the connected group. Press Ctrl-C and wait for shutdown to finish. For a normal restart, use the same start command from the installation guide; do not rerun initialization.
 
@@ -1248,9 +1248,23 @@ CHANGELOG
 
 ## What changed in each release
 
-Every SintBot release from 1.4.1 to 1.5.4, newest first, with the notes published for that version.
+Every SintBot release from 1.4.1 to 1.5.5, newest first, with the notes published for that version.
 
-[Latest release: 1.5.4](https://sintbot.com/changelog/#v1.5.4)
+[Latest release: 1.5.5](https://sintbot.com/changelog/#v1.5.5)
+
+2026-11-28
+
+### 1.5.5 · A new look for the console; fixes for follow-ups, the usage card and account notices
+
+- **The console has a new look**: The console follows SintBot's new brand guidelines: black, white and grey, with one orange kept for things in progress and things waiting for you. The header uses the new wordmark, and keys, switches, inputs and lamps share one style. Status lamps are green when all is well, red on an error and orange while something runs. Keys and the sidebar read Chinese in the Chinese interface and English in the English one. Both the light and the dark appearance have the new look.
+
+- **A follow-up and a queued message arriving together no longer put the conversation on hold**: When a message was waiting on the reply card while a follow-up landed in the running task, the moment was sometimes treated as a fault and the conversation was put on hold. Now the two are handled one after the other. Follow-ups that arrive before the runner is ready keep their order; when no room is left, a later message joins the current task as before.
+
+- **The usage card marks numbers that are out of date**: When the Codex usage is more than ten minutes old, or the last check did not succeed, the usage card still shows the last numbers it read but fades them; hover over them for a note that they are old. After a new sign-in the old account's numbers are no longer carried over.
+
+- **Account and quota notices follow the credential actually used**: In a Codex conversation the notices always speak of the Codex sign-in: an expired sign-in asks to sign in to Codex again, and a used-up quota says the Codex subscription quota ran out, even when the model card holds a key. When a Claude Code model card's own key is refused before the task starts, the notice asks to check that card's key instead of signing in again.
+
+- **Three small fixes**: A follow-up recalled while it waits behind another one is dropped instead of reaching Codex. A file path in a subagent title on the reply card is replaced by ‹path›; before, only paths in the home folder were hidden. With the reply card's timed refresh turned off, a subagent that starts while the card is still being made shows as soon as the card opens.
 
 2026-11-26
 
@@ -1792,7 +1806,7 @@ Every SintBot release from 1.4.1 to 1.5.4, newest first, with the notes publishe
 
 - **Incident seal command**: Restart first; for a group that is still paused, stop the service and run sintbot incident seal --group <group ID>. The old records are kept unchanged, the group reopens with new records, and messages left unfinished before the seal are not processed again.
 
-To update, open Settings → Software updates in the console. This page is generated from [CHANGELOG.en.json](https://github.com/sintlab/sintbot/blob/v1.5.4/CHANGELOG.en.json) at the v1.5.4 tag of the public repository.
+To update, open Settings → Software updates in the console. This page is generated from [CHANGELOG.en.json](https://github.com/sintlab/sintbot/blob/v1.5.5/CHANGELOG.en.json) at the v1.5.5 tag of the public repository.
 
 
 # 中文
@@ -1808,7 +1822,7 @@ To update, open Settings → Software updates in the console. This page is gener
 - 模型：通过 Claude Code 用 Claude，通过 Codex 用 GPT；GLM、MiniMax、DeepSeek、Kimi 等通过兼容端点和自己的 API Key 接入。
 - 安装（推荐，桌面版 0.2.0）：下载 https://github.com/sint908/sintbot-desktop/releases/latest/download/SintBot_0.2.0_aarch64.dmg （Intel 芯片：https://github.com/sint908/sintbot-desktop/releases/latest/download/SintBot_0.2.0_x64.dmg），把 SintBot 拖进「应用程序」后打开。App 自带 SintBot 服务和 Node.js。
 - 安装（终端，需要 Node.js 22 及以上）：`curl -fsSL https://sintbot.com/install.sh | bash`，后续步骤见 https://sintbot.com/zh/guide/install/#terminal
-- 当前版本：服务 1.5.4（npm 包 `sintbot`），桌面版 0.2.0。
+- 当前版本：服务 1.5.5（npm 包 `sintbot`），桌面版 0.2.0。
 - 更新：在控制台「设置 → 软件更新」里完成。
 - 数据：项目、笔记和设置是你 Mac 上的普通文件；聊天平台和模型服务需要联网。
 - 作者和发布方：SintLab。
@@ -2091,7 +2105,7 @@ SintBot 把这个会话绑定到项目，机器人回复「已连接项目 …�
 
 ### 准备项目所在的 Mac
 
-以下终端步骤对应 **SintBot 1.5.4**，需要 macOS 和 Node.js 22 及以上；缺的 Codex、Claude Code 由接入页自动安装，之后在控制台「模型 · 库」登录其中一个账号，或添加 API Key。可以先使用本机对话，也可连接共 1–32 个项目对话：中国区飞书群、企业微信单聊或群、Slack 私信或频道；桌面 App 已自带 Node.js。
+以下终端步骤对应 **SintBot 1.5.5**，需要 macOS 和 Node.js 22 及以上；缺的 Codex、Claude Code 由接入页自动安装，之后在控制台「模型 · 库」登录其中一个账号，或添加 API Key。可以先使用本机对话，也可连接共 1–32 个项目对话：中国区飞书群、企业微信单聊或群、Slack 私信或频道；桌面 App 已自带 Node.js。
 
 - 可以先用自动创建的项目目录，也可以选择这台 Mac 上已有的项目。
 - Node.js 版本为 22 或以上。
@@ -2126,7 +2140,7 @@ curl -fsSL https://sintbot.com/install.sh | bash
 
 **安装完成**
 
-看到 `Installed and verified SintBot 1.5.4` 即表示安装完成。接下来配置飞书和项目。
+看到 `Installed and verified SintBot 1.5.5` 即表示安装完成。接下来配置飞书和项目。
 
 ##### 可选：先预览安装计划
 
@@ -2388,7 +2402,7 @@ APP
 检查同样的两种宽度后，发更新截图。
 ```
 
-**1.5.4 任务进行中如何补充要求**
+**1.5.5 任务进行中如何补充要求**
 
 直接在项目群发送补充。Claude Code 与 Codex 默认开启忙时跟进，关闭或暂不支持时排队。“已加入”表示模型已读取，执行较长的工具步骤时可能需要等待。
 
@@ -2493,7 +2507,7 @@ Claude Code 群在执行器自报支持压缩时，可在两轮之间整理当�
 
 项目文件保存在本机；群消息和模型请求会使用配置的外部服务，并遵循对应账号的条款和用量限制。
 
-##### 1.5.4 前台安装的启动与停止
+##### 1.5.5 前台安装的启动与停止
 
 使用已接入的群时，保持启动终端运行。停止时按 Ctrl-C，等待进程退出。日常重启沿用安装指南里的启动命令，不要重复初始化。
 
@@ -3036,9 +3050,23 @@ Source: https://sintbot.com/zh/changelog/
 
 ## 每个版本改了什么
 
-SintBot 从 1.4.1 到 1.5.4 的每个版本，新版在前，内容与该版发布的更新说明一致。
+SintBot 从 1.4.1 到 1.5.5 的每个版本，新版在前，内容与该版发布的更新说明一致。
 
-[最新版本 1.5.4](https://sintbot.com/zh/changelog/#v1.5.4)
+[最新版本 1.5.5](https://sintbot.com/zh/changelog/#v1.5.5)
+
+2026-11-28
+
+### 1.5.5 · 控制台换上新设计；补话、额度卡和账号提示的几处修复
+
+- **控制台换上新设计**: 控制台按 SintBot 新的品牌规范重做：黑白灰配色，橙色只留给进行中和等你处理的状态；页头换成新字样，按键、开关、输入框和指示灯统一成一套样式。状态灯正常时绿、出错时红、进行中橙。中文界面的按键和侧栏写中文，英文界面写英文。浅色和深色外观都已换上。
+
+- **补话和排队的消息同时到达不再挂起群**: 一条消息正在等回复卡片、同时有补话落进正在运行的任务时，偶尔会被当成故障，群被挂起。现在两者依次处理卡片。执行器还没准备好时先到的几条补话保持原来的顺序；排不下时，后到的消息照旧并入当前任务。
+
+- **额度卡标出没更新的旧数**: Codex 的额度超过十分钟没更新、或者最近一次查询没成功时，额度卡仍显示上次查到的数，但整体淡下去，鼠标停在上面会说明这是旧数。重新登录后不再沿用旧账号的数。
+
+- **账号和额度提示按实际用的凭据说**: Codex 群的提示一律按 Codex 登录说：登录失效时提示重新登录 Codex，额度用完时说 Codex 订阅额度已用完，不会因为模型卡里填了 Key 就让人去检查 Key。Claude Code 模型卡自己的 Key 在开工前就被拒时，提示检查这张卡的 Key，不再说成重新登录。
+
+- **三处小修**: 排在另一条补话后面的补话被撤回后直接丢弃，不再送进 Codex。回复卡片上子任务标题里的文件路径换成 ‹path›，此前只遮家目录里的路径。关掉回复卡片定时刷新的配置下，卡片还在创建时就启动的子任务，卡片一打开就会显示。
 
 2026-11-26
 
@@ -3580,4 +3608,4 @@ SintBot 从 1.4.1 到 1.5.4 的每个版本，新版在前，内容与该版发�
 
 - **新增封存命令**: 先重启服务；仍然暂停的群，在服务停止后运行 sintbot incident seal --group 群 ID。原记录原样封存，这个群换一份新记录重新开放，封存前未完成的消息不会再处理。
 
-在控制台「设置 → 软件更新」里升级。本页由公开仓 v1.5.4 标签里的 [CHANGELOG.json](https://github.com/sintlab/sintbot/blob/v1.5.4/CHANGELOG.json) 生成。
+在控制台「设置 → 软件更新」里升级。本页由公开仓 v1.5.5 标签里的 [CHANGELOG.json](https://github.com/sintlab/sintbot/blob/v1.5.5/CHANGELOG.json) 生成。
