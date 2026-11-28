@@ -20,8 +20,8 @@
   "nav.install": {en:"Install",zh:"安装指南"},
   "nav.usage": {en:"Usage",zh:"使用说明"},
   "nav.changelog": {en:"Changelog",zh:"更新记录"},
-  "install.usage": {en:"Read the usage guide",zh:"Usage"},
-  "install.guide": {en:"Install",zh:"Install"},
+  "install.usage": {en:"Read the usage guide",zh:"阅读使用说明"},
+  "install.guide": {en:"Install",zh:"安装指南"},
   "nav.features": {"en": "Features", "zh": "功能"},
   "features.kicker": {"en": "MORE THAN A CHAT REPLY", "zh": "从对话到完整的工作流程"},
   "features.h": {"en": "Code, design and manage<br><em>in one project</em>", "zh": "<span class=\"zh-title-line\">代码、设计与项目管理</span><span class=\"zh-title-line\"><em>同一套工作流</em></span>"},
@@ -88,7 +88,7 @@
   },
   "hero.cta.primary": {
     "en": "See how it works",
-    "zh": "Overview"
+    "zh": "看看它怎么工作"
   },
   "plat.trio": {
     "en": "Apple silicon & Intel · macOS 12+",
@@ -110,7 +110,7 @@
     "en": "GET STARTED",
     "zh": "开始使用"
   },
-  "desktop.download": {"en":"Download for Mac","zh":"Download"},
+  "desktop.download": {"en":"Download for Mac","zh":"下载 Mac 桌面版"},
   "plugin.h": {
     "en": "Your next project<br><em>in the group chat</em>",
     "zh": "<span class=\"zh-title-line\">把下一个项目</span><span class=\"zh-title-line\"><em>接进群里</em></span>"
@@ -347,25 +347,25 @@
   },
   "hero.cta.install": {
     "en": "Install SintBot",
-    "zh": "Install"
+    "zh": "安装 SintBot"
   },
   "demo.pause": {en: "Pause slideshow", zh: "暂停轮播"},
   "demo.play": {en: "Play slideshow", zh: "继续轮播"},
   "demo.tab.task": {
     "en": "Tasks",
-    "zh": "Tasks"
+    "zh": "群里派活"
   },
   "demo.tab.models": {
     "en": "Models",
-    "zh": "Models"
+    "zh": "切换模型"
   },
   "demo.tab.memory": {
     "en": "Memory",
-    "zh": "Memory"
+    "zh": "项目记忆"
   },
   "demo.tab.local": {
     "en": "Local work",
-    "zh": "Local work"
+    "zh": "本机执行"
   },
   "demo.task.running": {en: "Working in the website project", zh: "正在官网项目里处理"},
   "demo.task.done": {en: "Done in 2 min 40 s", zh: "已完成，用时 2 分 40 秒"},
@@ -707,7 +707,8 @@
       e.preventDefault();
       if (a.classList.contains("skip-link")) target.focus({ preventScroll: true });
       const navH = document.querySelector(".nav")?.offsetHeight || 0;
-      const top = target.getBoundingClientRect().top + window.scrollY - navH - 8;
+      // The top anchor is the nav itself, which is fixed: measuring it gives the current position, so go to 0.
+      const top = id === "#top" ? 0 : target.getBoundingClientRect().top + window.scrollY - navH - 8;
       window.scrollTo({
         top,
         behavior: prefersReducedMotion ? "auto" : "smooth",
