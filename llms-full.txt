@@ -11,9 +11,9 @@ Generated from https://sintbot.com/ and its guide pages by scripts/build-zh.mjs,
 - Runs on: Macs with Apple silicon or Intel, macOS 12 or later; needs a Claude or ChatGPT account or a model API key, and setup installs Claude Code and Codex.
 - Chat platforms: Slack channels and direct messages, Feishu groups, WeCom groups and direct chats; or a local conversation in the app with no chat account.
 - Models: Claude through Claude Code, GPT through Codex; GLM, MiniMax, DeepSeek, Kimi and other services through compatible endpoints and your own API keys.
-- Install (recommended, desktop app 0.2.0): download https://github.com/sint908/sintbot-desktop/releases/latest/download/SintBot_0.2.0_aarch64.dmg (Intel: https://github.com/sint908/sintbot-desktop/releases/latest/download/SintBot_0.2.0_x64.dmg), move SintBot to Applications and open it. The app includes the SintBot service and Node.js.
+- Install (recommended, desktop app 0.2.1): download https://github.com/sint908/sintbot-desktop/releases/latest/download/SintBot_0.2.1_aarch64.dmg (Intel: https://github.com/sint908/sintbot-desktop/releases/latest/download/SintBot_0.2.1_x64.dmg), move SintBot to Applications and open it. The app includes the SintBot service and Node.js.
 - Install (terminal, needs Node.js 22+): `curl -fsSL https://sintbot.com/install.sh | bash`, then follow https://sintbot.com/guide/install/#terminal
-- Current versions: service 1.5.5 (npm package `sintbot`), desktop app 0.2.0.
+- Current versions: service 1.5.5 (npm package `sintbot`), desktop app 0.2.1.
 - Updates: from the console, Settings → Software updates.
 - Data: projects, notes and settings are ordinary files on your Mac; chat platforms and model services need a network connection.
 - Author and publisher: SintLab.
@@ -66,9 +66,9 @@ Also supported: [Feishu](https://sintbot.com/guide/install/#feishu) · [WeCom](h
 
 ### Three steps to your first task
 
-For Macs with Apple silicon or Intel running macOS 12 or later. App 0.2.0 includes SintBot and Node.js; no separate Node.js or npm installation is needed. There is no need to install Codex or Claude Code first: setup installs whichever is missing in the background. After setup, sign in with a Claude or ChatGPT account, or add an API key, under Models in the console.
+For Macs with Apple silicon or Intel running macOS 12 or later. App 0.2.1 includes SintBot and Node.js; no separate Node.js or npm installation is needed. There is no need to install Codex or Claude Code first: setup installs whichever is missing in the background. After setup, sign in with a Claude or ChatGPT account, or add an API key, under Models in the console.
 
-[Download for Mac Apple silicon](https://github.com/sint908/sintbot-desktop/releases/latest/download/SintBot_0.2.0_aarch64.dmg) [Intel Mac? Get the Intel version](https://github.com/sint908/sintbot-desktop/releases/latest/download/SintBot_0.2.0_x64.dmg)
+[Download for Mac Apple silicon](https://github.com/sint908/sintbot-desktop/releases/latest/download/SintBot_0.2.1_aarch64.dmg) [Intel Mac? Get the Intel version](https://github.com/sint908/sintbot-desktop/releases/latest/download/SintBot_0.2.1_x64.dmg)
 
 #### 01 Move SintBot to Applications
 
@@ -90,7 +90,7 @@ Open SintBot from Applications or the menu bar next time. No repeated scan or op
 
 ##### Close the window, quit or stop?
 
-Closing the window leaves the App in the menu bar and the bot running. The menu has Open Console, Check for Updates… and Quit SintBot; Restart, Show Log, Open in Browser and Open SintBot at Login are under More. Quit SintBot stops the bot too, asking once if tasks are running; it starts again when you open the App or at your next login. An adopted service keeps running and keeps its original login settings.
+Closing the window leaves the App in the menu bar and the bot running. A click on the menu bar icon opens the console (from 0.2.1); a right click or Control-click shows the menu, with Open Console, Check for Updates… and Quit SintBot; Restart, Show Log, Open in Browser and Open SintBot at Login are under More. Quit SintBot stops the bot too, asking once if tasks are running; it starts again when you open the App or at your next login. An adopted service keeps running and keeps its original login settings.
 
 From 0.2.0, on macOS 13 or later, the App opens when you log in to your Mac and shows only its menu bar icon, with no window. To turn this off, untick Open SintBot at Login under More, or remove SintBot in System Settings › General › Login Items.
 
@@ -1820,9 +1820,9 @@ To update, open Settings → Software updates in the console. This page is gener
 - 运行环境：macOS 12 及以上的 Mac（M 芯片或 Intel 芯片）；需要一个 Claude 或 ChatGPT 账号，或一个模型 API Key，Claude Code 和 Codex 由接入页自动安装。
 - 聊天平台：飞书群、企业微信的群和单聊、Slack 的频道和私聊；也可以不接聊天平台，在 App 里本机对话。
 - 模型：通过 Claude Code 用 Claude，通过 Codex 用 GPT；GLM、MiniMax、DeepSeek、Kimi 等通过兼容端点和自己的 API Key 接入。
-- 安装（推荐，桌面版 0.2.0）：下载 https://github.com/sint908/sintbot-desktop/releases/latest/download/SintBot_0.2.0_aarch64.dmg （Intel 芯片：https://github.com/sint908/sintbot-desktop/releases/latest/download/SintBot_0.2.0_x64.dmg），把 SintBot 拖进「应用程序」后打开。App 自带 SintBot 服务和 Node.js。
+- 安装（推荐，桌面版 0.2.1）：下载 https://github.com/sint908/sintbot-desktop/releases/latest/download/SintBot_0.2.1_aarch64.dmg （Intel 芯片：https://github.com/sint908/sintbot-desktop/releases/latest/download/SintBot_0.2.1_x64.dmg），把 SintBot 拖进「应用程序」后打开。App 自带 SintBot 服务和 Node.js。
 - 安装（终端，需要 Node.js 22 及以上）：`curl -fsSL https://sintbot.com/install.sh | bash`，后续步骤见 https://sintbot.com/zh/guide/install/#terminal
-- 当前版本：服务 1.5.5（npm 包 `sintbot`），桌面版 0.2.0。
+- 当前版本：服务 1.5.5（npm 包 `sintbot`），桌面版 0.2.1。
 - 更新：在控制台「设置 → 软件更新」里完成。
 - 数据：项目、笔记和设置是你 Mac 上的普通文件；聊天平台和模型服务需要联网。
 - 作者和发布方：SintLab。
@@ -1873,9 +1873,9 @@ macOS · 自带 Node.js · Codex / Claude Code · 飞书可选
 
 ### 三个步骤，开始使用
 
-支持 macOS 12 及以上的 Mac，M 芯片和 Intel 芯片均可。App 0.2.0 内置 SintBot 和 Node.js，无需另装 Node.js 或运行 npm。Codex、Claude Code 不用先装：接入页会在后台装好缺的那个；接入后在控制台「模型 · 库」登录 Claude 或 ChatGPT 账号，或添加 API Key。
+支持 macOS 12 及以上的 Mac，M 芯片和 Intel 芯片均可。App 0.2.1 内置 SintBot 和 Node.js，无需另装 Node.js 或运行 npm。Codex、Claude Code 不用先装：接入页会在后台装好缺的那个；接入后在控制台「模型 · 库」登录 Claude 或 ChatGPT 账号，或添加 API Key。
 
-[下载 Mac 桌面版 M 芯片](https://github.com/sint908/sintbot-desktop/releases/latest/download/SintBot_0.2.0_aarch64.dmg) [Intel 芯片的 Mac？下载 Intel 版](https://github.com/sint908/sintbot-desktop/releases/latest/download/SintBot_0.2.0_x64.dmg)
+[下载 Mac 桌面版 M 芯片](https://github.com/sint908/sintbot-desktop/releases/latest/download/SintBot_0.2.1_aarch64.dmg) [Intel 芯片的 Mac？下载 Intel 版](https://github.com/sint908/sintbot-desktop/releases/latest/download/SintBot_0.2.1_x64.dmg)
 
 #### 01 把 SintBot 拖入应用程序
 
@@ -1895,7 +1895,7 @@ macOS · 自带 Node.js · Codex / Claude Code · 飞书可选
 
 ##### 关窗口、退出和停止，有什么区别？
 
-关窗口后 App 留在菜单栏，机器人照常运行。菜单有「打开控制台」「检查更新…」「退出 SintBot」，重启、查看日志、在浏览器中打开、登录时打开 SintBot 在「更多」里。「退出 SintBot」会一起停止机器人，有任务在跑时先问一次；重新打开 App 或下次登录时自动启动。沿用已有后台服务的安装不会被停止，遵循原服务的登录设置。
+关窗口后 App 留在菜单栏，机器人照常运行。0.2.1 起点菜单栏图标直接打开控制台，右键或按住 Control 点按才出菜单。菜单有「打开控制台」「检查更新…」「退出 SintBot」，重启、查看日志、在浏览器中打开、登录时打开 SintBot 在「更多」里。「退出 SintBot」会一起停止机器人，有任务在跑时先问一次；重新打开 App 或下次登录时自动启动。沿用已有后台服务的安装不会被停止，遵循原服务的登录设置。
 
 0.2.0 起，在 macOS 13 及以上，登录 Mac 时会自动打开 SintBot，只出现菜单栏图标，不弹窗口。不需要时，在菜单「更多」里取消「登录时打开 SintBot」，或在「系统设置 › 通用 › 登录项」里移除 SintBot。
 
