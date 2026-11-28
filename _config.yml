@@ -4,5 +4,3 @@ exclude:
   - CLAUDE.md
   - README.md
   - scripts
-  - assets/og-banner.source.html
-  - assets/og-banner-zh.source.html

@@ -96,7 +96,7 @@ const COPY = {
     lede: (v) => `Every SintBot release from ${FIRST} to ${v}, newest first, with the notes published for that version.`,
     latest: (v) => `Latest release: ${v}`,
     note: (v, src) => `To update, open Settings → Software updates in the console. This page is generated from <a href="${src}">CHANGELOG.en.json</a> at the v${v} tag of the public repository.`,
-    footerTag: 'Coding agents in your project group.', footerNav: 'Footer', usage: 'Usage', changelog: 'Changelog', privacy: 'Privacy', terms: 'Terms', current: 'English',
+    footerTag: 'your agents in the group chat', footerNav: 'Footer', usage: 'Usage', changelog: 'Changelog', privacy: 'Privacy', terms: 'Terms', current: 'English',
   },
   zh: {
     htmlLang: 'zh-CN', home: '/zh/', prefix: '/zh',
@@ -107,7 +107,7 @@ const COPY = {
     lede: (v) => `SintBot 从 ${FIRST} 到 ${v} 的每个版本，新版在前，内容与该版发布的更新说明一致。`,
     latest: (v) => `最新版本 ${v}`,
     note: (v, src) => `在控制台「设置 → 软件更新」里升级。本页由公开仓 v${v} 标签里的 <a href="${src}">CHANGELOG.json</a> 生成。`,
-    footerTag: '项目群里的编码助手。', footerNav: '页脚', usage: '使用说明', changelog: '更新记录', privacy: '隐私政策', terms: '服务条款', current: '简体中文',
+    footerTag: '把个人<span class="zh-latin">Agents</span>接进项目群', footerNav: '页脚', usage: '使用说明', changelog: '更新记录', privacy: '隐私政策', terms: '服务条款', current: '简体中文',
   },
 }
 

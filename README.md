@@ -14,10 +14,10 @@ Before deployment, verify the npm artifact and installation instructions, run th
 
 ## Search and share metadata
 
-Homepage titles and descriptions live in `app.js`; `scripts/build-zh.mjs` generates the two locale-specific share images in the metadata (the PNG files themselves are rendered from the two `assets/og-banner*.source.html` files at 1200 × 630). Keep the supplied brand icon unchanged.
+Homepage titles and descriptions live in `app.js`; `scripts/build-zh.mjs` generates the two locale-specific share images in the metadata (the PNG files are the brand share card at 1200 × 630, made outside this repository; bump their `?v=` key when they change). Keep the supplied brand icon unchanged.
 
 After editing guide titles or descriptions, run `node scripts/build-guide-seo.mjs`. It derives TechArticle, BreadcrumbList and share tags from each guide's own title, description and canonical URL; `--check` is part of the pre-commit hook. The custom `404.html` uses noindex and is intentionally excluded from the sitemap.
 
-The site uses Aspekta (variable, `assets/fonts/aspekta-vf.woff2`) for text and Fragment Mono for labels and code, both under the SIL OFL with their licence files alongside. The Google Sans files and `scripts/build-fonts.py` remain only for the earlier share-image sources.
+The site uses Aspekta (variable, `assets/fonts/aspekta-vf.woff2`) for text and Fragment Mono for labels and code, both under the SIL OFL with their licence files alongside.
 
 Local performance checks are regression evidence, not real-user Core Web Vitals. The mobile LCP target is at most 2.5 seconds at the 75th percentile; verify it with field data when sufficient traffic exists, and keep throttled lab measurements separate. After an authorized deployment, verify the actual 404 response and submit the sitemap URLs with `node scripts/indexnow.mjs`.
