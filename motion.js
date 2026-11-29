@@ -63,13 +63,14 @@
       scene?.kill(); transition?.kill(); scene = transition = null; leaving = false;
       if (gsap) { gsap.killTweensOf(parts); gsap.set(parts,{clearProps:'opacity,visibility,transform,clipPath,display,height,padding,margin'}); }
       host.querySelectorAll('[data-step-state]').forEach(el => el.removeAttribute('data-step-state'));
+      host.querySelectorAll('[data-move-state]').forEach(el => el.removeAttribute('data-move-state'));
       host.querySelectorAll('[data-was]').forEach(el => el.classList.remove('is-selected'));
       host.querySelectorAll('[data-pick]').forEach(el => el.classList.add('is-selected'));
       host.querySelectorAll('[data-count]').forEach(el => stamp(el,el.dataset.count));
       if (typed) typed.textContent = '';
     }
     // One short play per panel, read from the markup: data-at grows a row in, data-step runs then
-    // completes, data-gone folds a row away again, data-type types the message into the composer first, data-pick is clicked by a cursor.
+    // completes, data-gone folds a row away again, data-move posts the reply card again further down, data-type types the message into the composer first, data-pick is clicked by a cursor.
     // Without this layer every panel shows its finished state.
     function enter(panel) {
       if (!gsap || reduced.matches) return;
@@ -96,6 +97,12 @@
         el.dataset.stepState = 'run';
         grow(el,at(el,'step'));
         scene.call(() => {el.dataset.stepState = 'done';},null,at(el,'done'));
+      });
+      // data-move: the reply card is posted again under a later message. Feishu moves its card under a follow-up once it joins the task
+      // (the product's cardPinned); Slack does not, so only the Feishu skin's CSS reorders on it. Until then the card stays where it began.
+      panel.querySelectorAll('[data-move]').forEach(el => {
+        el.dataset.moveState = 'before';
+        scene.call(() => {el.dataset.moveState = 'after';},null,at(el,'move'));
       });
       panel.querySelectorAll('[data-in]').forEach(el => {
         gsap.set(el,{display:'none'});

@@ -383,6 +383,7 @@
   "demo.task.s1": {en: "Read the navigation markup and styles", zh: "读导航结构和样式"},
   "demo.task.s2": {en: "Rebuild the menu for small screens", zh: "重排小屏菜单"},
   "demo.task.s3.by": {en: "added by Leo", zh: "罗辑追加"},
+  "demo.task.bot.time": {en: "10:02", zh: "10:03"},
   "demo.task.s3": {en: "Enlarge the menu button to 44 px", zh: "菜单按钮加大到 44px"},
   "demo.task.s4": {en: "Check at 390 and 768 px wide", zh: "检查 390 和 768 两种宽度"},
     "demo.task.sub1": {en: "Check 390 px", zh: "检查 390 宽度"},
