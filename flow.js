@@ -120,11 +120,10 @@ if(!spark&&float(h>>8)/16777216.>keep){gl_Position=vec4(2.,2.,2.,1.);gl_PointSiz
 vec2 c=(mod(p.xy-gaze(z)+world*.5,world)-world*.5)*fit*g;gl_Position=vec4(c,0.,1.);
 float sp=length(p.zw);dir=sp>1e-4?p.zw/sp:vec2(1.,0.);vec2 uv=c*.5+.5;
 float fade=mix(smoothstep(1.,.86,uv.y)*mix(.1,1.,smoothstep(edge-.06,edge+.22,uv.x)),.3,deep),grow=mix(1.,eye.w,.5);
-// A spark drifts nearer and further in its own slow time (larger and softer as it comes, smaller and crisp as it goes), breathes, and now and
-// then flashes for a moment (user 11-29: sparks may twinkle and breathe).
-if(spark){float own=float(id%89)*.71,zs=clamp(z+.24*sin(clock*.3+own),0.,1.),breath=sin(clock*1.05+own*2.3),flash=pow(max(0.,sin(clock*(.7+fract(own)*.6)+own*5.)),30.);
-blur=max(0.,zs-.62)*14.;float size=(mix(2.6,8.5,zs)*(1.+.1*breath+.3*flash)*2.4+2.*blur)*grow;
-look=vec4(min(1.,fade*show.y*mix(.55,1.,1.-abs(zs-.5)*2.)*(.82+.18*breath)*(1.+1.2*flash)),1.,blur,size);gl_PointSize=size*ratio;}
+// A spark drifts nearer and further in its own slow time: larger and softer as it comes, smaller and crisp as it goes. It does not
+// breathe or flash (user 11-29, after trying both).
+if(spark){float zs=clamp(z+.24*sin(clock*.3+float(id%89)*.71),0.,1.);blur=max(0.,zs-.62)*14.;float size=(mix(2.6,8.5,zs)*2.4+2.*blur)*grow;
+look=vec4(fade*show.y*mix(.55,1.,1.-abs(zs-.5)*2.),1.,blur,size);gl_PointSize=size*ratio;}
 else{float size=(4.+2.*blur)*mix(.78,1.3,z)*grow;look=vec4(fade*TONE[id%5]*(1.+2.*mound(p.xy/world+.5,id%5))*show.x*show.z/(keep*(1.25+blur)*(.42+blur)/.525),0.,blur,size);gl_PointSize=size*ratio;}}`,
     dustF: HEAD + `in vec2 dir;flat in vec4 look;uniform vec3 ink;uniform float ratio;out vec4 o;
 void main(){vec2 q=(gl_PointCoord-.5)*vec2(1.,-1.)*look.w;float a,b=look.z;
