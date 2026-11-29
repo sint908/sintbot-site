@@ -15,7 +15,7 @@ export function guideSeo(original, file) {
   const url = original.match(/<link rel="canonical" href="([^"]+)"/)?.[1];
   if (!title || !description || !url) throw Error(`Missing guide metadata: ${file}`);
   const zh = file.startsWith('zh/');
-  const image = `https://sintbot.com/assets/og-banner${zh ? '-zh' : ''}.png?v=20261127c`;
+  const image = `https://sintbot.com/assets/og-banner${zh ? '-zh' : ''}.png?v=20261129a`;
   const graph = {
     '@context': 'https://schema.org', '@graph': [
       { '@type': 'TechArticle', '@id': `${url}#article`, headline: title, description, url,

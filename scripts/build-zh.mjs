@@ -173,7 +173,7 @@ function head(html, lang) {
   html = setOnce(html, meta("property", "og:url"), page, "og:url");
   html = setOnce(html, meta("property", "og:locale"), zh ? "zh_CN" : "en_US", "og:locale");
   html = setOnce(html, /(<link rel="canonical" href=")[^"]*(")/, page, "canonical");
-  const image = `${SITE}/assets/og-banner${zh ? "-zh" : ""}.png?v=20261127c`;
+  const image = `${SITE}/assets/og-banner${zh ? "-zh" : ""}.png?v=20261129a`;
   html = setOnce(html, meta("property", "og:image"), image, "og:image");
   html = setOnce(html, meta("property", "og:image:alt"), attr(pick("meta.ogAlt")), "og:image:alt");
   html = setOnce(html, meta("name", "twitter:image"), image, "twitter:image");
