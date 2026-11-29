@@ -592,12 +592,15 @@ void main() {
     const sites = [], cx = left + wide * .62, cy = tall * .46;
     if (scrollY < 40) for (let y = 18; y < box.height; y += 24) for (let x = left + ((y - 18) % 48 ? 84 : 36) - 96 * Math.ceil(left / 96 + 1); x < box.width; x += 96) if (x > 0) sites.push([x, y]);
     sites.sort((a, b) => Math.hypot(a[0] - cx, a[1] - cy) - Math.hypot(b[0] - cx, b[1] - cy));
-    // A million points where the graphics chip is clearly strong, a quarter of that otherwise, a sixteenth on touch screens; the field drops a step by itself if frames come late.
+    // A million points where the graphics chip is clearly strong (measured on an M4: full frame rate), a sixteenth of that on Intel's built-in
+    // graphics and on touch screens (the 2018 Intel MacBook Pro is taken as the weakest laptop: 6 ms a frame at this size), a quarter otherwise;
+    // the field drops a step by itself if frames come late.
     let side = 512;
     try {
       const probe = document.createElement("canvas").getContext("webgl2"), info = probe?.getExtension("WEBGL_debug_renderer_info");
       const chip = info ? String(probe.getParameter(info.UNMASKED_RENDERER_WEBGL)) : "";
       if (/Apple M\d|RTX|Radeon RX|Arc\(TM\)/.test(chip)) side = 1024;
+      else if (/Intel/.test(chip)) side = 256;
       probe?.getExtension("WEBGL_lose_context")?.loseContext();
     } catch (error) {}
     if (window.matchMedia("(pointer: coarse)").matches) side = 256;

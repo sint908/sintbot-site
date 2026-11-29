@@ -8,6 +8,7 @@
 (() => {
   "use strict";
   const SPECIES = 5;
+  const LAYER = [0, 1, .3, .5, .78];   // each species' distance from the eye, 0 far to 1 near (the same list is DEPTH in the shaders)
   // Who is drawn to whom: row = the point that feels it, column = the point that causes it.
   const TABLE = [
     -.4854, -.0738, -.0896, .3532, -.5283,
@@ -38,6 +39,15 @@
   const QUAD = HEAD + "in vec2 a;void main(){gl_Position=vec4(a,0.,1.);}";
   const FLOAT = number => { const text = String(number); return /[.e]/.test(text) ? text : text + "."; };
   const SIGMA = `vec3(${BLUR.map(([sigma]) => FLOAT(1 / (2 * (sigma / FINE) ** 2))).join(",")})`;
+  // Depth. The field is one sheet, but it is looked at as five: each species has its own distance from the eye (0 far, 1 near). The layers are
+  // thin on purpose: with any thickness, the further the page scrolls the more each sheet is drawn out into vertical threads. A nearer layer is drawn larger, moves further when the page scrolls or the eye sways, and past the
+  // plane in focus it goes soft. The same two functions place the pointer in each layer, so what is under the pointer is what it stirs.
+  const SPACE = `uniform vec4 eye;uniform float layered;uniform int every;
+const float DEPTH[5]=float[5](0.,1.,.3,.5,.78);
+float depthOf(int id){return layered<.5?0.:DEPTH[id%5];}
+float near(float z){return eye.w*mix(1.,1.6,z);}
+vec2 gaze(float z){return eye.xy*mix(.3,1.6,z)-vec2(0.,eye.z*mix(.25,.8,z));}
+`;
   const SOURCES = {
     // Every point adds one to the cell it is in: its species' channel, and the total.
     countV: HEAD + `uniform sampler2D state;uniform int side;uniform vec2 world;flat out int kind;
@@ -56,6 +66,13 @@ ivec2 s=ivec2((c.x+ox+dim.x)%dim.x,(c.y+oy+dim.y)%dim.y);vec4 r=texelFetch(c0,s,
 a[0]+=k*r.x;a[1]+=k*r.y;a[2]+=k*r.z;a[3]+=k*r.w;a[4]+=k*r4;}
 vec2 f[5];for(int i=0;i<5;i++){f[i]=vec2(0.);for(int j=0;j<5;j++)f[i]+=table[i*5+j]*a[j];f[i]*=weight;}
 o0=vec4(f[0],f[1]);o1=vec4(f[2],f[3]);o2=vec4(f[4],0.,0.);}`,
+    // Each spark lays a soft mound in its own species' channel; the dust of that species climbs it and circles it (see step), so every
+    // spark gathers a small turning cloud of the dust that lives at its own depth.
+    haloV: HEAD + `uniform sampler2D state;uniform int side;uniform int every;uniform vec2 world;flat out int kind;
+void main(){int id=gl_VertexID*every;vec4 p=texelFetch(state,ivec2(id%side,id/side),0);kind=id%5;gl_Position=vec4(p.xy/world*2.,0.,1.);gl_PointSize=17.;}`,
+    haloF: HEAD + `flat in int kind;layout(location=0) out vec4 o0;layout(location=1) out vec4 o1;
+void main(){vec2 q=(gl_PointCoord-.5)*17.;float g=max(0.,exp(-dot(q,q)/32.)-.105)/.895;
+o0=vec4(float(kind==0),float(kind==1),float(kind==2),float(kind==3))*g;o1=vec4(float(kind==4)*g,0.,0.,0.);}`,
     blurX: HEAD + `uniform sampler2D d1;out vec4 o;
 void main(){ivec2 dim=textureSize(d1,0),c=ivec2(gl_FragCoord.xy);vec3 s=vec3(0.);
 for(int k=-${RADIUS};k<=${RADIUS};k++)s+=texelFetch(d1,ivec2((c.x+k+dim.x)%dim.x,c.y),0).y*exp(-float(k*k)*${SIGMA});o=vec4(s,1.);}`,
@@ -69,32 +86,52 @@ void main(){ivec2 dim=textureSize(u,0),c=ivec2(gl_FragCoord.xy);
 float l=texelFetch(u,ivec2((c.x+dim.x-1)%dim.x,c.y),0).x,r=texelFetch(u,ivec2((c.x+1)%dim.x,c.y),0).x,d=texelFetch(u,ivec2(c.x,(c.y+dim.y-1)%dim.y),0).x,t=texelFetch(u,ivec2(c.x,(c.y+1)%dim.y),0).x;
 o=vec4(l-r,d-t,0.,1.);}`,
     // One step for every point. Friction is applied over time, not per frame, so 60 Hz and 120 Hz screens move alike:
-    // the velocity closes in on the speed the force would settle at. Scrolling blows on the points, each species a little
-    // more than the last, so the sheets slide over one another while the page moves.
-    step: HEAD + `uniform sampler2D state,f0,f1,f2,grad;uniform vec2 world;uniform float pace;uniform vec4 stir;uniform vec4 ring;uniform float wind;out vec4 o;
-void main(){ivec2 t=ivec2(gl_FragCoord.xy);vec4 p=texelFetch(state,t,0);int kind=(t.y*textureSize(state,0).x+t.x)%5;vec2 uv=p.xy/world+.5;
+    // the velocity closes in on the speed the force would settle at. Scrolling blows on the points, the nearer layers more,
+    // so the sheets slide over one another while the page moves. stir and ring are given as places on the screen (world units from its
+    // middle) and placed in each point's own layer.
+    step: HEAD + SPACE + `uniform sampler2D state,f0,f1,f2,grad,h0,h1;uniform vec2 world;uniform float pace;uniform vec4 stir;uniform vec4 ring;uniform float wind;uniform float star;out vec4 o;
+float mound(vec2 uv,int kind){return kind<4?textureLod(h0,uv,0.)[kind]:textureLod(h1,uv,0.).x;}
+void main(){ivec2 t=ivec2(gl_FragCoord.xy);vec4 p=texelFetch(state,t,0);int id=t.y*textureSize(state,0).x+t.x,kind=id%5;vec2 uv=p.xy/world+.5;
+float z=depthOf(id),g=near(z);vec2 e=gaze(z);
 vec2 F=kind==0?textureLod(f0,uv,0.).xy:kind==1?textureLod(f0,uv,0.).zw:kind==2?textureLod(f1,uv,0.).xy:kind==3?textureLod(f1,uv,0.).zw:textureLod(f2,uv,0.).xy;
-F+=textureLod(grad,uv,0.).xy;float m=length(F);if(m>${FLOAT(K.maxForce)})F*=${FLOAT(K.maxForce)}/m;
+F+=textureLod(grad,uv,0.).xy;
+if(star>0.&&id%every!=0){vec2 c=1./vec2(textureSize(h0,0));vec2 up=vec2(mound(uv+vec2(c.x,0.),kind)-mound(uv-vec2(c.x,0.),kind),mound(uv+vec2(0.,c.y),kind)-mound(uv-vec2(0.,c.y),kind));
+F+=(up*4.5+vec2(-up.y,up.x)*9.)*star;}
+float m=length(F);if(m>${FLOAT(K.maxForce)})F*=${FLOAT(K.maxForce)}/m;
 vec2 rest=F*${FLOAT(K.dt * (1 - K.friction) / K.friction)},v=rest+(p.zw-rest)*pow(${FLOAT(1 - K.friction)},pace);
 m=length(v);if(m>${FLOAT(K.maxVelocity)})v*=${FLOAT(K.maxVelocity)}/m;
-vec2 d=mod(p.xy-stir.xy+world*.5,world)-world*.5;v+=stir.zw*exp(-dot(d,d)/50.);
-d=mod(p.xy-ring.xy+world*.5,world)-world*.5;m=length(d);v+=d/max(m,1e-4)*ring.w*smoothstep(5.,0.,abs(m-ring.z));
-v.y+=wind*(.45+.3*float(kind));
+vec2 d=mod(p.xy-e-stir.xy/g+world*.5,world)-world*.5;v+=stir.zw/g*exp(-dot(d,d)/50.);
+d=mod(p.xy-e-ring.xy/g+world*.5,world)-world*.5;m=length(d);v+=d/max(m,1e-4)*ring.w*smoothstep(5.,0.,abs(m-ring.z/g));
+v.y+=wind*mix(.7,1.3,z);
 vec2 x=p.xy+v*(${FLOAT(K.dt)}*pace);x=mod(x+world*.5,world)-world*.5;o=vec4(x,v);}`,
     half: HEAD + "uniform sampler2D state;out vec4 o;void main(){o=texelFetch(state,ivec2(gl_FragCoord.xy)*2,0);}",
-    // Dust: each point a short stroke along its heading, in five weights of the ink; a few are the spark of the mark, upright and steady.
-    // The canvas is fixed behind the page and looks into the field through an eye that scrolling moves (position and zoom). At the top of the
+    // Dust: each point a short stroke along its heading, in five weights of the ink; a few are the spark of the mark, turned to the way
+    // it is heading (user 11-29), with a faint glow, small when far and large when near; the dust around
+    // a spark (its mound, see haloV) is drawn brighter, so each spark carries a lit cloud.
+    // The canvas is fixed behind the page and looks into the field through an eye that scrolling and the pointer move. At the top of the
     // page the dust is faint behind the text and full beside it; further down (deep) it is an even, quiet ground.
-    dustV: HEAD + `uniform sampler2D state;uniform int side;uniform int every;uniform vec2 fit;uniform float ratio;uniform vec3 show;uniform float edge;uniform vec2 world;uniform vec3 eye;uniform float deep;
-out vec2 dir;flat out vec2 look;const float TONE[5]=float[5](.04,.015,.15,.24,.08);
-void main(){vec4 p=texelFetch(state,ivec2(gl_VertexID%side,gl_VertexID/side),0);vec2 c=(mod(p.xy-eye.xy+world*.5,world)-world*.5)*fit*eye.z;gl_Position=vec4(c,0.,1.);
-float sp=length(p.zw);dir=sp>1e-4?p.zw/sp:vec2(1.,0.);bool spark=gl_VertexID%every==0;vec2 uv=c*.5+.5;
-float fade=mix(smoothstep(1.,.86,uv.y)*mix(.1,1.,smoothstep(edge-.06,edge+.22,uv.x)),.3,deep);
-look=vec2(fade*(spark?show.y:TONE[gl_VertexID%5]*show.x*show.z),spark?1.:0.);gl_PointSize=(spark?11.:4.)*ratio*mix(1.,eye.z,.5);}`,
-    dustF: HEAD + `in vec2 dir;flat in vec2 look;uniform vec3 ink;uniform float ratio;out vec4 o;
-void main(){vec2 q=(gl_PointCoord-.5)*vec2(1.,-1.);float a;
-if(look.y>.5){vec2 s=abs(q)*11.;a=clamp(max(4.7-2.*s.x-s.y,(4.7-s.x)*.5-s.y)*ratio*.8+.5,0.,1.);}
-else{q*=4.;a=clamp((1.25-abs(dot(q,dir)))*ratio+.5,0.,1.)*clamp((.42-abs(dot(q,vec2(-dir.y,dir.x))))*ratio+.5,0.,1.);}
+    dustV: HEAD + SPACE + `uniform sampler2D state;uniform int side;uniform vec2 fit;uniform float ratio;uniform vec3 show;uniform float edge;uniform vec2 world;uniform float deep;uniform float clock;uniform sampler2D h0,h1;
+out vec2 dir;flat out vec4 look;const float TONE[5]=float[5](.05,.05,.15,.24,.085);
+float mound(vec2 uv,int kind){return kind<4?textureLod(h0,uv,0.)[kind]:textureLod(h1,uv,0.).x;}
+void main(){int id=gl_VertexID;vec4 p=texelFetch(state,ivec2(id%side,id/side),0);bool spark=id%every==0;float z=depthOf(id),g=near(z);
+// Past the plane in focus a point goes soft: it is drawn larger and fainter, and only some are drawn, each standing for its neighbours.
+uint h=uint(id)*2246822519u;float blur=max(0.,z+(float((h>>4)&255u)/255.-.5)*.12-.55)*11.,keep=1./(1.+blur*blur*.9);
+if(!spark&&float(h>>8)/16777216.>keep){gl_Position=vec4(2.,2.,2.,1.);gl_PointSize=1.;look=vec4(0.);dir=vec2(1.,0.);return;}
+vec2 c=(mod(p.xy-gaze(z)+world*.5,world)-world*.5)*fit*g;gl_Position=vec4(c,0.,1.);
+float sp=length(p.zw);dir=sp>1e-4?p.zw/sp:vec2(1.,0.);vec2 uv=c*.5+.5;
+float fade=mix(smoothstep(1.,.86,uv.y)*mix(.1,1.,smoothstep(edge-.06,edge+.22,uv.x)),.3,deep),grow=mix(1.,eye.w,.5);
+// A spark drifts nearer and further in its own slow time (larger and softer as it comes, smaller and crisp as it goes), breathes, and now and
+// then flashes for a moment (user 11-29: sparks may twinkle and breathe).
+if(spark){float own=float(id%89)*.71,zs=clamp(z+.24*sin(clock*.3+own),0.,1.),breath=sin(clock*1.05+own*2.3),flash=pow(max(0.,sin(clock*(.7+fract(own)*.6)+own*5.)),30.);
+blur=max(0.,zs-.62)*14.;float size=(mix(2.6,8.5,zs)*(1.+.1*breath+.3*flash)*5.+2.*blur)*grow;
+look=vec4(min(1.,fade*show.y*mix(.55,1.,1.-abs(zs-.5)*2.)*(.82+.18*breath)*(1.+1.2*flash)),1.+flash,blur,size);gl_PointSize=size*ratio;}
+else{float size=(4.+2.*blur)*mix(.78,1.3,z)*grow;look=vec4(fade*TONE[id%5]*(1.+2.*mound(p.xy/world+.5,id%5))*show.x*show.z/(keep*(1.25+blur)*(.42+blur)/.525),0.,blur,size);gl_PointSize=size*ratio;}}`,
+    dustF: HEAD + `in vec2 dir;flat in vec4 look;uniform vec3 ink;uniform float ratio;out vec4 o;
+void main(){vec2 q=(gl_PointCoord-.5)*vec2(1.,-1.)*look.w;float a,b=look.z;
+if(look.y>.5){float r=(look.w-2.*b)/5.,d=length(q);vec2 s=abs(vec2(dot(q,dir),dot(q,vec2(-dir.y,dir.x))));
+a=clamp(max(r-2.*s.x-s.y,r-s.x-2.*s.y)/2.236/(1./ratio+b*.6)+.5,0.,1.);
+a=max(a,.2*look.y*max(0.,exp(-d*d/(4.5*r*r))-.25)/.75);}
+else{float s=look.w/(4.+2.*b),soft=1./ratio+b;a=clamp((1.25*s-abs(dot(q,dir)))/soft+.5,0.,1.)*clamp((.42*s-abs(dot(q,vec2(-dir.y,dir.x))))/soft+.5,0.,1.);}
 a*=look.x;o=vec4(ink*a,a);}`,
     // Grille: the plate and its holes stay as they are (9px pitch, 2.2px holes, whole holes only); the light behind each hole is how much
     // of two species is flowing there, kept under half so the spark stencilled into the plate (a steady light of its own) and the pointer
@@ -140,12 +177,12 @@ o=vec4(tone*hole+vec3(.11*lip),hole+.11*lip);}`
       return true;
     };
     const names = ["coarse", "pull", "blurX", "blurY", "slope", "step", "half"];
-    if (!build("count", SOURCES.countV, SOURCES.countF) || !names.every(name => build(name, QUAD, SOURCES[name]) || (said = name + ": " + said, false))) return no("shader " + said.slice(0, 300));
+    if (!build("count", SOURCES.countV, SOURCES.countF) || !build("halo", SOURCES.haloV, SOURCES.haloF) || !names.every(name => build(name, QUAD, SOURCES[name]) || (said = name + ": " + said, false))) return no("shader " + said.slice(0, 300));
     if (!(dust ? build("draw", SOURCES.dustV, SOURCES.dustF) : build("draw", QUAD, SOURCES.grille))) return no("shader draw: " + said.slice(0, 300));
 
     // World: as wide and as tall as the canvas wants, in whole coarse cells, never under 64 units (the reach is 25, and it wraps).
     const box = canvas.getBoundingClientRect(), aspect = box.width / Math.max(1, box.height);
-    const cells = dust ? [Math.max(32, Math.min(128, 2 * Math.round(24 * aspect))), 48] : [48, 36];
+    const cells = dust ? [Math.max(32, Math.min(128, 2 * Math.round(30 * aspect))), 60] : [48, 36];
     const world = [cells[0] * COARSE, cells[1] * COARSE], fine = [cells[0] * 4, cells[1] * 4];
     const texture = (width, height, half, linear, data) => {
       const made = gl.createTexture(); gl.bindTexture(gl.TEXTURE_2D, made);
@@ -164,6 +201,7 @@ o=vec4(tone*hole+vec3(.11*lip),hole+.11*lip);}`
       return { buffer, textures, width, height };
     };
     const counted = target(fine[0], fine[1], true, false, 2), coarse = target(cells[0], cells[1], true, true, 2), pulled = target(cells[0], cells[1], true, true, 3);
+    const haloed = target(fine[0], fine[1], true, true, 2);
     const blurredX = target(fine[0], fine[1], false, false), blurred = target(fine[0], fine[1], false, false), slope = target(fine[0], fine[1], true, true);
     const kern = kernel(), kernTexture = texture(kern.side, kern.side, false, false, kern.data);
     if (!whole) return no("target " + broken);
@@ -186,7 +224,8 @@ o=vec4(tone*hole+vec3(.11*lip),hole+.11*lip);}`
         if (sites.length) {
           const spark = dust && index % every === 0, site = sites[spark ? (index / every) % sites.length : Math.floor(Math.random() * sites.length)];
           const spread = spark ? 0 : .45 * Math.sqrt(-2 * Math.log(1 - Math.random())), turn = Math.random() * 6.2832;
-          x = (site[0] - box.width / 2) / scale + spread * Math.cos(turn); y = -(site[1] - box.height / 2) / scale + spread * Math.sin(turn);
+          const nearness = 1 + .6 * LAYER[index % SPECIES];   // the layer's own magnification, so the site is where it is seen
+          x = (site[0] - box.width / 2) / scale / nearness + spread * Math.cos(turn); y = -(site[1] - box.height / 2) / scale / nearness + spread * Math.sin(turn);
         }
         data[index * 4] = ((x + world[0] * 1.5) % world[0]) - world[0] / 2; data[index * 4 + 1] = ((y + world[1] * 1.5) % world[1]) - world[1] / 2;
       }
@@ -209,12 +248,19 @@ o=vec4(tone*hole+vec3(.11*lip),hole+.11*lip);}`
     };
     const bind = (set, name, unit, made) => { gl.activeTexture(gl.TEXTURE0 + unit); gl.bindTexture(gl.TEXTURE_2D, made); gl.uniform1i(set(name), unit); };
     const fill = () => { gl.bindVertexArray(quad); gl.drawArrays(gl.TRIANGLES, 0, 3); };
-    let stir = [0, 0, 0, 0], ringNow = [0, 0, 0, 0], wind = 0, centreAt = [0, 0];
+    let stir = [0, 0, 0, 0], ringNow = [0, 0, 0, 0], wind = 0, eye = [0, 0, 0, 1], depth = opt.depth === false ? 0 : 1;
+    const sparks = (opt.sites || []).length > 0 || opt.sparks;
     const advance = pace => {
       const weight = world[0] * world[1] / (side * side);   // one point's share of the density; the reference has one point per square unit
       let set = use("count", counted); gl.clearColor(0, 0, 0, 0); gl.clear(gl.COLOR_BUFFER_BIT); gl.enable(gl.BLEND); gl.blendFunc(gl.ONE, gl.ONE);
       bind(set, "state", 0, states[current].textures[0]); gl.uniform1i(set("side"), side); gl.uniform2f(set("world"), world[0], world[1]);
-      gl.bindVertexArray(none); gl.drawArrays(gl.POINTS, 0, side * side); gl.disable(gl.BLEND);
+      gl.bindVertexArray(none); gl.drawArrays(gl.POINTS, 0, side * side);
+      if (dust && sparks) {
+        set = use("halo", haloed); gl.clear(gl.COLOR_BUFFER_BIT); bind(set, "state", 0, states[current].textures[0]);
+        gl.uniform1i(set("side"), side); gl.uniform1i(set("every"), every); gl.uniform2f(set("world"), world[0], world[1]);
+        gl.drawArrays(gl.POINTS, 0, Math.ceil(side * side / every));
+      }
+      gl.disable(gl.BLEND);
       set = use("coarse", coarse); bind(set, "d0", 0, counted.textures[0]); bind(set, "d1", 1, counted.textures[1]); fill();
       set = use("pull", pulled); bind(set, "c0", 0, coarse.textures[0]); bind(set, "c1", 1, coarse.textures[1]); bind(set, "kern", 2, kernTexture);
       gl.uniform1f(set("weight"), weight); gl.uniform1fv(set("table"), TABLE); fill();
@@ -223,7 +269,9 @@ o=vec4(tone*hole+vec3(.11*lip),hole+.11*lip);}`
       set = use("slope", slope); bind(set, "u", 0, blurred.textures[0]); fill();
       set = use("step", states[1 - current]); bind(set, "state", 0, states[current].textures[0]);
       bind(set, "f0", 1, pulled.textures[0]); bind(set, "f1", 2, pulled.textures[1]); bind(set, "f2", 3, pulled.textures[2]); bind(set, "grad", 4, slope.textures[0]);
-      gl.uniform2f(set("world"), world[0], world[1]); gl.uniform1f(set("pace"), pace); gl.uniform4fv(set("stir"), stir); gl.uniform4fv(set("ring"), ringNow); gl.uniform1f(set("wind"), wind); fill();
+      gl.uniform2f(set("world"), world[0], world[1]); gl.uniform1f(set("pace"), pace); bind(set, "h0", 5, haloed.textures[0]); bind(set, "h1", 6, haloed.textures[1]);
+      gl.uniform4fv(set("stir"), stir); gl.uniform4fv(set("ring"), ringNow); gl.uniform1f(set("wind"), wind);
+      gl.uniform4fv(set("eye"), eye); gl.uniform1f(set("layered"), dust ? depth : 0); gl.uniform1i(set("every"), every); gl.uniform1f(set("star"), dust && sparks ? 1 : 0); fill();
       current = 1 - current;
     };
 
@@ -231,9 +279,9 @@ o=vec4(tone*hole+vec3(.11*lip),hole+.11*lip);}`
     let width = 0, height = 0, ratio = 1, scale = 1, running = false, wanted = false, lost = false, frame = 0, last = 0, age = 0, shown = false;
     let ink = [1, 1, 1], live = false, entered = false, px = 0, py = 0, sx = 0, sy = 0, glow = 0, rx = 0, ry = 0, pressed = -1e9, slow = 0, counted60 = 0, late = 26, edge = .42;
     // The eye: where in the field the middle of the canvas looks, and how close. Scrolling moves it (see scroll() below).
-    let eyeX = 0, eyeY = 0, zoom = 1, deep = 0, top = 0, topNow = 0, far = 0, fold = 1, gust = 0;
+    let swayX = 0, swayY = 0, deep = 0, top = 0, topNow = 0, far = 0, fold = 1, gust = 0;
     const pulse = [];
-    const local = (x, y) => [eyeX + (x - width / 2) / (scale * zoom), eyeY - (y - height / 2) / (scale * zoom)];   // CSS pixels in the canvas to world units
+    const screen = (x, y) => [(x - width / 2) / scale, -(y - height / 2) / scale];   // CSS pixels in the canvas to world units from its middle
     const size = () => {
       const now = canvas.getBoundingClientRect(); ratio = Math.min(window.devicePixelRatio || 1, 2);
       const w = Math.round(now.width * ratio), h = Math.round(now.height * ratio);
@@ -248,10 +296,12 @@ o=vec4(tone*hole+vec3(.11*lip),hole+.11*lip);}`
         gl.enable(gl.BLEND); gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA);
         bind(set, "state", 0, states[current].textures[0]); gl.uniform1i(set("side"), side); gl.uniform1i(set("every"), every);
         gl.uniform2f(set("fit"), scale * 2 / width, scale * 2 / height); gl.uniform1f(set("ratio"), ratio); gl.uniform3fv(set("ink"), ink); gl.uniform1f(set("edge"), edge);
-        gl.uniform2f(set("world"), world[0], world[1]); gl.uniform3f(set("eye"), eyeX, eyeY, zoom); gl.uniform1f(set("deep"), deep);
+        gl.uniform2f(set("world"), world[0], world[1]); gl.uniform4fv(set("eye"), eye); gl.uniform1f(set("layered"), depth); gl.uniform1f(set("deep"), deep); gl.uniform1f(set("clock"), age / 1000);
+        gl.uniform1i(set("every"), every);
         // Dust comes up after the sparks; with more points each one is fainter, so the field keeps its weight.
         const rise = Math.min(1, Math.max(0, (age - 350) / 1600));
-        gl.uniform3f(set("show"), rise * rise * (3 - 2 * rise), .34 * Math.min(1, age / 500), Math.min(1.25, 512 / side));
+        gl.uniform3f(set("show"), rise * rise * (3 - 2 * rise), .8 * Math.min(1, age / 500), Math.min(1.25, 512 / side));
+        bind(set, "h0", 1, haloed.textures[0]); bind(set, "h1", 2, haloed.textures[1]);
         gl.bindVertexArray(none); gl.drawArrays(gl.POINTS, 0, side * side); gl.disable(gl.BLEND);
       } else {
         bind(set, "c0", 0, coarse.textures[0]); bind(set, "c1", 1, coarse.textures[1]);
@@ -276,15 +326,18 @@ o=vec4(tone*hole+vec3(.11*lip),hole+.11*lip);}`
       // The first frames only time the screen: some run at 30 a second (low power mode, some laptops), and late must mean later than that.
       if (pulse.length < 24) { pulse.push(gap); if (pulse.length === 24) { pulse.sort((a, b) => a - b); late = Math.max(26, pulse[6] * 1.5); } frame = requestAnimationFrame(tick); return; }
       const step = Math.min(2, Math.max(.25, gap / 16.667));
-      // Scrolling moves the eye through the field: it follows the page at four tenths of its speed (so the dust sits behind the page, not on it)
-      // and comes a little closer towards the foot; it eases after the page rather than jumping with it. How fast the page is moving becomes a wind.
+      // Scrolling moves the eye through the field: the far layer follows the page at a quarter of its speed and the near one at eight tenths
+      // (so the dust sits behind the page, in depth), and the eye comes a little closer towards the foot; it eases after the page rather than jumping with it. How fast the page is moving becomes a wind.
       if (dust) {
         const before = topNow; topNow += (top - topNow) * (1 - Math.exp(-gap / 90));
         if (Math.abs(top - topNow) < .05) topNow = top;
         gust += (Math.max(-50, Math.min(50, (topNow - before) / step)) - gust) * (1 - Math.exp(-gap / 160));
         if (Math.abs(gust) < .01) gust = 0;
-        wind = gust / 50 * 1.1 * step;
-        zoom = 1 + .3 * far; eyeY = -((topNow * .4 / scale) % world[1]);
+        wind = gust / 50 * .6 * step;
+        // The eye also leans a little towards the pointer, which moves the near layers across the far ones.
+        const lean = live ? screen(sx, sy) : [0, 0], ease = 1 - Math.exp(-gap / 420);
+        swayX += (lean[0] * .035 - swayX) * ease; swayY += (lean[1] * .035 - swayY) * ease;
+        eye = [swayX, swayY, topNow / scale, 1 + .3 * far];
         const into = Math.min(1, Math.max(0, topNow / fold)); deep = into * into * (3 - 2 * into);
       }
       // The pointer stirs: points near it are carried along with its movement, and a press pushes a ring outwards.
@@ -294,12 +347,12 @@ o=vec4(tone*hole+vec3(.11*lip),hole+.11*lip);}`
         const now2 = canvas.getBoundingClientRect(), tx = px - now2.left, ty = py - now2.top;
         if (!entered) { entered = true; sx = tx; sy = ty; }
         const follow = 1 - Math.exp(-gap / 80), mx = (tx - sx) * follow, my = (ty - sy) * follow; sx += mx; sy += my;
-        const grain = scale * zoom, reach = Math.hypot(mx, my) / grain / step, limit = Math.min(1, 2.5 / Math.max(reach, 1e-6));
-        carry = [mx / grain / step * limit * .9, -my / grain / step * limit * .9];
+        const reach = Math.hypot(mx, my) / scale / step, limit = Math.min(1, 2.5 / Math.max(reach, 1e-6));
+        carry = [mx / scale / step * limit * .9, -my / scale / step * limit * .9];
       }
-      const at = local(sx, sy), press = (now - pressed) / PRESS;
+      const at = screen(sx, sy), press = (now - pressed) / PRESS, centre = screen(rx, ry);
       stir = [at[0], at[1], carry[0], carry[1]];
-      ringNow = press < 1 ? [centreAt[0], centreAt[1], 320 / (scale * zoom) * (1 - (1 - press) * (1 - press)), (1 - press) * 1.4 * step] : [0, 0, 0, 0];
+      ringNow = press < 1 ? [centre[0], centre[1], 320 / scale * (1 - (1 - press) * (1 - press)), (1 - press) * 1.4 * step] : [0, 0, 0, 0];
       // It opens briskly, so the matrix has come apart within a few seconds, then settles to its calm pace. The grille is run ahead instead.
       const opening = dust ? Math.max(0, 1 - age / 5200) : 0, pace = (CALM + (.95 - CALM) * opening * opening) * step;
       if (!dust && age === 0) for (let ahead = 0; ahead < 260; ahead += 1) advance(1);
@@ -320,19 +373,28 @@ o=vec4(tone*hole+vec3(.11*lip),hole+.11*lip);}`
     if (window.ResizeObserver) new ResizeObserver(size).observe(canvas);
     window.addEventListener("resize", size, { passive: true });
     size();
-    return {
+    const api = {
       play,
       move(x, y) { px = x; py = y; live = true; },
       leave() { live = false; entered = false; },
-      press(x, y) { const now = canvas.getBoundingClientRect(); rx = x - now.left; ry = y - now.top; centreAt = local(rx, ry); pressed = performance.now(); },
+      press(x, y) { const now = canvas.getBoundingClientRect(); rx = x - now.left; ry = y - now.top; pressed = performance.now(); },
       // Dust only. top: how far the page is scrolled, in CSS pixels; share: the same as a share of the whole way down; turn: the scroll
       // distance over which the dust goes from its place beside the hero text to an even ground behind the page.
       scroll(to, share, turn) { top = to; far = Math.min(1, Math.max(0, share)); fold = Math.max(1, turn); if (!age) topNow = to; },
       ink(r, g, b) { ink = [r, g, b]; },
       // Where the text beside the dust ends, as a share of the canvas width: the dust is kept faint up to there.
       clear(share) { edge = Math.min(.9, Math.max(.2, share)); },
-      get points() { return side * side; }
+      get points() { return side * side; },
+      // For measuring: the time one frame takes (step and draw, the graphics chip made to finish), with the layers or as one flat sheet.
+      bench(frames = 60, layers = true) {
+        const was = depth, pixel = new Uint8Array(4); depth = layers ? 1 : 0;
+        const run = () => { for (let index = 0; index < frames; index += 1) { advance(CALM); draw(performance.now()); } gl.readPixels(0, 0, 1, 1, gl.RGBA, gl.UNSIGNED_BYTE, pixel); };
+        run(); const start = performance.now(); run(); const each = (performance.now() - start) / frames;
+        depth = was; return +each.toFixed(2);
+      }
     };
+    canvas.flow = api;
+    return api;
   }
   window.sbFlow = { create };
 })();
