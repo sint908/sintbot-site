@@ -91,9 +91,11 @@ o=vec4(l-r,d-t,0.,1.);}`,
     // its path, a wake that reads as the pointer passes (user 11-29 18:04: the pointer should show more, above all while it moves).
     // While a button or a finger is held down the points within reach are drawn in towards it, as the reference does with its left button
     // (ulucode's particle toy: towards the pointer by (1 - distance / range)^1.25, the same for every point; user 11-29 18:17). Let go and
-    // they come apart again by their own push. The pull stops at the outline of the spark of the mark (two rhombi, sides 1:2, as the
-    // sparks are drawn; tips about 10 units out, the same size on screen in every layer), so they settle into a spark (user 11-29 18:27;
-    // first it faded within 4 units, which made a ring).
+    // they come apart again by their own push. They settle into the spark of the mark (two rhombi, sides 1:2, as the sparks are drawn;
+    // the same size on screen in every layer; user 11-29 18:27, first it faded within 4 units, which made a ring): each point is drawn to
+    // an outline of its own between 3.5 and 7.5 units out (tips about 54px on a desktop), pushed out if it is inside it, so the spark is
+    // a thick stroke, and in that band the points are slowed, so the flow's own push does not carry them round the outline and empty
+    // an arm (user 11-29 18:34: a thicker edge, a smaller spark, a stronger pull; the pull stopped at one outline about 10 units out).
     // hold: x, y, strength (already eased in and scaled by the pace), range.
     step: HEAD + SPACE + `uniform sampler2D state,f0,f1,f2,grad;uniform vec2 world;uniform float pace;uniform vec4 stir;uniform vec4 hold;uniform float wind;out vec4 o;
 void main(){ivec2 t=ivec2(gl_FragCoord.xy);vec4 p=texelFetch(state,t,0);int id=t.y*textureSize(state,0).x+t.x,kind=id%5;vec2 uv=p.xy/world+.5;
@@ -105,8 +107,8 @@ float k=pow(${FLOAT(1 - K.friction)},pace);vec2 rest=F*${FLOAT(K.dt * (1 - K.fri
 // The flow's own forces never pass the speed limit; what the pointer or a press adds above it fades with friction instead of being cut.
 m=length(v);float cap=max(${FLOAT(K.maxVelocity)},length(p.zw)*k);if(m>cap)v*=cap/m;
 vec2 d=mod(p.xy-e-stir.xy/g+world*.5,world)-world*.5;float r2=dot(d,d),reach=exp(-r2/140.);v+=stir.zw/g*reach;v+=d*inversesqrt(max(r2,1e-4))*length(stir.zw)/g*.5*reach;
-if(hold.z>0.){d=mod(hold.xy/g-p.xy+e+world*.5,world)-world*.5;m=length(d);vec2 a=abs(d)*g;float f=min(2.*a.x+a.y,a.x+2.*a.y);
-v+=d/max(m,1e-4)*hold.z*pow(1.-min(m/(hold.w/g),1.),1.25)*smoothstep(8.5,11.,f);}
+if(hold.z>0.){d=mod(hold.xy/g-p.xy+e+world*.5,world)-world*.5;m=length(d);vec2 a=abs(d)*g;float s=min(2.*a.x+a.y,a.x+2.*a.y)-5.5-(float((uint(id)*2654435761u)>>8)/16777216.-.5)*4.;
+float n=pow(1.-min(m/(hold.w/g),1.),1.25);v+=d/max(m,1e-4)*hold.z*n*clamp(s/.6,-1.,1.);v*=1.-min(hold.z*.6,.5)*n*exp(-s*s*.3);}
 v.y+=wind*mix(.7,1.3,z);
 vec2 x=p.xy+v*(${FLOAT(K.dt)}*pace);x=mod(x+world*.5,world)-world*.5;o=vec4(x,v);}`,
     half: HEAD + "uniform sampler2D state;out vec4 o;void main(){o=texelFetch(state,ivec2(gl_FragCoord.xy)*2,0);}",
@@ -116,10 +118,12 @@ vec2 x=p.xy+v*(${FLOAT(K.dt)}*pace);x=mod(x+world*.5,world)-world*.5;o=vec4(x,v)
     // The canvas is fixed behind the page and looks into the field through an eye that scrolling and the pointer move. At the top of the
     // page the dust is faint behind the text and full beside it; further down (deep) it is an even, quiet ground.
     dustV: HEAD + SPACE + `uniform sampler2D state;uniform int side;uniform vec2 fit;uniform float ratio;uniform vec3 show;uniform float edge;uniform vec2 world;uniform float deep;uniform float clock;uniform float sparkSize;
-out vec2 dir;flat out vec4 look;const float TONE[5]=float[5](.05,.05,.15,.24,.085);
+out vec2 dir;flat out vec4 look;const float TONE[5]=float[5](.08,.065,.15,.24,.1);
 void main(){int id=gl_VertexID;vec4 p=texelFetch(state,ivec2(id%side,id/side),0);bool spark=id%every==0;float z=depthOf(id),g=near(z);
 // Past the plane in focus a point goes soft: it is drawn larger and fainter, and only some are drawn, each standing for its neighbours.
-uint h=uint(id)*2246822519u;float blur=max(0.,z+(float((h>>4)&255u)/255.-.5)*.12-.55)*11.,keep=1./(1.+blur*blur*.9);
+// The plane in focus is a little nearer than it was and the near layers soften less, so more of the dust reads as fine strokes (user 11-29 18:35:
+// clearer points; there were more soft blots).
+uint h=uint(id)*2246822519u;float blur=max(0.,z+(float((h>>4)&255u)/255.-.5)*.12-.66)*9.,keep=1./(1.+blur*blur*.9);
 if(!spark&&float(h>>8)/16777216.>keep){gl_Position=vec4(2.,2.,2.,1.);gl_PointSize=1.;look=vec4(0.);dir=vec2(1.,0.);return;}
 vec2 c=(mod(p.xy-gaze(z)+world*.5,world)-world*.5)*fit*g;gl_Position=vec4(c,0.,1.);
 float sp=length(p.zw);dir=sp>1e-4?p.zw/sp:vec2(1.,0.);vec2 uv=c*.5+.5;
@@ -129,13 +133,13 @@ float fade=mix(smoothstep(1.,.86,uv.y)*mix(.1,1.,smoothstep(edge-.06,edge+.22,uv
 // About 5 to 10px across on a desktop, the near ones cut most (user 11-29 18:03 and 18:20: the large ones smaller still; they were 6 to 20px).
 if(spark){float zs=clamp(z+.24*sin(clock*.3+float(id%89)*.71),0.,1.);blur=max(0.,zs-.62)*7.*sparkSize;float size=(mix(2.2,4.,zs)*2.4*sparkSize+2.*blur)*grow;
 look=vec4(fade*show.y*mix(.55,1.,1.-abs(zs-.5)*2.),1.,blur,size);gl_PointSize=size*ratio;}
-else{float size=(4.+2.*blur)*mix(.78,1.3,z)*grow;look=vec4(fade*TONE[id%5]*show.x*show.z/(keep*(1.25+blur)*(.42+blur)/.525),0.,blur,size);gl_PointSize=size*ratio;}}`,
+else{float size=(4.+2.*blur)*mix(.78,1.3,z)*grow;look=vec4(fade*TONE[id%5]*show.x*show.z/(keep*(1.25+blur)*(.5+blur)/.625),0.,blur,size);gl_PointSize=size*ratio;}}`,
     dustF: HEAD + `in vec2 dir;flat in vec4 look;uniform vec3 ink;uniform float ratio;out vec4 o;
 void main(){vec2 q=(gl_PointCoord-.5)*vec2(1.,-1.)*look.w;float a,b=look.z;
 if(look.y>.5){float r=(look.w-2.*b)/2.4;vec2 s=abs(vec2(dot(q,dir),dot(q,vec2(-dir.y,dir.x))));
 a=clamp(max(r-2.*s.x-s.y,r-s.x-2.*s.y)/2.236/(1./ratio+b*.6)+.5,0.,1.);
 }
-else{float s=look.w/(4.+2.*b),soft=1./ratio+b;a=clamp((1.25*s-abs(dot(q,dir)))/soft+.5,0.,1.)*clamp((.42*s-abs(dot(q,vec2(-dir.y,dir.x))))/soft+.5,0.,1.);}
+else{float s=look.w/(4.+2.*b),soft=1./ratio+b;a=clamp((1.25*s-abs(dot(q,dir)))/soft+.5,0.,1.)*clamp((.5*s-abs(dot(q,vec2(-dir.y,dir.x))))/soft+.5,0.,1.);}
 a*=look.x;o=vec4(ink*a,a);}`,
     // Grille: the plate and its holes stay as they are (9px pitch, 2.2px holes, whole holes only); the light behind each hole is how much
     // of two species is flowing there, kept under half so the spark stencilled into the plate (a steady light of its own) and the pointer
@@ -278,7 +282,7 @@ o=vec4(tone*hole+vec3(.11*lip),hole+.11*lip);}`
       current = 1 - current;
     };
 
-    const CALM = opt.calm || .22, PRESS = 900, GATHER = 2.4, GATHER_REACH = 28;   // gathering: velocity per unit of pace at the pointer; reach in world units
+    const CALM = opt.calm || .22, PRESS = 900, GATHER = 4, GATHER_REACH = 30;   // gathering: velocity per unit of pace at the pointer; reach in world units
     let width = 0, height = 0, ratio = 1, scale = 1, running = false, wanted = false, lost = false, frame = 0, last = 0, age = 0, shown = false;
     let ink = [1, 1, 1], live = false, entered = false, px = 0, py = 0, sx = 0, sy = 0, glow = 0, rx = 0, ry = 0, pressed = -1e9, holding = false, down = 0, slow = 0, counted60 = 0, late = 26, edge = .42;
     // The eye: where in the field the middle of the canvas looks, and how close. Scrolling moves it (see scroll() below).
@@ -301,9 +305,10 @@ o=vec4(tone*hole+vec3(.11*lip),hole+.11*lip);}`
         gl.uniform2f(set("fit"), scale * 2 / width, scale * 2 / height); gl.uniform1f(set("ratio"), ratio); gl.uniform3fv(set("ink"), ink); gl.uniform1f(set("edge"), edge);
         gl.uniform2f(set("world"), world[0], world[1]); gl.uniform4fv(set("eye"), eye); gl.uniform1f(set("layered"), depth); gl.uniform1f(set("deep"), deep); gl.uniform1f(set("clock"), age / 1000); gl.uniform1f(set("sparkSize"), opt.spark || 1);
         gl.uniform1i(set("every"), every);
-        // Dust comes up after the sparks; with more points each one is fainter, so the field keeps its weight.
+        // Dust comes up after the sparks; with more points each one is fainter, but not below its weight at 512² (user 11-29 18:35: clearer;
+        // at 768² each was at two thirds, and the strokes were narrower and the far layer fainter).
         const rise = Math.min(1, Math.max(0, (age - 350) / 1600));
-        gl.uniform3f(set("show"), rise * rise * (3 - 2 * rise), .8 * Math.min(1, age / 500), Math.min(1.25, 512 / side));
+        gl.uniform3f(set("show"), rise * rise * (3 - 2 * rise), .8 * Math.min(1, age / 500), Math.min(1.25, Math.max(1, 512 / side)));
         gl.bindVertexArray(none); gl.drawArrays(gl.POINTS, 0, side * side); gl.disable(gl.BLEND);
       } else {
         bind(set, "c0", 0, coarse.textures[0]); bind(set, "c1", 1, coarse.textures[1]);
