@@ -79,8 +79,8 @@
     "zh": "一群一项目，模型由你选择"
   },
   "hero.titleEn": {
-    "en": "Your agents<svg class=\"hero__spark\" aria-hidden=\"true\"><use href=\"#i-spark\"/></svg><br>in the group chat",
-    "zh": "<span class=\"zh-title-line\">把你的<span class=\"zh-latin\">Agents</span><svg class=\"hero__spark\" aria-hidden=\"true\"><use href=\"#i-spark\"/></svg></span><span class=\"zh-title-line\">接进项目群</span>"
+    "en": "<span class=\"hero__lead\">Your</span><span class=\"hero__main\">agents<svg class=\"hero__spark\" aria-hidden=\"true\"><use href=\"#i-spark\"/></svg></span><span class=\"hero__tail\">in the group chat</span>",
+    "zh": "<span class=\"zh-title-line hero__lead\">把你的</span><span class=\"zh-title-line hero__main\"><span class=\"zh-latin\">Agents</span><svg class=\"hero__spark\" aria-hidden=\"true\"><use href=\"#i-spark\"/></svg></span><span class=\"zh-title-line hero__tail\">接进项目群</span>"
   },
   "hero.lede": {
     "en": "A free, open-source personal AI agent on your own Mac. Message it in Slack, Feishu or WeCom and it puts Claude Code or Codex to work: your assistant when you are on your own, the team's teammate in a channel or project group. Choose GPT, Claude, GLM, DeepSeek, MiniMax or Kimi. Your files and project memory stay on your machine.",

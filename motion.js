@@ -576,6 +576,71 @@ void main() {
     return { play };
   }
 
+  // The flow field (flow.js) as the ground of the whole page: one canvas fixed behind everything, dust in the ink colour, a few of the points
+  // drawn as the spark of the mark. It opens on the sites of the still spark texture of the hero, which it replaces, then comes apart and keeps
+  // flowing. Scrolling moves the view through the field, more slowly than the page, and blows on the dust; the pointer stirs it and a press
+  // pushes a ring outwards. At the top it keeps clear of the hero text; further down it is an even, quiet ground between the plates.
+  // Only on wide screens; the still texture stays wherever this cannot run.
+  function pageFlow(hero) {
+    const asked = new URLSearchParams(location.search).get("flow");
+    if (!window.sbFlow || asked === "off" || !window.matchMedia("(min-width: 768px)").matches) return;
+    const mount = document.createElement("span"), canvas = document.createElement("canvas");
+    mount.className = "page-flow"; mount.setAttribute("aria-hidden", "true"); mount.append(canvas); document.body.prepend(mount);
+    // Where the still sparks are: a 96 × 48 tile with two sparks, laid from the corner of the texture's box (see .hero::before), nearest its middle first.
+    // Only when the page opens at its top; opened further down, the dust simply starts anywhere.
+    const box = mount.getBoundingClientRect(), wide = Math.min(box.width * .64, 920), tall = Math.min(window.innerHeight * .86, 760), left = box.width - wide;
+    const sites = [], cx = left + wide * .62, cy = tall * .46;
+    if (scrollY < 40) for (let y = 18; y < box.height; y += 24) for (let x = left + ((y - 18) % 48 ? 84 : 36) - 96 * Math.ceil(left / 96 + 1); x < box.width; x += 96) if (x > 0) sites.push([x, y]);
+    sites.sort((a, b) => Math.hypot(a[0] - cx, a[1] - cy) - Math.hypot(b[0] - cx, b[1] - cy));
+    // A million points where the graphics chip is clearly strong, a quarter of that otherwise, a sixteenth on touch screens; the field drops a step by itself if frames come late.
+    let side = 512;
+    try {
+      const probe = document.createElement("canvas").getContext("webgl2"), info = probe?.getExtension("WEBGL_debug_renderer_info");
+      const chip = info ? String(probe.getParameter(info.UNMASKED_RENDERER_WEBGL)) : "";
+      if (/Apple M\d|RTX|Radeon RX|Arc\(TM\)/.test(chip)) side = 1024;
+      probe?.getExtension("WEBGL_lose_context")?.loseContext();
+    } catch (error) {}
+    if (window.matchMedia("(pointer: coarse)").matches) side = 256;
+    if (/^(256|512|1024)$/.test(asked || "")) side = Number(asked);
+    const field = window.sbFlow.create(canvas, { mode: "dust", side, sites,
+      onShow: () => hero.classList.add("has-flow"),
+      onFail: () => { hero.classList.remove("has-flow"); mount.remove(); } });
+    if (!field) { mount.remove(); return; }
+    const tint = () => { const parts = getComputedStyle(mount).color.match(/[\d.]+/g) || [18, 18, 20]; field.ink(parts[0] / 255, parts[1] / 255, parts[2] / 255); };
+    // The dust stays faint behind the hero text: tell the field where the text column ends, and how far the page has to move before the hero
+    // text has gone (from there on the dust is the same everywhere); again when the layout changes.
+    const text = hero.querySelector(".hero__lede"), keys = hero.querySelector(".hero__ctas");
+    let turn = 600;
+    const scrolled = () => field.scroll(scrollY, scrollY / Math.max(1, document.documentElement.scrollHeight - innerHeight), turn);
+    const laid = () => {
+      if (text && innerWidth) field.clear(text.getBoundingClientRect().right / innerWidth);
+      if (keys) turn = Math.max(200, (keys.getBoundingClientRect().bottom + scrollY) * .8);
+      scrolled();
+    };
+    laid(); if (window.ResizeObserver) new ResizeObserver(laid).observe(hero);
+    tint(); new MutationObserver(tint).observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme", "class"] });
+    window.addEventListener("scroll", scrolled, { passive: true });
+    window.addEventListener("pointermove", event => field.move(event.clientX, event.clientY), { passive: true });
+    document.documentElement.addEventListener("pointerleave", () => field.leave());
+    window.addEventListener("pointerdown", event => field.press(event.clientX, event.clientY), { passive: true });
+    field.play(true);
+  }
+
+  // The same flow behind the closing panel's grille: the plate and its holes are fixed, the light behind them is the flow.
+  function flowGrille(cta) {
+    if (!window.sbFlow || new URLSearchParams(location.search).get("flow") === "off") return null;
+    const mount = document.createElement("span"), canvas = document.createElement("canvas");
+    mount.className = "cta__field"; mount.setAttribute("aria-hidden", "true"); mount.append(canvas); cta.append(mount);
+    const field = window.sbFlow.create(canvas, { mode: "grille", side: 256, calm: .3,
+      onShow: () => cta.classList.add("has-gl"),
+      onFail: () => { cta.classList.remove("has-gl"); mount.remove(); } });
+    if (!field) { mount.remove(); return null; }
+    cta.addEventListener("pointermove", event => field.move(event.clientX, event.clientY));
+    cta.addEventListener("pointerleave", () => field.leave());
+    cta.addEventListener("pointerdown", event => field.press(event.clientX, event.clientY));
+    return field;
+  }
+
   // Brand details. All of it is enhancement: without it the rules, the dot field and the wordmark are simply there.
   function details() {
     const root = document.documentElement;
@@ -590,7 +655,10 @@ void main() {
       }), { rootMargin: "0px 0px -12% 0px" });
       heads.forEach(head => seen.observe(head));
     } else heads.forEach(head => head.classList.add("is-in"));
-    // Dot field in the closing panel. It is drawn by the shader in dotField(); where there is no WebGL the two CSS layers do the same job.
+    // Dust behind the page, once the entrance has had the main thread to itself.
+    const hero = document.querySelector(".hero");
+    if (hero) setTimeout(() => pageFlow(hero), 500);
+    // Dot field in the closing panel: the flow behind a grille (flowGrille), or the earlier shader (dotField) where WebGL2 is missing; with no WebGL the two CSS layers do the same job.
     // Either way it works only while the panel is on screen.
     const cta = document.querySelector(".cta");
     if (cta) {
@@ -599,7 +667,7 @@ void main() {
       const near = on => {
         cta.classList.toggle("is-near", on);
         // The field is not shown on phones, so nothing is set up there.
-        if (on && !tried && wide.matches) { tried = true; field = dotField(cta) || null; if (!field) pointerField(cta); }
+        if (on && !tried && wide.matches) { tried = true; field = flowGrille(cta) || dotField(cta) || null; if (!field) pointerField(cta); }
         field?.play(on);
       };
       if ("IntersectionObserver" in window) new IntersectionObserver(entries => near(entries[entries.length - 1].isIntersecting)).observe(cta);
