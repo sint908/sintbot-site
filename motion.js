@@ -580,17 +580,23 @@ void main() {
   // drawn as the spark of the mark. It opens on the sites of the still spark texture of the hero, which it replaces, then comes apart and keeps
   // flowing. Scrolling moves the view through the field, more slowly than the page, and blows on the dust; the pointer stirs it and a press
   // pushes a ring outwards. At the top it keeps clear of the hero text; further down it is an even, quiet ground between the plates.
-  // Only on wide screens; the still texture stays wherever this cannot run.
+  // The still texture stays wherever this cannot run.
   function pageFlow(hero) {
     const asked = new URLSearchParams(location.search).get("flow");
-    if (!window.sbFlow || asked === "off" || !window.matchMedia("(min-width: 768px)").matches) return;
+    if (!window.sbFlow || asked === "off") return;
+    // Phones too (user 11-29): there the text fills the width, so the dust is an even, quiet ground from the top instead of keeping to one side.
+    const narrow = !window.matchMedia("(min-width: 768px)").matches;
     const mount = document.createElement("span"), canvas = document.createElement("canvas");
     mount.className = "page-flow"; mount.setAttribute("aria-hidden", "true"); mount.append(canvas); document.body.prepend(mount);
-    // Where the still sparks are: a 96 × 48 tile with two sparks, laid from the corner of the texture's box (see .hero::before), nearest its middle first.
+    // Where the still sparks are: a 96 × 48 tile with two sparks (three quarters of that on phones), laid 12px and 6px in from the corner of
+    // the texture's box (see .hero::before; on phones the box is the full width and 440px tall), nearest its middle first.
     // Only when the page opens at its top; opened further down, the dust simply starts anywhere.
-    const box = mount.getBoundingClientRect(), wide = Math.min(box.width * .64, 920), tall = Math.min(window.innerHeight * .86, 760), left = box.width - wide;
+    const box = mount.getBoundingClientRect(), tile = narrow ? .75 : 1;
+    const wide = narrow ? box.width : Math.min(box.width * .64, 920), tall = narrow ? 440 : Math.min(window.innerHeight * .86, 760), left = box.width - wide;
     const sites = [], cx = left + wide * .62, cy = tall * .46;
-    if (scrollY < 40) for (let y = 18; y < box.height; y += 24) for (let x = left + ((y - 18) % 48 ? 84 : 36) - 96 * Math.ceil(left / 96 + 1); x < box.width; x += 96) if (x > 0) sites.push([x, y]);
+    if (scrollY < 40) for (let row = 0, y = 6 + 12 * tile; y < box.height; row += 1, y += 24 * tile) {
+      for (let x = left + 12 + (row % 2 ? 72 : 24) * tile - 96 * tile * Math.ceil(left / (96 * tile) + 1); x < box.width; x += 96 * tile) if (x > 0) sites.push([x, y]);
+    }
     sites.sort((a, b) => Math.hypot(a[0] - cx, a[1] - cy) - Math.hypot(b[0] - cx, b[1] - cy));
     // 590,000 points where the graphics chip is clearly strong (a million takes an M4 14 ms a frame, too close to the 16.7 it has), 65,536 on
     // Intel's built-in graphics and on touch screens (the 2018 Intel MacBook Pro is taken as the weakest laptop: 6 ms a frame at this size),
@@ -604,9 +610,9 @@ void main() {
       else if (/Intel/.test(chip)) side = 256;
       probe?.getExtension("WEBGL_lose_context")?.loseContext();
     } catch (error) {}
-    if (window.matchMedia("(pointer: coarse)").matches) side = 256;
+    if (narrow || window.matchMedia("(pointer: coarse)").matches) side = 256;
     if (/^(256|512|768|1024)$/.test(asked || "")) side = Number(asked);
-    const field = window.sbFlow.create(canvas, { mode: "dust", side, sites,
+    const field = window.sbFlow.create(canvas, { mode: "dust", side, sites, even: narrow,
       onShow: () => hero.classList.add("has-flow"),
       onFail: () => { hero.classList.remove("has-flow"); mount.remove(); } });
     if (!field) { mount.remove(); return; }
@@ -626,6 +632,9 @@ void main() {
     window.addEventListener("scroll", scrolled, { passive: true });
     window.addEventListener("pointermove", event => field.move(event.clientX, event.clientY), { passive: true });
     document.documentElement.addEventListener("pointerleave", () => field.leave());
+    // A finger that lifts is gone; a mouse that stops is still there.
+    const lifted = event => { if (event.pointerType !== "mouse") field.leave(); };
+    window.addEventListener("pointerup", lifted, { passive: true }); window.addEventListener("pointercancel", lifted, { passive: true });
     window.addEventListener("pointerdown", event => field.press(event.clientX, event.clientY), { passive: true });
     field.play(true);
   }

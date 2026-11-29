@@ -144,7 +144,8 @@ o=vec4(tone*hole+vec3(.11*lip),hole+.11*lip);}`
   };
 
   // opt: mode "dust" | "grille", side (points = side²), calm (speed once settled, 1 = the reference), sites (dust only: where the still
-  // sparks are, CSS pixels from the canvas corner, nearest the middle of the field first), onFail (called once if it has to give up).
+  // sparks are, CSS pixels from the canvas corner, nearest the middle of the field first), even (dust only: the same quiet level everywhere
+  // from the start, for screens where the text fills the width), onFail (called once if it has to give up).
   function create(canvas, opt) {
     let gl = null;
     try { gl = canvas.getContext("webgl2", { alpha: true, premultipliedAlpha: true, antialias: false, depth: false, stencil: false }); } catch (error) {}
@@ -317,7 +318,7 @@ o=vec4(tone*hole+vec3(.11*lip),hole+.11*lip);}`
         const lean = live ? screen(sx, sy) : [0, 0], ease = 1 - Math.exp(-gap / 420);
         swayX += (lean[0] * .035 - swayX) * ease; swayY += (lean[1] * .035 - swayY) * ease;
         eye = [swayX, swayY, topNow / scale, 1 + .3 * far];
-        const into = Math.min(1, Math.max(0, topNow / fold)); deep = into * into * (3 - 2 * into);
+        const into = opt.even ? 1 : Math.min(1, Math.max(0, topNow / fold)); deep = into * into * (3 - 2 * into);
       }
       // The pointer stirs: points near it are carried along with its movement, and a press pushes a ring outwards.
       const target = live ? 1 : 0; glow += (target - glow) * (1 - Math.exp(-gap / 220));
