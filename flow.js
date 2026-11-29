@@ -93,7 +93,7 @@ o=vec4(l-r,d-t,0.,1.);}`,
     // (ulucode's particle toy: towards the pointer by (1 - distance / range)^1.25, the same for every point; user 11-29 18:17). Let go and
     // they come apart again by their own push. They settle into the spark of the mark (two rhombi, sides 1:2, as the sparks are drawn;
     // the same size on screen in every layer; user 11-29 18:27, first it faded within 4 units, which made a ring): each point is drawn to
-    // an outline of its own between 3.5 and 7.5 units out (tips about 54px on a desktop), pushed out if it is inside it, so the spark is
+    // an outline of its own between 5.5 and 7.5 units out (tips about 54px on a desktop; 19:14: half as thick as the first 3.5 to 7.5), pushed out if it is inside it, so the spark is
     // a thick stroke, and in that band the points are slowed, so the flow's own push does not carry them round the outline and empty
     // an arm (user 11-29 18:34: a thicker edge, a smaller spark, a stronger pull; the pull stopped at one outline about 10 units out).
     // hold: x, y, strength (already eased in and scaled by the pace), range.
@@ -107,7 +107,7 @@ float k=pow(${FLOAT(1 - K.friction)},pace);vec2 rest=F*${FLOAT(K.dt * (1 - K.fri
 // The flow's own forces never pass the speed limit; what the pointer or a press adds above it fades with friction instead of being cut.
 m=length(v);float cap=max(${FLOAT(K.maxVelocity)},length(p.zw)*k);if(m>cap)v*=cap/m;
 vec2 d=mod(p.xy-e-stir.xy/g+world*.5,world)-world*.5;float r2=dot(d,d),reach=exp(-r2/140.);v+=stir.zw/g*reach;v+=d*inversesqrt(max(r2,1e-4))*length(stir.zw)/g*.5*reach;
-if(hold.z>0.){d=mod(hold.xy/g-p.xy+e+world*.5,world)-world*.5;m=length(d);vec2 a=abs(d)*g;float s=min(2.*a.x+a.y,a.x+2.*a.y)-5.5-(float((uint(id)*2654435761u)>>8)/16777216.-.5)*4.;
+if(hold.z>0.){d=mod(hold.xy/g-p.xy+e+world*.5,world)-world*.5;m=length(d);vec2 a=abs(d)*g;float s=min(2.*a.x+a.y,a.x+2.*a.y)-6.5-(float((uint(id)*2654435761u)>>8)/16777216.-.5)*2.;
 float n=pow(1.-min(m/(hold.w/g),1.),1.25);v+=d/max(m,1e-4)*hold.z*n*clamp(s/.6,-1.,1.);v*=1.-min(hold.z*.6,.5)*n*exp(-s*s*.3);}
 v.y+=wind*mix(.7,1.3,z);
 vec2 x=p.xy+v*(${FLOAT(K.dt)}*pace);x=mod(x+world*.5,world)-world*.5;o=vec4(x,v);}`,
