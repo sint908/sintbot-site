@@ -63,6 +63,7 @@
       scene?.kill(); transition?.kill(); scene = transition = null; leaving = false;
       if (gsap) { gsap.killTweensOf(parts); gsap.set(parts,{clearProps:'opacity,visibility,transform,clipPath,display,height,padding,margin'}); }
       host.querySelectorAll('[data-step-state]').forEach(el => el.removeAttribute('data-step-state'));
+      host.querySelectorAll('.gc-ghost').forEach(el => el.remove());
       host.querySelectorAll('[data-move-state]').forEach(el => el.removeAttribute('data-move-state'));
       host.querySelectorAll('[data-was]').forEach(el => el.classList.remove('is-selected'));
       host.querySelectorAll('[data-pick]').forEach(el => el.classList.add('is-selected'));
@@ -98,11 +99,26 @@
         grow(el,at(el,'step'));
         scene.call(() => {el.dataset.stepState = 'done';},null,at(el,'done'));
       });
-      // data-move: the reply card is posted again under a later message. Feishu moves its card under a follow-up once it joins the task
-      // (the product's cardPinned); Slack does not, so only the Feishu skin's CSS reorders on it. Until then the card stays where it began.
+      // data-move: the reply card is posted again under a later message. Feishu does this when a follow-up joins the task (the product's
+      // cardPinned: a new card under the follow-up, the old one recalled); Slack keeps its card in place, so only the Chinese (Feishu) skin moves.
+      // The new card grows in below while a copy of the old one folds away in its first place, on the same curve, so the thread keeps its
+      // height: nothing above jumps, the follow-up glides up into the gap. The CSS orders the card after the follow-up once it has moved.
+      panel.querySelectorAll('.gc-ghost').forEach(el => el.remove());
       panel.querySelectorAll('[data-move]').forEach(el => {
         el.dataset.moveState = 'before';
-        scene.call(() => {el.dataset.moveState = 'after';},null,at(el,'move'));
+        if (!document.documentElement.lang.startsWith('zh')) return;
+        const time = at(el,'move'), fold = {duration:.55,ease:'power2.inOut'};
+        scene.call(() => {
+          const ghost = el.cloneNode(true);
+          ghost.classList.add('gc-ghost'); ghost.setAttribute('aria-hidden','true'); ghost.removeAttribute('data-move');
+          el.before(ghost); el.dataset.moveState = 'after';
+          // A slow frame can fire this late; start the fold just as far in as the scene already is, so the two heights stay in step.
+          const late = Math.max(0,scene.time() - time);
+          gsap.to(ghost,{height:0,paddingTop:0,paddingBottom:0,...fold,onComplete:() => ghost.remove()}).time(late);
+          gsap.to(ghost,{opacity:0,duration:.22,ease:'power1.in'}).time(late);
+        },null,time);
+        scene.from(el,{height:0,paddingTop:0,paddingBottom:0,...fold,immediateRender:false,clearProps:'height,padding'},time + .001);
+        scene.from(el,{opacity:0,y:10,duration:.45,ease:'power2.out',immediateRender:false,clearProps:'opacity,transform'},time + .2);
       });
       panel.querySelectorAll('[data-in]').forEach(el => {
         gsap.set(el,{display:'none'});
@@ -113,7 +129,10 @@
         gsap.set(el,{display:'flex'});
         scene.set(el,{display:'none'},at(el,'out'));
       });
+      // data-type-lang: typed only in that skin. In the Feishu skin the composer is 程心's (her messages are the blue ones), so 罗辑's follow-up just arrives.
       if (typed) panel.querySelectorAll('[data-type]').forEach(el => {
+        const only = el.dataset.typeLang;
+        if (only && !document.documentElement.lang.startsWith(only)) return;
         const text = el.querySelector('.gc-msg__text').textContent.trim();
         const duration = at(el,'type'), sent = at(el,'at'), count = {n:0}, box = typed.parentElement;
         scene.to(count,{n:text.length,duration,ease:'none',onUpdate() {
