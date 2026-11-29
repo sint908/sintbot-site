@@ -80,10 +80,14 @@ float l=texelFetch(u,ivec2((c.x+dim.x-1)%dim.x,c.y),0).x,r=texelFetch(u,ivec2((c
 o=vec4(l-r,d-t,0.,1.);}`,
     // One step for every point. Friction is applied over time, not per frame, so 60 Hz and 120 Hz screens move alike:
     // the velocity closes in on the speed the force would settle at. Scrolling blows on the points, the nearer layers more,
-    // so the sheets slide over one another while the page moves. stir and ring are given as places on the screen (world units from its
+    // so the sheets slide over one another while the page moves. stir and hold are given as places on the screen (world units from its
     // middle) and placed in each point's own layer. A moving pointer carries the points near it along and parts them to both sides of
     // its path, a wake that reads as the pointer passes (user 11-29 18:04: the pointer should show more, above all while it moves).
-    step: HEAD + SPACE + `uniform sampler2D state,f0,f1,f2,grad;uniform vec2 world;uniform float pace;uniform vec4 stir;uniform vec4 ring;uniform float wind;out vec4 o;
+    // While a button or a finger is held down the points within reach are drawn in towards it, as the reference does with its left button
+    // (ulucode's particle toy: towards the pointer by (1 - distance / range)^1.25, the same for every point; user 11-29 18:17). Let go and
+    // they come apart again by their own push. The pull fades in the last 4 units, so they bunch into a small cloud rather than a point.
+    // hold: x, y, strength (already eased in and scaled by the pace), range.
+    step: HEAD + SPACE + `uniform sampler2D state,f0,f1,f2,grad;uniform vec2 world;uniform float pace;uniform vec4 stir;uniform vec4 hold;uniform float wind;out vec4 o;
 void main(){ivec2 t=ivec2(gl_FragCoord.xy);vec4 p=texelFetch(state,t,0);int id=t.y*textureSize(state,0).x+t.x,kind=id%5;vec2 uv=p.xy/world+.5;
 float z=depthOf(id),g=near(z);vec2 e=gaze(z);
 vec2 F=kind==0?textureLod(f0,uv,0.).xy:kind==1?textureLod(f0,uv,0.).zw:kind==2?textureLod(f1,uv,0.).xy:kind==3?textureLod(f1,uv,0.).zw:textureLod(f2,uv,0.).xy;
@@ -93,7 +97,7 @@ float k=pow(${FLOAT(1 - K.friction)},pace);vec2 rest=F*${FLOAT(K.dt * (1 - K.fri
 // The flow's own forces never pass the speed limit; what the pointer or a press adds above it fades with friction instead of being cut.
 m=length(v);float cap=max(${FLOAT(K.maxVelocity)},length(p.zw)*k);if(m>cap)v*=cap/m;
 vec2 d=mod(p.xy-e-stir.xy/g+world*.5,world)-world*.5;float r2=dot(d,d),reach=exp(-r2/140.);v+=stir.zw/g*reach;v+=d*inversesqrt(max(r2,1e-4))*length(stir.zw)/g*.5*reach;
-d=mod(p.xy-e-ring.xy/g+world*.5,world)-world*.5;m=length(d);v+=d/max(m,1e-4)*ring.w*smoothstep(5.,0.,abs(m-ring.z/g));
+if(hold.z>0.){d=mod(hold.xy/g-p.xy+e+world*.5,world)-world*.5;m=length(d);v+=d/max(m,1e-4)*hold.z*pow(1.-min(m/(hold.w/g),1.),1.25)*smoothstep(0.,4./g,m);}
 v.y+=wind*mix(.7,1.3,z);
 vec2 x=p.xy+v*(${FLOAT(K.dt)}*pace);x=mod(x+world*.5,world)-world*.5;o=vec4(x,v);}`,
     half: HEAD + "uniform sampler2D state;out vec4 o;void main(){o=texelFetch(state,ivec2(gl_FragCoord.xy)*2,0);}",
@@ -113,8 +117,8 @@ float sp=length(p.zw);dir=sp>1e-4?p.zw/sp:vec2(1.,0.);vec2 uv=c*.5+.5;
 float fade=mix(smoothstep(1.,.86,uv.y)*mix(.1,1.,smoothstep(edge-.06,edge+.22,uv.x)),.3,deep),grow=mix(1.,eye.w,.5);
 // A spark drifts nearer and further in its own slow time: larger and softer as it comes, smaller and crisp as it goes. It does not
 // breathe or flash (user 11-29, after trying both). sparkSize scales the whole spark, outline and softness alike (phones: smaller, user 11-29).
-// About 5 to 12px across on a desktop, the near ones cut most (user 11-29 18:03: some were far too large; they were 6 to 20px).
-if(spark){float zs=clamp(z+.24*sin(clock*.3+float(id%89)*.71),0.,1.);blur=max(0.,zs-.62)*9.*sparkSize;float size=(mix(2.2,5.2,zs)*2.4*sparkSize+2.*blur)*grow;
+// About 5 to 10px across on a desktop, the near ones cut most (user 11-29 18:03 and 18:20: the large ones smaller still; they were 6 to 20px).
+if(spark){float zs=clamp(z+.24*sin(clock*.3+float(id%89)*.71),0.,1.);blur=max(0.,zs-.62)*7.*sparkSize;float size=(mix(2.2,4.,zs)*2.4*sparkSize+2.*blur)*grow;
 look=vec4(fade*show.y*mix(.55,1.,1.-abs(zs-.5)*2.),1.,blur,size);gl_PointSize=size*ratio;}
 else{float size=(4.+2.*blur)*mix(.78,1.3,z)*grow;look=vec4(fade*TONE[id%5]*show.x*show.z/(keep*(1.25+blur)*(.42+blur)/.525),0.,blur,size);gl_PointSize=size*ratio;}}`,
     dustF: HEAD + `in vec2 dir;flat in vec4 look;uniform vec3 ink;uniform float ratio;out vec4 o;
@@ -241,7 +245,7 @@ o=vec4(tone*hole+vec3(.11*lip),hole+.11*lip);}`
     };
     const bind = (set, name, unit, made) => { gl.activeTexture(gl.TEXTURE0 + unit); gl.bindTexture(gl.TEXTURE_2D, made); gl.uniform1i(set(name), unit); };
     const fill = () => { gl.bindVertexArray(quad); gl.drawArrays(gl.TRIANGLES, 0, 3); };
-    let stir = [0, 0, 0, 0], ringNow = [0, 0, 0, 0], wind = 0, eye = [0, 0, 0, 1], depth = opt.depth === false ? 0 : 1;
+    let stir = [0, 0, 0, 0], holdNow = [0, 0, 0, 0], wind = 0, eye = [0, 0, 0, 1], depth = opt.depth === false ? 0 : 1;
     const advance = pace => {
       const weight = world[0] * world[1] / (side * side);   // one point's share of the density; the reference has one point per square unit
       let set = use("count", counted); gl.clearColor(0, 0, 0, 0); gl.clear(gl.COLOR_BUFFER_BIT); gl.enable(gl.BLEND); gl.blendFunc(gl.ONE, gl.ONE);
@@ -256,14 +260,14 @@ o=vec4(tone*hole+vec3(.11*lip),hole+.11*lip);}`
       set = use("slope", slope); bind(set, "u", 0, blurred.textures[0]); fill();
       set = use("step", states[1 - current]); bind(set, "state", 0, states[current].textures[0]);
       bind(set, "f0", 1, pulled.textures[0]); bind(set, "f1", 2, pulled.textures[1]); bind(set, "f2", 3, pulled.textures[2]); bind(set, "grad", 4, slope.textures[0]);
-      gl.uniform2f(set("world"), world[0], world[1]); gl.uniform1f(set("pace"), pace); gl.uniform4fv(set("stir"), stir); gl.uniform4fv(set("ring"), ringNow); gl.uniform1f(set("wind"), wind);
+      gl.uniform2f(set("world"), world[0], world[1]); gl.uniform1f(set("pace"), pace); gl.uniform4fv(set("stir"), stir); gl.uniform4fv(set("hold"), holdNow); gl.uniform1f(set("wind"), wind);
       gl.uniform4fv(set("eye"), eye); gl.uniform1f(set("layered"), dust ? depth : 0); gl.uniform1i(set("every"), every); fill();
       current = 1 - current;
     };
 
-    const CALM = opt.calm || .22, PRESS = 900;
+    const CALM = opt.calm || .22, PRESS = 900, GATHER = 2.4, GATHER_REACH = 28;   // gathering: velocity per unit of pace at the pointer; reach in world units
     let width = 0, height = 0, ratio = 1, scale = 1, running = false, wanted = false, lost = false, frame = 0, last = 0, age = 0, shown = false;
-    let ink = [1, 1, 1], live = false, entered = false, px = 0, py = 0, sx = 0, sy = 0, glow = 0, rx = 0, ry = 0, pressed = -1e9, slow = 0, counted60 = 0, late = 26, edge = .42;
+    let ink = [1, 1, 1], live = false, entered = false, px = 0, py = 0, sx = 0, sy = 0, glow = 0, rx = 0, ry = 0, pressed = -1e9, holding = false, down = 0, slow = 0, counted60 = 0, late = 26, edge = .42;
     // The eye: where in the field the middle of the canvas looks, and how close. Scrolling moves it (see scroll() below).
     let swayX = 0, swayY = 0, deep = 0, top = 0, topNow = 0, far = 0, fold = 1, gust = 0;
     const pulse = [];
@@ -325,7 +329,7 @@ o=vec4(tone*hole+vec3(.11*lip),hole+.11*lip);}`
         eye = [swayX, swayY, topNow / scale, 1 + .3 * far];
         const into = opt.even ? 1 : Math.min(1, Math.max(0, topNow / fold)); deep = into * into * (3 - 2 * into);
       }
-      // The pointer stirs: points near it are carried along with its movement, and a press pushes a ring outwards.
+      // The pointer stirs: points near it are carried along with its movement; held down, it gathers them (eased in and out, ~0.15 s).
       const target = live ? 1 : 0; glow += (target - glow) * (1 - Math.exp(-gap / 220));
       let carry = [0, 0];
       if (live) {
@@ -335,12 +339,13 @@ o=vec4(tone*hole+vec3(.11*lip),hole+.11*lip);}`
         const reach = Math.hypot(mx, my) / scale / step, limit = Math.min(1, 4 / Math.max(reach, 1e-6));
         carry = [mx / scale / step * limit * 1.2, -my / scale / step * limit * 1.2];
       }
-      const at = screen(sx, sy), press = (now - pressed) / PRESS, centre = screen(rx, ry);
+      const at = screen(sx, sy);
       stir = [at[0], at[1], carry[0], carry[1]];
-      ringNow = press < 1 ? [centre[0], centre[1], 320 / scale * (1 - (1 - press) * (1 - press)), (1 - press) * 1.4 * step] : [0, 0, 0, 0];
+      down += ((holding && live ? 1 : 0) - down) * (1 - Math.exp(-gap / 150)); if (down < .002) down = 0;
       // It opens briskly, so the matrix has come apart within a few seconds, then settles to its calm pace. The grille is run ahead instead.
       const opening = dust ? Math.max(0, 1 - age / 5200) : 0, pace = (CALM + (.95 - CALM) * opening * opening) * step;
       if (!dust && age === 0) for (let ahead = 0; ahead < 260; ahead += 1) advance(1);
+      holdNow = [at[0], at[1], down * GATHER * pace, GATHER_REACH];
       advance(pace); age += gap; draw(now);
       if (!shown) { shown = true; opt.onShow?.(); }
       // Late frames: after the first second, if sixty frames in a row average half as slow again as the screen's own pace, carry fewer points.
@@ -361,8 +366,10 @@ o=vec4(tone*hole+vec3(.11*lip),hole+.11*lip);}`
     const api = {
       play,
       move(x, y) { px = x; py = y; live = true; },
-      leave() { live = false; entered = false; },
-      press(x, y) { const now = canvas.getBoundingClientRect(); rx = x - now.left; ry = y - now.top; pressed = performance.now(); },
+      leave() { live = false; entered = false; holding = false; },
+      // A button or a finger goes down: the grille rings, and both read-outs gather the points towards it until release().
+      press(x, y) { const now = canvas.getBoundingClientRect(); rx = x - now.left; ry = y - now.top; pressed = performance.now(); px = x; py = y; live = true; holding = true; },
+      release() { holding = false; },
       // Dust only. top: how far the page is scrolled, in CSS pixels; share: the same as a share of the whole way down; turn: the scroll
       // distance over which the dust goes from its place beside the hero text to an even ground behind the page.
       scroll(to, share, turn) { top = to; far = Math.min(1, Math.max(0, share)); fold = Math.max(1, turn); if (!age) topNow = to; },

@@ -596,8 +596,8 @@ void main() {
 
   // The flow field (flow.js) as the ground of the whole page: one canvas fixed behind everything, dust in the ink colour, a few of the points
   // drawn as the spark of the mark. It opens on the sites of the still spark texture of the hero, which it replaces, then comes apart and keeps
-  // flowing. Scrolling moves the view through the field, more slowly than the page, and blows on the dust; the pointer stirs it and a press
-  // pushes a ring outwards. At the top it keeps clear of the hero text; further down it is an even, quiet ground between the plates.
+  // flowing. Scrolling moves the view through the field, more slowly than the page, and blows on the dust; the pointer stirs it and, held down,
+  // gathers it. At the top it keeps clear of the hero text; further down it is an even, quiet ground between the plates.
   // The still texture stays wherever this cannot run.
   function pageFlow(hero) {
     const asked = new URLSearchParams(location.search).get("flow");
@@ -649,50 +649,37 @@ void main() {
     laid(); if (window.ResizeObserver) new ResizeObserver(laid).observe(hero);
     tint(); new MutationObserver(tint).observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme", "class"] });
     window.addEventListener("scroll", scrolled, { passive: true });
-    // Mouse and pen: the pointer stirs and a press sends a ring. A pen that lifts is gone; a mouse that stops is still there.
+    // Mouse and pen: the pointer stirs, and held down (the left button) it gathers the dust (user 11-29 18:17, as the reference does).
+    // A pen that lifts is gone; a mouse that stops is still there.
     const finger = event => event.pointerType === "touch";
     window.addEventListener("pointermove", event => { if (!finger(event)) field.move(event.clientX, event.clientY); }, { passive: true });
     document.documentElement.addEventListener("pointerleave", event => { if (!finger(event)) field.leave(); });
-    const lifted = event => { if (event.pointerType === "pen") field.leave(); };
+    const lifted = event => { if (finger(event)) return; field.release(); if (event.pointerType === "pen") field.leave(); };
     window.addEventListener("pointerup", lifted, { passive: true }); window.addEventListener("pointercancel", lifted, { passive: true });
-    window.addEventListener("pointerdown", event => { if (!finger(event)) field.press(event.clientX, event.clientY); }, { passive: true });
+    window.addEventListener("pointerdown", event => { if (!finger(event) && event.button === 0) field.press(event.clientX, event.clientY); }, { passive: true });
     // A finger (user 11-29: the touch feel on phones). Pointer events stop at the first pan, touch events keep coming while the page scrolls
-    // under it, so the finger draws the dust along all the way through a swipe. Only a tap (no travel, short) sends the ring; a swipe that
-    // scrolls does not, or every scroll would start with one. A lifted finger is gone.
-    let touch = null;
+    // under it, so the finger draws the dust along all the way through a swipe, and gathers it while it is down. A lifted finger is gone.
     window.addEventListener("touchstart", event => {
       const t = event.touches[0];
-      if (event.touches.length !== 1) { touch = null; return; }
-      touch = { x: t.clientX, y: t.clientY, at: performance.now(), moved: false }; field.move(t.clientX, t.clientY);
+      if (event.touches.length !== 1) { field.release(); return; }
+      field.press(t.clientX, t.clientY);
     }, { passive: true });
-    window.addEventListener("touchmove", event => {
-      const t = event.touches[0];
-      if (!t) return;
-      if (touch && Math.hypot(t.clientX - touch.x, t.clientY - touch.y) > 10) touch.moved = true;
-      field.move(t.clientX, t.clientY);
-    }, { passive: true });
-    const lift = event => {
-      if (event.touches.length) return;
-      if (event.type === "touchend" && touch && !touch.moved && performance.now() - touch.at < 350) field.press(touch.x, touch.y);
-      touch = null; field.leave();
-    };
+    window.addEventListener("touchmove", event => { const t = event.touches[0]; if (t) field.move(t.clientX, t.clientY); }, { passive: true });
+    const lift = event => { if (!event.touches.length) field.leave(); };
     window.addEventListener("touchend", lift, { passive: true }); window.addEventListener("touchcancel", lift, { passive: true });
     field.play(true);
   }
 
-  // The same flow behind the closing panel's grille: the plate and its holes are fixed, the light behind them is the flow.
-  function flowGrille(cta) {
-    if (!window.sbFlow || new URLSearchParams(location.search).get("flow") === "off") return null;
-    const mount = document.createElement("span"), canvas = document.createElement("canvas");
-    mount.className = "cta__field"; mount.setAttribute("aria-hidden", "true"); mount.append(canvas); cta.append(mount);
-    const field = window.sbFlow.create(canvas, { mode: "grille", side: 256, calm: .3,
-      onShow: () => cta.classList.add("has-gl"),
-      onFail: () => { cta.classList.remove("has-gl"); mount.remove(); } });
-    if (!field) { mount.remove(); return null; }
-    cta.addEventListener("pointermove", event => field.move(event.clientX, event.clientY));
-    cta.addEventListener("pointerleave", () => field.leave());
-    cta.addEventListener("pointerdown", event => field.press(event.clientX, event.clientY));
-    return field;
+  // The homepage is something to play with (user 11-29 18:19): with a mouse, a drag with the left button moves the dust instead of selecting
+  // text, and the right button opens no menu. Commands and fields can still be selected and copied, and links keep their menu (open in a
+  // new tab, copy the address). Touch screens are left as they are.
+  function quiet() {
+    if (!window.matchMedia("(hover: hover) and (pointer: fine)").matches) return;
+    const style = document.createElement("style");
+    style.textContent = "body{-webkit-user-select:none;user-select:none}pre,code,input,textarea,[contenteditable]{-webkit-user-select:text;user-select:text}a,img{-webkit-user-drag:none}";
+    document.head.append(style);
+    document.addEventListener("contextmenu", event => { if (!event.target.closest?.("a[href],pre,code,input,textarea")) event.preventDefault(); });
+    document.addEventListener("dragstart", event => { if (!event.target.closest?.("input,textarea")) event.preventDefault(); });
   }
 
   // Brand details. All of it is enhancement: without it the rules, the dot field and the wordmark are simply there.
@@ -711,8 +698,8 @@ void main() {
     } else heads.forEach(head => head.classList.add("is-in"));
     // Dust behind the page, once the entrance has had the main thread to itself.
     const hero = document.querySelector(".hero");
-    if (hero) setTimeout(() => pageFlow(hero), 500);
-    // Dot field in the closing panel: the flow behind a grille (flowGrille), or the earlier shader (dotField) where WebGL2 is missing; with no WebGL the two CSS layers do the same job.
+    if (hero) { quiet(); setTimeout(() => pageFlow(hero), 500); }
+    // Dot field in the closing panel: the perforated plate shader (dotField; the flow behind it was taken out again, user 11-29 18:21); with no WebGL the two CSS layers do the same job.
     // Either way it works only while the panel is on screen.
     const cta = document.querySelector(".cta");
     if (cta) {
@@ -721,7 +708,7 @@ void main() {
       const near = on => {
         cta.classList.toggle("is-near", on);
         // The field is not shown on phones, so nothing is set up there.
-        if (on && !tried && wide.matches) { tried = true; field = flowGrille(cta) || dotField(cta) || null; if (!field) pointerField(cta); }
+        if (on && !tried && wide.matches) { tried = true; field = dotField(cta) || null; if (!field) pointerField(cta); }
         field?.play(on);
       };
       if ("IntersectionObserver" in window) new IntersectionObserver(entries => near(entries[entries.length - 1].isIntersecting)).observe(cta);
