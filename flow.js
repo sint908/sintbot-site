@@ -106,7 +106,7 @@ v.y+=wind*mix(.7,1.3,z);
 vec2 x=p.xy+v*(${FLOAT(K.dt)}*pace);x=mod(x+world*.5,world)-world*.5;o=vec4(x,v);}`,
     half: HEAD + "uniform sampler2D state;out vec4 o;void main(){o=texelFetch(state,ivec2(gl_FragCoord.xy)*2,0);}",
     // Dust: each point a short stroke along its heading, in five weights of the ink; a few are the spark of the mark, turned to the way
-    // it is heading (user 11-29), with a faint glow, small when far and large when near; the dust around
+    // it is heading (user 11-29), small when far and large when near, with no glow of its own (user 11-29); the dust around
     // a spark (its mound, see haloV) is drawn brighter, so each spark carries a lit cloud.
     // The canvas is fixed behind the page and looks into the field through an eye that scrolling and the pointer move. At the top of the
     // page the dust is faint behind the text and full beside it; further down (deep) it is an even, quiet ground.
@@ -123,14 +123,14 @@ float fade=mix(smoothstep(1.,.86,uv.y)*mix(.1,1.,smoothstep(edge-.06,edge+.22,uv
 // A spark drifts nearer and further in its own slow time (larger and softer as it comes, smaller and crisp as it goes), breathes, and now and
 // then flashes for a moment (user 11-29: sparks may twinkle and breathe).
 if(spark){float own=float(id%89)*.71,zs=clamp(z+.24*sin(clock*.3+own),0.,1.),breath=sin(clock*1.05+own*2.3),flash=pow(max(0.,sin(clock*(.7+fract(own)*.6)+own*5.)),30.);
-blur=max(0.,zs-.62)*14.;float size=(mix(2.6,8.5,zs)*(1.+.1*breath+.3*flash)*5.+2.*blur)*grow;
-look=vec4(min(1.,fade*show.y*mix(.55,1.,1.-abs(zs-.5)*2.)*(.82+.18*breath)*(1.+1.2*flash)),1.+flash,blur,size);gl_PointSize=size*ratio;}
+blur=max(0.,zs-.62)*14.;float size=(mix(2.6,8.5,zs)*(1.+.1*breath+.3*flash)*2.4+2.*blur)*grow;
+look=vec4(min(1.,fade*show.y*mix(.55,1.,1.-abs(zs-.5)*2.)*(.82+.18*breath)*(1.+1.2*flash)),1.,blur,size);gl_PointSize=size*ratio;}
 else{float size=(4.+2.*blur)*mix(.78,1.3,z)*grow;look=vec4(fade*TONE[id%5]*(1.+2.*mound(p.xy/world+.5,id%5))*show.x*show.z/(keep*(1.25+blur)*(.42+blur)/.525),0.,blur,size);gl_PointSize=size*ratio;}}`,
     dustF: HEAD + `in vec2 dir;flat in vec4 look;uniform vec3 ink;uniform float ratio;out vec4 o;
 void main(){vec2 q=(gl_PointCoord-.5)*vec2(1.,-1.)*look.w;float a,b=look.z;
-if(look.y>.5){float r=(look.w-2.*b)/5.,d=length(q);vec2 s=abs(vec2(dot(q,dir),dot(q,vec2(-dir.y,dir.x))));
+if(look.y>.5){float r=(look.w-2.*b)/2.4;vec2 s=abs(vec2(dot(q,dir),dot(q,vec2(-dir.y,dir.x))));
 a=clamp(max(r-2.*s.x-s.y,r-s.x-2.*s.y)/2.236/(1./ratio+b*.6)+.5,0.,1.);
-a=max(a,.2*look.y*max(0.,exp(-d*d/(4.5*r*r))-.25)/.75);}
+}
 else{float s=look.w/(4.+2.*b),soft=1./ratio+b;a=clamp((1.25*s-abs(dot(q,dir)))/soft+.5,0.,1.)*clamp((.42*s-abs(dot(q,vec2(-dir.y,dir.x))))/soft+.5,0.,1.);}
 a*=look.x;o=vec4(ink*a,a);}`,
     // Grille: the plate and its holes stay as they are (9px pitch, 2.2px holes, whole holes only); the light behind each hole is how much
