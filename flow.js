@@ -81,16 +81,18 @@ o=vec4(l-r,d-t,0.,1.);}`,
     // One step for every point. Friction is applied over time, not per frame, so 60 Hz and 120 Hz screens move alike:
     // the velocity closes in on the speed the force would settle at. Scrolling blows on the points, the nearer layers more,
     // so the sheets slide over one another while the page moves. stir and ring are given as places on the screen (world units from its
-    // middle) and placed in each point's own layer.
+    // middle) and placed in each point's own layer. A moving pointer carries the points near it along and parts them to both sides of
+    // its path, a wake that reads as the pointer passes (user 11-29 18:04: the pointer should show more, above all while it moves).
     step: HEAD + SPACE + `uniform sampler2D state,f0,f1,f2,grad;uniform vec2 world;uniform float pace;uniform vec4 stir;uniform vec4 ring;uniform float wind;out vec4 o;
 void main(){ivec2 t=ivec2(gl_FragCoord.xy);vec4 p=texelFetch(state,t,0);int id=t.y*textureSize(state,0).x+t.x,kind=id%5;vec2 uv=p.xy/world+.5;
 float z=depthOf(id),g=near(z);vec2 e=gaze(z);
 vec2 F=kind==0?textureLod(f0,uv,0.).xy:kind==1?textureLod(f0,uv,0.).zw:kind==2?textureLod(f1,uv,0.).xy:kind==3?textureLod(f1,uv,0.).zw:textureLod(f2,uv,0.).xy;
 F+=textureLod(grad,uv,0.).xy;
 float m=length(F);if(m>${FLOAT(K.maxForce)})F*=${FLOAT(K.maxForce)}/m;
-vec2 rest=F*${FLOAT(K.dt * (1 - K.friction) / K.friction)},v=rest+(p.zw-rest)*pow(${FLOAT(1 - K.friction)},pace);
-m=length(v);if(m>${FLOAT(K.maxVelocity)})v*=${FLOAT(K.maxVelocity)}/m;
-vec2 d=mod(p.xy-e-stir.xy/g+world*.5,world)-world*.5;v+=stir.zw/g*exp(-dot(d,d)/50.);
+float k=pow(${FLOAT(1 - K.friction)},pace);vec2 rest=F*${FLOAT(K.dt * (1 - K.friction) / K.friction)},v=rest+(p.zw-rest)*k;
+// The flow's own forces never pass the speed limit; what the pointer or a press adds above it fades with friction instead of being cut.
+m=length(v);float cap=max(${FLOAT(K.maxVelocity)},length(p.zw)*k);if(m>cap)v*=cap/m;
+vec2 d=mod(p.xy-e-stir.xy/g+world*.5,world)-world*.5;float r2=dot(d,d),reach=exp(-r2/140.);v+=stir.zw/g*reach;v+=d*inversesqrt(max(r2,1e-4))*length(stir.zw)/g*.5*reach;
 d=mod(p.xy-e-ring.xy/g+world*.5,world)-world*.5;m=length(d);v+=d/max(m,1e-4)*ring.w*smoothstep(5.,0.,abs(m-ring.z/g));
 v.y+=wind*mix(.7,1.3,z);
 vec2 x=p.xy+v*(${FLOAT(K.dt)}*pace);x=mod(x+world*.5,world)-world*.5;o=vec4(x,v);}`,
@@ -111,7 +113,8 @@ float sp=length(p.zw);dir=sp>1e-4?p.zw/sp:vec2(1.,0.);vec2 uv=c*.5+.5;
 float fade=mix(smoothstep(1.,.86,uv.y)*mix(.1,1.,smoothstep(edge-.06,edge+.22,uv.x)),.3,deep),grow=mix(1.,eye.w,.5);
 // A spark drifts nearer and further in its own slow time: larger and softer as it comes, smaller and crisp as it goes. It does not
 // breathe or flash (user 11-29, after trying both). sparkSize scales the whole spark, outline and softness alike (phones: smaller, user 11-29).
-if(spark){float zs=clamp(z+.24*sin(clock*.3+float(id%89)*.71),0.,1.);blur=max(0.,zs-.62)*14.*sparkSize;float size=(mix(2.6,8.5,zs)*2.4*sparkSize+2.*blur)*grow;
+// About 5 to 12px across on a desktop, the near ones cut most (user 11-29 18:03: some were far too large; they were 6 to 20px).
+if(spark){float zs=clamp(z+.24*sin(clock*.3+float(id%89)*.71),0.,1.);blur=max(0.,zs-.62)*9.*sparkSize;float size=(mix(2.2,5.2,zs)*2.4*sparkSize+2.*blur)*grow;
 look=vec4(fade*show.y*mix(.55,1.,1.-abs(zs-.5)*2.),1.,blur,size);gl_PointSize=size*ratio;}
 else{float size=(4.+2.*blur)*mix(.78,1.3,z)*grow;look=vec4(fade*TONE[id%5]*show.x*show.z/(keep*(1.25+blur)*(.42+blur)/.525),0.,blur,size);gl_PointSize=size*ratio;}}`,
     dustF: HEAD + `in vec2 dir;flat in vec4 look;uniform vec3 ink;uniform float ratio;out vec4 o;
@@ -145,7 +148,7 @@ o=vec4(tone*hole+vec3(.11*lip),hole+.11*lip);}`
 
   // opt: mode "dust" | "grille", side (points = side²), calm (speed once settled, 1 = the reference), sites (dust only: where the still
   // sparks are, CSS pixels from the canvas corner, nearest the middle of the field first), even (dust only: the same quiet level everywhere
-  // from the start, for screens where the text fills the width), spark (dust only: the sparks' size, 1 = as on a desktop), onFail (called once if it has to give up).
+  // from the start, for screens where the text fills the width), spark (dust only: the sparks' size, 1 = as on a desktop), sparks (dust only: how many, 300), onFail (called once if it has to give up).
   function create(canvas, opt) {
     let gl = null;
     try { gl = canvas.getContext("webgl2", { alpha: true, premultipliedAlpha: true, antialias: false, depth: false, stencil: false }); } catch (error) {}
@@ -201,8 +204,9 @@ o=vec4(tone*hole+vec3(.11*lip),hole+.11*lip);}`
     // Points. Dust starts gathered on the sites of the still sparks (one spark exactly on each of the nearest sites), so the picture opens as
     // the matrix it replaces and then comes apart; the grille starts anywhere and is run ahead before it is shown.
     let side = opt.side, every = 1, states = [], current = 0;
-    // One point in so many is a spark: about 150 of them, and never a multiple of five apart, or they would all be one species and travel as a flock.
-    const sparse = () => { const gap = Math.max(1, Math.floor(side * side / Math.max(1, Math.min((opt.sites || []).length, 150)))); return gap % SPECIES ? gap : gap + 1; };
+    // One point in so many is a spark: opt.sparks of them (300; user 11-29 18:03 asked for more than the 150 there were), whether or not the
+    // page opened at its top, and never a multiple of five apart, or they would all be one species and travel as a flock.
+    const sparse = () => { const gap = Math.max(1, Math.floor(side * side / Math.max(1, opt.sparks || 300))); return gap % SPECIES ? gap : gap + 1; };
     const seed = () => {
       const total = side * side, data = new Float32Array(total * 4), sites = opt.sites || [];
       every = sparse();
@@ -210,7 +214,8 @@ o=vec4(tone*hole+vec3(.11*lip),hole+.11*lip);}`
       for (let index = 0; index < total; index += 1) {
         let x = (Math.random() - .5) * world[0], y = (Math.random() - .5) * world[1];
         if (sites.length) {
-          const spark = dust && index % every === 0, site = sites[spark ? (index / every) % sites.length : Math.floor(Math.random() * sites.length)];
+          // A spark takes a still site of its own while there are enough; the rest start among the dust.
+          const spark = dust && index % every === 0 && index / every < sites.length, site = sites[spark ? index / every : Math.floor(Math.random() * sites.length)];
           const spread = spark ? 0 : .45 * Math.sqrt(-2 * Math.log(1 - Math.random())), turn = Math.random() * 6.2832;
           const nearness = 1 + .6 * LAYER[index % SPECIES];   // the layer's own magnification, so the site is where it is seen
           x = (site[0] - box.width / 2) / scale / nearness + spread * Math.cos(turn); y = -(site[1] - box.height / 2) / scale / nearness + spread * Math.sin(turn);
@@ -327,8 +332,8 @@ o=vec4(tone*hole+vec3(.11*lip),hole+.11*lip);}`
         const now2 = canvas.getBoundingClientRect(), tx = px - now2.left, ty = py - now2.top;
         if (!entered) { entered = true; sx = tx; sy = ty; }
         const follow = 1 - Math.exp(-gap / 80), mx = (tx - sx) * follow, my = (ty - sy) * follow; sx += mx; sy += my;
-        const reach = Math.hypot(mx, my) / scale / step, limit = Math.min(1, 2.5 / Math.max(reach, 1e-6));
-        carry = [mx / scale / step * limit * .9, -my / scale / step * limit * .9];
+        const reach = Math.hypot(mx, my) / scale / step, limit = Math.min(1, 4 / Math.max(reach, 1e-6));
+        carry = [mx / scale / step * limit * 1.2, -my / scale / step * limit * 1.2];
       }
       const at = screen(sx, sy), press = (now - pressed) / PRESS, centre = screen(rx, ry);
       stir = [at[0], at[1], carry[0], carry[1]];

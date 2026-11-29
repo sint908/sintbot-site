@@ -630,8 +630,8 @@ void main() {
     } catch (error) {}
     if (narrow || window.matchMedia("(pointer: coarse)").matches) side = 256;
     if (/^(256|512|768|1024)$/.test(asked || "")) side = Number(asked);
-    // Sparks are drawn in CSS pixels, so on a phone the same spark takes a far larger share of the screen: there they are drawn smaller (user 11-29 12:00).
-    const field = window.sbFlow.create(canvas, { mode: "dust", side, sites, even: narrow, spark: narrow ? .6 : 1,
+    // Sparks are drawn in CSS pixels, so on a phone the same spark takes a far larger share of the screen: there they are drawn smaller (user 11-29 12:00; .75 since the sparks themselves were made smaller at 18:03, .6 left them hard to see).
+    const field = window.sbFlow.create(canvas, { mode: "dust", side, sites, even: narrow, spark: narrow ? .75 : 1,
       onShow: () => hero.classList.add("has-flow"),
       onFail: () => { hero.classList.remove("has-flow"); mount.remove(); } });
     if (!field) { mount.remove(); return; }
