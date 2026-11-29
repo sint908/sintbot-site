@@ -107,7 +107,7 @@ const COPY = {
     lede: (v) => `SintBot 从 ${FIRST} 到 ${v} 的每个版本，新版在前，内容与该版发布的更新说明一致。`,
     latest: (v) => `最新版本 ${v}`,
     note: (v, src) => `在控制台「设置 → 软件更新」里升级。本页由公开仓 v${v} 标签里的 <a href="${src}">CHANGELOG.json</a> 生成。`,
-    footerTag: '把个人<span class="zh-latin">Agents</span>接进项目群', footerNav: '页脚', usage: '使用说明', changelog: '更新记录', privacy: '隐私政策', terms: '服务条款', current: '简体中文', chooseLang: '选择语言', language: '语言',
+    footerTag: '把你的<span class="zh-latin">Agents</span>接进项目群', footerNav: '页脚', usage: '使用说明', changelog: '更新记录', privacy: '隐私政策', terms: '服务条款', current: '简体中文', chooseLang: '选择语言', language: '语言',
   },
 }
 
