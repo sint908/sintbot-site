@@ -16,6 +16,12 @@
     .3762, .0444, .0292, -.027, -.1947,
     -.2133, .5355, -.0763, .0657, .3928,
     -.1254, .0838, -.4296, -.1711, .0448];
+  // The table drifts (user 11-29 18:26: a simple noise on the parameters, so the flow keeps changing over time): each entry moves off its
+  // value by a smooth value noise of the simulated time, two octaves, by at most about DRIFT, so the sheets keep re-forming instead of
+  // settling. One noise unit is 120 steps of the simulation (two seconds at the reference's own pace, about nine here at the calm pace).
+  // The reference can animate its table the same way (its matrix noise, off in the mondrianflow preset), there replacing the table.
+  const DRIFT = .35, NOISE = Array.from({ length: 256 }, () => Math.random() * 2 - 1);
+  const noise = x => { const i = Math.floor(x), f = x - i, u = f * f * (3 - 2 * f); return NOISE[i & 255] + (NOISE[(i + 1) & 255] - NOISE[i & 255]) * u; };
   const K = { friction: .61, maxForce: 2.945, maxVelocity: 1.238, near: 8.155, far: 16.937, push: .863, pull: .2743, attack: 2.0918, decay: .8008, gain: 1.1775, dt: 1 / 3 };
   const COARSE = 2, FINE = .5;                         // cell sizes in world units; the fine grid is four times the coarse one
   const BLUR = [[.7, .19], [1.8, .975], [3.3, 3.98]];  // sigma in world units and amplitude of the three Gaussians (fit error 9% rms)
@@ -85,7 +91,9 @@ o=vec4(l-r,d-t,0.,1.);}`,
     // its path, a wake that reads as the pointer passes (user 11-29 18:04: the pointer should show more, above all while it moves).
     // While a button or a finger is held down the points within reach are drawn in towards it, as the reference does with its left button
     // (ulucode's particle toy: towards the pointer by (1 - distance / range)^1.25, the same for every point; user 11-29 18:17). Let go and
-    // they come apart again by their own push. The pull fades in the last 4 units, so they bunch into a small cloud rather than a point.
+    // they come apart again by their own push. The pull stops at the outline of the spark of the mark (two rhombi, sides 1:2, as the
+    // sparks are drawn; tips about 10 units out, the same size on screen in every layer), so they settle into a spark (user 11-29 18:27;
+    // first it faded within 4 units, which made a ring).
     // hold: x, y, strength (already eased in and scaled by the pace), range.
     step: HEAD + SPACE + `uniform sampler2D state,f0,f1,f2,grad;uniform vec2 world;uniform float pace;uniform vec4 stir;uniform vec4 hold;uniform float wind;out vec4 o;
 void main(){ivec2 t=ivec2(gl_FragCoord.xy);vec4 p=texelFetch(state,t,0);int id=t.y*textureSize(state,0).x+t.x,kind=id%5;vec2 uv=p.xy/world+.5;
@@ -97,7 +105,8 @@ float k=pow(${FLOAT(1 - K.friction)},pace);vec2 rest=F*${FLOAT(K.dt * (1 - K.fri
 // The flow's own forces never pass the speed limit; what the pointer or a press adds above it fades with friction instead of being cut.
 m=length(v);float cap=max(${FLOAT(K.maxVelocity)},length(p.zw)*k);if(m>cap)v*=cap/m;
 vec2 d=mod(p.xy-e-stir.xy/g+world*.5,world)-world*.5;float r2=dot(d,d),reach=exp(-r2/140.);v+=stir.zw/g*reach;v+=d*inversesqrt(max(r2,1e-4))*length(stir.zw)/g*.5*reach;
-if(hold.z>0.){d=mod(hold.xy/g-p.xy+e+world*.5,world)-world*.5;m=length(d);v+=d/max(m,1e-4)*hold.z*pow(1.-min(m/(hold.w/g),1.),1.25)*smoothstep(0.,4./g,m);}
+if(hold.z>0.){d=mod(hold.xy/g-p.xy+e+world*.5,world)-world*.5;m=length(d);vec2 a=abs(d)*g;float f=min(2.*a.x+a.y,a.x+2.*a.y);
+v+=d/max(m,1e-4)*hold.z*pow(1.-min(m/(hold.w/g),1.),1.25)*smoothstep(8.5,11.,f);}
 v.y+=wind*mix(.7,1.3,z);
 vec2 x=p.xy+v*(${FLOAT(K.dt)}*pace);x=mod(x+world*.5,world)-world*.5;o=vec4(x,v);}`,
     half: HEAD + "uniform sampler2D state;out vec4 o;void main(){o=texelFetch(state,ivec2(gl_FragCoord.xy)*2,0);}",
@@ -246,7 +255,11 @@ o=vec4(tone*hole+vec3(.11*lip),hole+.11*lip);}`
     const bind = (set, name, unit, made) => { gl.activeTexture(gl.TEXTURE0 + unit); gl.bindTexture(gl.TEXTURE_2D, made); gl.uniform1i(set(name), unit); };
     const fill = () => { gl.bindVertexArray(quad); gl.drawArrays(gl.TRIANGLES, 0, 3); };
     let stir = [0, 0, 0, 0], holdNow = [0, 0, 0, 0], wind = 0, eye = [0, 0, 0, 1], depth = opt.depth === false ? 0 : 1;
+    const table = new Float32Array(TABLE.length);
+    let drifted = Math.random() * 120 * 256;
     const advance = pace => {
+      drifted += pace; const when = drifted / 120;
+      for (let k = 0; k < table.length; k += 1) table[k] = TABLE[k] + DRIFT * (noise(when + k * 9.73) * .67 + noise(when * 2 + k * 5.31 + 101) * .33);
       const weight = world[0] * world[1] / (side * side);   // one point's share of the density; the reference has one point per square unit
       let set = use("count", counted); gl.clearColor(0, 0, 0, 0); gl.clear(gl.COLOR_BUFFER_BIT); gl.enable(gl.BLEND); gl.blendFunc(gl.ONE, gl.ONE);
       bind(set, "state", 0, states[current].textures[0]); gl.uniform1i(set("side"), side); gl.uniform2f(set("world"), world[0], world[1]);
@@ -254,7 +267,7 @@ o=vec4(tone*hole+vec3(.11*lip),hole+.11*lip);}`
       gl.disable(gl.BLEND);
       set = use("coarse", coarse); bind(set, "d0", 0, counted.textures[0]); bind(set, "d1", 1, counted.textures[1]); fill();
       set = use("pull", pulled); bind(set, "c0", 0, coarse.textures[0]); bind(set, "c1", 1, coarse.textures[1]); bind(set, "kern", 2, kernTexture);
-      gl.uniform1f(set("weight"), weight); gl.uniform1fv(set("table"), TABLE); fill();
+      gl.uniform1f(set("weight"), weight); gl.uniform1fv(set("table"), table); fill();
       set = use("blurX", blurredX); bind(set, "d1", 0, counted.textures[1]); fill();
       set = use("blurY", blurred); bind(set, "h", 0, blurredX.textures[0]); gl.uniform1f(set("weight"), weight); fill();
       set = use("slope", slope); bind(set, "u", 0, blurred.textures[0]); fill();
