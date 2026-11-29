@@ -253,6 +253,17 @@
     "en": "copy",
     "zh": "复制"
   },
+  "foot.repo": {
+    "en": "Repo",
+    "zh": "GitHub 仓库"
+  },
+  "aria.mainNav": {"en": "Main navigation", "zh": "主导航"},
+  "aria.workflow": {"en": "SintBot workflow", "zh": "SintBot 工作方式"},
+  "aria.useCases": {"en": "Use cases", "zh": "常见用法"},
+  "aria.copy": {"en": "Copy commands", "zh": "复制命令"},
+  "aria.footer": {"en": "Footer", "zh": "页脚"},
+  "aria.chooseLang": {"en": "Choose language", "zh": "选择语言"},
+  "aria.language": {"en": "Language", "zh": "语言"},
   "totop.label": {
     "en": "Back to top",
     "zh": "返回顶部"
@@ -587,6 +598,13 @@
       if (!entry) return;
       const value = entry[lang] != null ? entry[lang] : entry.en;
       el.setAttribute("alt", value);
+    });
+
+    // aria-label — attribute, read by screen readers only
+    document.querySelectorAll("[data-i18n-aria]").forEach((el) => {
+      const entry = translations[el.getAttribute("data-i18n-aria")];
+      if (!entry) return;
+      el.setAttribute("aria-label", entry[lang] != null ? entry[lang] : entry.en);
     });
 
     document.querySelectorAll(".lang-toggle__btn").forEach((b) => {
