@@ -56,7 +56,7 @@
   },
   "meta.description": {
     "en": "SintBot is a free, open-source personal AI agent on your own Mac. Message it in Slack, Feishu or WeCom and it works with Claude Code or Codex, alone or in a team channel.",
-    "zh": "SintBot 是跑在你自己 Mac 上的免费开源个人 AI 助理：在飞书、企业微信或 Slack 里交代一句，本机的 Claude Code / Codex 就开工。一个人用或进项目群都行，模型可选 GPT、Claude、GLM、DeepSeek、MiniMax、Kimi，项目文件与共享记忆留在本机。"
+    "zh": "SintBot 是跑在你本地电脑上的免费开源 AI 助理：在飞书、企业微信或 Slack 里交代一句，本机的 Claude Code / Codex 就开工。一个人用或进项目群都行，模型可选 GPT、Claude、GLM、DeepSeek、MiniMax、Kimi，项目文件与共享记忆留在本机。"
   },
   "meta.ogAlt": {
     "en": "SintBot — project groups, Claude Code and Codex, local project files",
@@ -80,11 +80,11 @@
   },
   "hero.titleEn": {
     "en": "Your agents<svg class=\"hero__spark\" aria-hidden=\"true\"><use href=\"#i-spark\"/></svg><br>in the group chat",
-    "zh": "<span class=\"zh-title-line\">把个人<span class=\"zh-latin\">Agents</span><svg class=\"hero__spark\" aria-hidden=\"true\"><use href=\"#i-spark\"/></svg></span><span class=\"zh-title-line\">接进项目群</span>"
+    "zh": "<span class=\"zh-title-line\">把你的<span class=\"zh-latin\">Agents</span><svg class=\"hero__spark\" aria-hidden=\"true\"><use href=\"#i-spark\"/></svg></span><span class=\"zh-title-line\">接进项目群</span>"
   },
   "hero.lede": {
     "en": "A free, open-source personal AI agent on your own Mac. Message it in Slack, Feishu or WeCom and it puts Claude Code or Codex to work: your assistant when you are on your own, the team's teammate in a channel or project group. Choose GPT, Claude, GLM, DeepSeek, MiniMax or Kimi. Your files and project memory stay on your machine.",
-    "zh": "跑在你自己 Mac 上的免费开源个人 AI 助理。在飞书、企业微信或 Slack 里交代一句，它就让 Claude Code 或 Codex 开工：一个人用是助理，进了项目群是团队的同事。GPT、Claude、GLM、DeepSeek、MiniMax、Kimi，按任务选择。项目文件与写下的记忆，留在自己的机器上。"
+    "zh": "跑在你本地电脑上的免费开源 AI 助理。在飞书、企业微信或 Slack 里交代一句，它就让 Claude Code 或 Codex 开工：一个人用是助理，进了项目群是团队的同事。GPT、Claude、GLM、DeepSeek、MiniMax、Kimi，按任务选择。项目文件与写下的记忆，留在自己的机器上。"
   },
   "hero.cta.primary": {
     "en": "See how it works",
@@ -382,7 +382,7 @@
   "demo.task.done": {en: "Done in 2 min 40 s", zh: "已完成，用时 2 分 40 秒"},
   "demo.task.s1": {en: "Read the navigation markup and styles", zh: "读导航结构和样式"},
   "demo.task.s2": {en: "Rebuild the menu for small screens", zh: "重排小屏菜单"},
-  "demo.task.s3.by": {en: "added by Leo", zh: "周屿追加"},
+  "demo.task.s3.by": {en: "added by Leo", zh: "罗辑追加"},
   "demo.task.s3": {en: "Enlarge the menu button to 44 px", zh: "菜单按钮加大到 44px"},
   "demo.task.s4": {en: "Check at 390 and 768 px wide", zh: "检查 390 和 768 两种宽度"},
     "demo.task.sub1": {en: "Check 390 px", zh: "检查 390 宽度"},
@@ -454,12 +454,12 @@
     "fx.take.3": {en: "The agent carries on, signed in", zh: "助手沿用登录状态接着做"},
   "demo.task.reply": {en: "The mobile navigation now fits small screens and the menu button is easier to tap. Typography is unchanged.", zh: "手机导航已适配小屏，菜单按钮更好点了，字体和排版保持原样。"},
   "demo.task.files": {en: "3 files changed", zh: "改动 3 个文件"},
-  "demo.p1.mark": {en: "M", zh: "林"},
-  "demo.p1": {en: "Maya", zh: "林夏"},
+  "demo.p1.mark": {en: "M", zh: "程"},
+  "demo.p1": {en: "Maya", zh: "程心"},
   "demo.task.ask": {en: "<span class=\"gc-at\">@SintBot</span> Keep the typography as it is and make the mobile navigation work better. Show me when it is done.", zh: "<span class=\"gc-at\">@SintBot</span> 沿用原来的字体排版，把手机导航优化一下，做好给我看。"},
   "demo.bot.tag": {en: "APP", zh: "机器人"},
-  "demo.p2.mark": {en: "L", zh: "周"},
-  "demo.p2": {en: "Leo", zh: "周屿"},
+  "demo.p2.mark": {en: "L", zh: "罗"},
+  "demo.p2": {en: "Leo", zh: "罗辑"},
   "demo.task.more": {en: "<span class=\"gc-at\">@SintBot</span> Make the menu button easier to tap as well.", zh: "菜单按钮的点击区域也加大一点。"},
   "demo.models.h": {en: "Model for this conversation", zh: "为这个群选模型"},
   "demo.models.route": {en: "via Claude Code", zh: "通过 Claude Code"},
@@ -473,7 +473,7 @@
   "demo.memory.reply": {en: "Picking up from the project notes: I am reviewing the installation section now. Chat details that were not saved to the notes did not carry over.", zh: "按项目笔记接着做：现在检查安装说明。没写进笔记的聊天细节，我这边看不到。"},
   "demo.memory.day": {en: "The next day", zh: "第二天"},
   "demo.memory.ask": {en: "<span class=\"gc-at\">@SintBot</span> Pick up where we left off. What is next?", zh: "<span class=\"gc-at\">@SintBot</span> 接着昨天的做，下一步是什么？"},
-  "demo.local.host": {en: "Maya’s Mac mini", zh: "林夏的 Mac mini"},
+  "demo.local.host": {en: "Maya’s Mac mini", zh: "程心的 Mac mini"},
   "demo.local.reply": {en: "All of it is in the project folder on this Mac. Code, assets and saved notes stay here, and the selected model service handles model requests.", zh: "改动都在这台 Mac 的项目目录里。代码、素材和已保存的笔记留在本机，模型请求由所选模型服务处理。"},
   "demo.local.ask": {en: "<span class=\"gc-at\">@SintBot</span> Which files did you change?", zh: "<span class=\"gc-at\">@SintBot</span> 改了哪些文件？"},
   "demo.side.title": {en: "Northwind Studio", zh: "消息"},
@@ -489,7 +489,7 @@
   "demo.g4.mark": {en: "D", zh: "文"},
   "demo.g4": {en: "docs", zh: "文档站"},
   "demo.g4.sub": {en: "Install guide reviewed", zh: "安装说明已检查"},
-  "demo.side.host": {en: "Running on Maya’s Mac mini", zh: "运行在林夏的 Mac mini 上"},
+  "demo.side.host": {en: "Running on Maya’s Mac mini", zh: "运行在程心的 Mac mini 上"},
   "demo.app": {en: "Slack", zh: "飞书"},
   "demo.example": {en: "Example conversation", zh: "示例对话"},
   "demo.group.meta": {en: "Thread", zh: "3 人"},
