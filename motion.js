@@ -3,6 +3,19 @@
   "use strict";
   const reduced = window.matchMedia("(prefers-reduced-motion: reduce)");
   const gsap = window.gsap;
+  // A quick sideways swipe on a window turns its scenes (phones and tablets; user 11-29). Vertical swipes still scroll the page, nothing
+  // stops pinch zoom, and a swipe that starts in something that scrolls sideways (a code read-out) belongs to that.
+  function swipe(el, turn) {
+    let from = null;
+    const sideways = node => { for (let at = node; at && at !== el; at = at.parentElement) if (at.scrollWidth > at.clientWidth + 1 && /auto|scroll/.test(getComputedStyle(at).overflowX)) return true; return false; };
+    el.addEventListener("touchstart", event => { const t = event.touches[0]; from = event.touches.length === 1 && !sideways(event.target) ? { x: t.clientX, y: t.clientY, at: performance.now() } : null; }, { passive: true });
+    el.addEventListener("touchend", event => {
+      if (!from) return;
+      const t = event.changedTouches[0], dx = t.clientX - from.x, dy = t.clientY - from.y, quick = performance.now() - from.at < 800; from = null;
+      if (quick && Math.abs(dx) > 56 && Math.abs(dx) > Math.abs(dy) * 1.6) turn(dx < 0 ? 1 : -1);
+    }, { passive: true });
+    el.addEventListener("touchcancel", () => { from = null; }, { passive: true });
+  }
   function showcase() {
     const list = document.querySelector('.showcase__tabs[role=tablist]');
     if (!list || list.dataset.motionBound) return;
@@ -217,6 +230,7 @@
       if(next===undefined)return; event.preventDefault(); focusPaused=true; select(next,true); sync();
     });
     control?.addEventListener('click',() => {stopped=!stopped; if(!stopped)focusPaused=false; sync();});
+    swipe(workspace, step => select((activeIndex+step+tabs.length)%tabs.length));
     host.addEventListener('pointerenter',event => {if(event.pointerType==='mouse'){hovered=true;sync();}});
     host.addEventListener('pointerleave',event => {if(event.pointerType==='mouse'){hovered=false;sync();}});
     host.addEventListener('pointerdown',() => {focusPaused=false;sync();});
@@ -412,7 +426,9 @@
     const host = document.querySelector(".roles");
     if (!host) return;
     const tabs = [...host.querySelectorAll("[data-role]")], panels = [...host.querySelectorAll("[data-role-panel]")];
+    let current = Math.max(0, tabs.findIndex(tab => tab.classList.contains("is-active")));
     const pick = index => {
+      current = index;
       tabs.forEach((tab,n) => { tab.classList.toggle("is-active",n === index); tab.setAttribute("aria-selected",String(n === index)); tab.tabIndex = n === index ? 0 : -1; });
       panels.forEach((panel,n) => panel.classList.toggle("is-active",n === index));
     };
@@ -426,6 +442,8 @@
         pick(next); tabs[next].focus();
       });
     });
+    const stage = host.querySelector(".roles__stage");
+    if (stage) swipe(stage, step => pick((current + step + tabs.length) % tabs.length));
   }
 
   // Fallback for the dot field without WebGL: the pointer moves the mask of the lit CSS layer.
@@ -631,12 +649,34 @@ void main() {
     laid(); if (window.ResizeObserver) new ResizeObserver(laid).observe(hero);
     tint(); new MutationObserver(tint).observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme", "class"] });
     window.addEventListener("scroll", scrolled, { passive: true });
-    window.addEventListener("pointermove", event => field.move(event.clientX, event.clientY), { passive: true });
-    document.documentElement.addEventListener("pointerleave", () => field.leave());
-    // A finger that lifts is gone; a mouse that stops is still there.
-    const lifted = event => { if (event.pointerType !== "mouse") field.leave(); };
+    // Mouse and pen: the pointer stirs and a press sends a ring. A pen that lifts is gone; a mouse that stops is still there.
+    const finger = event => event.pointerType === "touch";
+    window.addEventListener("pointermove", event => { if (!finger(event)) field.move(event.clientX, event.clientY); }, { passive: true });
+    document.documentElement.addEventListener("pointerleave", event => { if (!finger(event)) field.leave(); });
+    const lifted = event => { if (event.pointerType === "pen") field.leave(); };
     window.addEventListener("pointerup", lifted, { passive: true }); window.addEventListener("pointercancel", lifted, { passive: true });
-    window.addEventListener("pointerdown", event => field.press(event.clientX, event.clientY), { passive: true });
+    window.addEventListener("pointerdown", event => { if (!finger(event)) field.press(event.clientX, event.clientY); }, { passive: true });
+    // A finger (user 11-29: the touch feel on phones). Pointer events stop at the first pan, touch events keep coming while the page scrolls
+    // under it, so the finger draws the dust along all the way through a swipe. Only a tap (no travel, short) sends the ring; a swipe that
+    // scrolls does not, or every scroll would start with one. A lifted finger is gone.
+    let touch = null;
+    window.addEventListener("touchstart", event => {
+      const t = event.touches[0];
+      if (event.touches.length !== 1) { touch = null; return; }
+      touch = { x: t.clientX, y: t.clientY, at: performance.now(), moved: false }; field.move(t.clientX, t.clientY);
+    }, { passive: true });
+    window.addEventListener("touchmove", event => {
+      const t = event.touches[0];
+      if (!t) return;
+      if (touch && Math.hypot(t.clientX - touch.x, t.clientY - touch.y) > 10) touch.moved = true;
+      field.move(t.clientX, t.clientY);
+    }, { passive: true });
+    const lift = event => {
+      if (event.touches.length) return;
+      if (event.type === "touchend" && touch && !touch.moved && performance.now() - touch.at < 350) field.press(touch.x, touch.y);
+      touch = null; field.leave();
+    };
+    window.addEventListener("touchend", lift, { passive: true }); window.addEventListener("touchcancel", lift, { passive: true });
     field.play(true);
   }
 

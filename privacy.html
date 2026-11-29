@@ -8,7 +8,7 @@
     <meta name="theme-color" content="#e8e8e8" />
 <script>try{var th=localStorage.getItem("sintbot-theme");if(th!=="dark"&&th!=="light")th=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";document.documentElement.dataset.theme=th;if(th==="dark")document.querySelector('meta[name="theme-color"]').content="#0c0c0d"}catch(e){}</script>
     <link rel="canonical" href="https://sintbot.com/privacy.html" />
-    <link rel="stylesheet" href="./styles.css?v=20261129h" />
+    <link rel="stylesheet" href="./styles.css?v=20261129j" />
     <link rel="preload" href="/assets/fonts/aspekta-vf.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="icon" type="image/svg+xml" href="./assets/favicon.svg" />
     <style>
@@ -72,6 +72,8 @@
       .doc__back { min-height: 24px; }
       /* 行内代码是标识符,不许断在词中间(privacy 页上 cc-bot 曾被折成「cc-」+「bot」两行) */
       .doc code { white-space: nowrap; }
+      /* 地址例外:install.sh 的完整地址连同后面的全角逗号比 320 宽的屏还宽,地址可以在任意处折行 */
+      .doc code.url { white-space: normal; overflow-wrap: anywhere; }
       .doc code {
         background: color-mix(in srgb, currentColor 7%, transparent);
         padding: 1px 3px;
@@ -121,7 +123,7 @@
         <p>Your workspace provider and your chosen AI providers handle data under their own privacy policies. Which providers see your data is entirely determined by how you configure the daemon.</p>
 
         <h2>The install script</h2>
-        <p>If you run <code>https://sintbot.com/install.sh</code>, it downloads packages from the npm registry (or the npmmirror mirror when the official one is unreachable) and, if you agree, Node.js through Homebrew. Those services handle the downloads under their own policies; the script sends nothing to us.</p>
+        <p>If you run <code class="url">https://sintbot.com/install.sh</code>, it downloads packages from the npm registry (or the npmmirror mirror when the official one is unreachable) and, if you agree, Node.js through Homebrew. Those services handle the downloads under their own policies; the script sends nothing to us.</p>
 
         <h2>The desktop pet</h2>
         <p>The desktop pet mentioned on our site is in development and is not yet released or distributed. It collects nothing today. If and when it ships, this policy will be updated before it is made available.</p>
@@ -154,7 +156,7 @@
         <p>你的 workspace 服务商与你选用的 AI 服务商，按它们各自的隐私政策处理数据。哪些服务商会看到你的数据，完全由你如何配置这个守护进程决定。</p>
 
         <h2>一键安装脚本</h2>
-        <p>如果你运行 <code>https://sintbot.com/install.sh</code>，它会从 npm 官方源（官方源连不上时从国内镜像 npmmirror）下载软件包，经你同意后还会通过 Homebrew 安装 Node.js。这些下载由相应服务按它们自己的政策处理；脚本不会向我们发送任何东西。</p>
+        <p>如果你运行 <code class="url">https://sintbot.com/install.sh</code>，它会从 npm 官方源（官方源连不上时从国内镜像 npmmirror）下载软件包，经你同意后还会通过 Homebrew 安装 Node.js。这些下载由相应服务按它们自己的政策处理；脚本不会向我们发送任何东西。</p>
 
         <h2>桌宠</h2>
         <p>本站提到的桌宠仍在研发中，尚未发布、也未对外分发，目前不收集任何数据。若将来上线，我们会在它对外提供之前先更新本政策。</p>
