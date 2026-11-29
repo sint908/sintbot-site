@@ -66,13 +66,6 @@ ivec2 s=ivec2((c.x+ox+dim.x)%dim.x,(c.y+oy+dim.y)%dim.y);vec4 r=texelFetch(c0,s,
 a[0]+=k*r.x;a[1]+=k*r.y;a[2]+=k*r.z;a[3]+=k*r.w;a[4]+=k*r4;}
 vec2 f[5];for(int i=0;i<5;i++){f[i]=vec2(0.);for(int j=0;j<5;j++)f[i]+=table[i*5+j]*a[j];f[i]*=weight;}
 o0=vec4(f[0],f[1]);o1=vec4(f[2],f[3]);o2=vec4(f[4],0.,0.);}`,
-    // Each spark lays a soft mound in its own species' channel; the dust of that species climbs it and circles it (see step), so every
-    // spark gathers a small turning cloud of the dust that lives at its own depth.
-    haloV: HEAD + `uniform sampler2D state;uniform int side;uniform int every;uniform vec2 world;flat out int kind;
-void main(){int id=gl_VertexID*every;vec4 p=texelFetch(state,ivec2(id%side,id/side),0);kind=id%5;gl_Position=vec4(p.xy/world*2.,0.,1.);gl_PointSize=17.;}`,
-    haloF: HEAD + `flat in int kind;layout(location=0) out vec4 o0;layout(location=1) out vec4 o1;
-void main(){vec2 q=(gl_PointCoord-.5)*17.;float g=max(0.,exp(-dot(q,q)/32.)-.105)/.895;
-o0=vec4(float(kind==0),float(kind==1),float(kind==2),float(kind==3))*g;o1=vec4(float(kind==4)*g,0.,0.,0.);}`,
     blurX: HEAD + `uniform sampler2D d1;out vec4 o;
 void main(){ivec2 dim=textureSize(d1,0),c=ivec2(gl_FragCoord.xy);vec3 s=vec3(0.);
 for(int k=-${RADIUS};k<=${RADIUS};k++)s+=texelFetch(d1,ivec2((c.x+k+dim.x)%dim.x,c.y),0).y*exp(-float(k*k)*${SIGMA});o=vec4(s,1.);}`,
@@ -89,14 +82,11 @@ o=vec4(l-r,d-t,0.,1.);}`,
     // the velocity closes in on the speed the force would settle at. Scrolling blows on the points, the nearer layers more,
     // so the sheets slide over one another while the page moves. stir and ring are given as places on the screen (world units from its
     // middle) and placed in each point's own layer.
-    step: HEAD + SPACE + `uniform sampler2D state,f0,f1,f2,grad,h0,h1;uniform vec2 world;uniform float pace;uniform vec4 stir;uniform vec4 ring;uniform float wind;uniform float star;out vec4 o;
-float mound(vec2 uv,int kind){return kind<4?textureLod(h0,uv,0.)[kind]:textureLod(h1,uv,0.).x;}
+    step: HEAD + SPACE + `uniform sampler2D state,f0,f1,f2,grad;uniform vec2 world;uniform float pace;uniform vec4 stir;uniform vec4 ring;uniform float wind;out vec4 o;
 void main(){ivec2 t=ivec2(gl_FragCoord.xy);vec4 p=texelFetch(state,t,0);int id=t.y*textureSize(state,0).x+t.x,kind=id%5;vec2 uv=p.xy/world+.5;
 float z=depthOf(id),g=near(z);vec2 e=gaze(z);
 vec2 F=kind==0?textureLod(f0,uv,0.).xy:kind==1?textureLod(f0,uv,0.).zw:kind==2?textureLod(f1,uv,0.).xy:kind==3?textureLod(f1,uv,0.).zw:textureLod(f2,uv,0.).xy;
 F+=textureLod(grad,uv,0.).xy;
-if(star>0.&&id%every!=0){vec2 c=1./vec2(textureSize(h0,0));vec2 up=vec2(mound(uv+vec2(c.x,0.),kind)-mound(uv-vec2(c.x,0.),kind),mound(uv+vec2(0.,c.y),kind)-mound(uv-vec2(0.,c.y),kind));
-F+=(up*4.5+vec2(-up.y,up.x)*9.)*star;}
 float m=length(F);if(m>${FLOAT(K.maxForce)})F*=${FLOAT(K.maxForce)}/m;
 vec2 rest=F*${FLOAT(K.dt * (1 - K.friction) / K.friction)},v=rest+(p.zw-rest)*pow(${FLOAT(1 - K.friction)},pace);
 m=length(v);if(m>${FLOAT(K.maxVelocity)})v*=${FLOAT(K.maxVelocity)}/m;
@@ -106,13 +96,12 @@ v.y+=wind*mix(.7,1.3,z);
 vec2 x=p.xy+v*(${FLOAT(K.dt)}*pace);x=mod(x+world*.5,world)-world*.5;o=vec4(x,v);}`,
     half: HEAD + "uniform sampler2D state;out vec4 o;void main(){o=texelFetch(state,ivec2(gl_FragCoord.xy)*2,0);}",
     // Dust: each point a short stroke along its heading, in five weights of the ink; a few are the spark of the mark, turned to the way
-    // it is heading (user 11-29), small when far and large when near, with no glow of its own (user 11-29); the dust around
-    // a spark (its mound, see haloV) is drawn brighter, so each spark carries a lit cloud.
+    // it is heading (user 11-29), small when far and large when near. No glow, and no cloud of dust
+    // gathered and lit around it: both were tried and taken out again (user 11-29).
     // The canvas is fixed behind the page and looks into the field through an eye that scrolling and the pointer move. At the top of the
     // page the dust is faint behind the text and full beside it; further down (deep) it is an even, quiet ground.
-    dustV: HEAD + SPACE + `uniform sampler2D state;uniform int side;uniform vec2 fit;uniform float ratio;uniform vec3 show;uniform float edge;uniform vec2 world;uniform float deep;uniform float clock;uniform sampler2D h0,h1;
+    dustV: HEAD + SPACE + `uniform sampler2D state;uniform int side;uniform vec2 fit;uniform float ratio;uniform vec3 show;uniform float edge;uniform vec2 world;uniform float deep;uniform float clock;
 out vec2 dir;flat out vec4 look;const float TONE[5]=float[5](.05,.05,.15,.24,.085);
-float mound(vec2 uv,int kind){return kind<4?textureLod(h0,uv,0.)[kind]:textureLod(h1,uv,0.).x;}
 void main(){int id=gl_VertexID;vec4 p=texelFetch(state,ivec2(id%side,id/side),0);bool spark=id%every==0;float z=depthOf(id),g=near(z);
 // Past the plane in focus a point goes soft: it is drawn larger and fainter, and only some are drawn, each standing for its neighbours.
 uint h=uint(id)*2246822519u;float blur=max(0.,z+(float((h>>4)&255u)/255.-.5)*.12-.55)*11.,keep=1./(1.+blur*blur*.9);
@@ -124,7 +113,7 @@ float fade=mix(smoothstep(1.,.86,uv.y)*mix(.1,1.,smoothstep(edge-.06,edge+.22,uv
 // breathe or flash (user 11-29, after trying both).
 if(spark){float zs=clamp(z+.24*sin(clock*.3+float(id%89)*.71),0.,1.);blur=max(0.,zs-.62)*14.;float size=(mix(2.6,8.5,zs)*2.4+2.*blur)*grow;
 look=vec4(fade*show.y*mix(.55,1.,1.-abs(zs-.5)*2.),1.,blur,size);gl_PointSize=size*ratio;}
-else{float size=(4.+2.*blur)*mix(.78,1.3,z)*grow;look=vec4(fade*TONE[id%5]*(1.+2.*mound(p.xy/world+.5,id%5))*show.x*show.z/(keep*(1.25+blur)*(.42+blur)/.525),0.,blur,size);gl_PointSize=size*ratio;}}`,
+else{float size=(4.+2.*blur)*mix(.78,1.3,z)*grow;look=vec4(fade*TONE[id%5]*show.x*show.z/(keep*(1.25+blur)*(.42+blur)/.525),0.,blur,size);gl_PointSize=size*ratio;}}`,
     dustF: HEAD + `in vec2 dir;flat in vec4 look;uniform vec3 ink;uniform float ratio;out vec4 o;
 void main(){vec2 q=(gl_PointCoord-.5)*vec2(1.,-1.)*look.w;float a,b=look.z;
 if(look.y>.5){float r=(look.w-2.*b)/2.4;vec2 s=abs(vec2(dot(q,dir),dot(q,vec2(-dir.y,dir.x))));
@@ -176,7 +165,7 @@ o=vec4(tone*hole+vec3(.11*lip),hole+.11*lip);}`
       return true;
     };
     const names = ["coarse", "pull", "blurX", "blurY", "slope", "step", "half"];
-    if (!build("count", SOURCES.countV, SOURCES.countF) || !build("halo", SOURCES.haloV, SOURCES.haloF) || !names.every(name => build(name, QUAD, SOURCES[name]) || (said = name + ": " + said, false))) return no("shader " + said.slice(0, 300));
+    if (!build("count", SOURCES.countV, SOURCES.countF) || !names.every(name => build(name, QUAD, SOURCES[name]) || (said = name + ": " + said, false))) return no("shader " + said.slice(0, 300));
     if (!(dust ? build("draw", SOURCES.dustV, SOURCES.dustF) : build("draw", QUAD, SOURCES.grille))) return no("shader draw: " + said.slice(0, 300));
 
     // World: as wide and as tall as the canvas wants, in whole coarse cells, never under 64 units (the reach is 25, and it wraps).
@@ -200,7 +189,6 @@ o=vec4(tone*hole+vec3(.11*lip),hole+.11*lip);}`
       return { buffer, textures, width, height };
     };
     const counted = target(fine[0], fine[1], true, false, 2), coarse = target(cells[0], cells[1], true, true, 2), pulled = target(cells[0], cells[1], true, true, 3);
-    const haloed = target(fine[0], fine[1], true, true, 2);
     const blurredX = target(fine[0], fine[1], false, false), blurred = target(fine[0], fine[1], false, false), slope = target(fine[0], fine[1], true, true);
     const kern = kernel(), kernTexture = texture(kern.side, kern.side, false, false, kern.data);
     if (!whole) return no("target " + broken);
@@ -248,17 +236,11 @@ o=vec4(tone*hole+vec3(.11*lip),hole+.11*lip);}`
     const bind = (set, name, unit, made) => { gl.activeTexture(gl.TEXTURE0 + unit); gl.bindTexture(gl.TEXTURE_2D, made); gl.uniform1i(set(name), unit); };
     const fill = () => { gl.bindVertexArray(quad); gl.drawArrays(gl.TRIANGLES, 0, 3); };
     let stir = [0, 0, 0, 0], ringNow = [0, 0, 0, 0], wind = 0, eye = [0, 0, 0, 1], depth = opt.depth === false ? 0 : 1;
-    const sparks = (opt.sites || []).length > 0 || opt.sparks;
     const advance = pace => {
       const weight = world[0] * world[1] / (side * side);   // one point's share of the density; the reference has one point per square unit
       let set = use("count", counted); gl.clearColor(0, 0, 0, 0); gl.clear(gl.COLOR_BUFFER_BIT); gl.enable(gl.BLEND); gl.blendFunc(gl.ONE, gl.ONE);
       bind(set, "state", 0, states[current].textures[0]); gl.uniform1i(set("side"), side); gl.uniform2f(set("world"), world[0], world[1]);
       gl.bindVertexArray(none); gl.drawArrays(gl.POINTS, 0, side * side);
-      if (dust && sparks) {
-        set = use("halo", haloed); gl.clear(gl.COLOR_BUFFER_BIT); bind(set, "state", 0, states[current].textures[0]);
-        gl.uniform1i(set("side"), side); gl.uniform1i(set("every"), every); gl.uniform2f(set("world"), world[0], world[1]);
-        gl.drawArrays(gl.POINTS, 0, Math.ceil(side * side / every));
-      }
       gl.disable(gl.BLEND);
       set = use("coarse", coarse); bind(set, "d0", 0, counted.textures[0]); bind(set, "d1", 1, counted.textures[1]); fill();
       set = use("pull", pulled); bind(set, "c0", 0, coarse.textures[0]); bind(set, "c1", 1, coarse.textures[1]); bind(set, "kern", 2, kernTexture);
@@ -268,9 +250,8 @@ o=vec4(tone*hole+vec3(.11*lip),hole+.11*lip);}`
       set = use("slope", slope); bind(set, "u", 0, blurred.textures[0]); fill();
       set = use("step", states[1 - current]); bind(set, "state", 0, states[current].textures[0]);
       bind(set, "f0", 1, pulled.textures[0]); bind(set, "f1", 2, pulled.textures[1]); bind(set, "f2", 3, pulled.textures[2]); bind(set, "grad", 4, slope.textures[0]);
-      gl.uniform2f(set("world"), world[0], world[1]); gl.uniform1f(set("pace"), pace); bind(set, "h0", 5, haloed.textures[0]); bind(set, "h1", 6, haloed.textures[1]);
-      gl.uniform4fv(set("stir"), stir); gl.uniform4fv(set("ring"), ringNow); gl.uniform1f(set("wind"), wind);
-      gl.uniform4fv(set("eye"), eye); gl.uniform1f(set("layered"), dust ? depth : 0); gl.uniform1i(set("every"), every); gl.uniform1f(set("star"), dust && sparks ? 1 : 0); fill();
+      gl.uniform2f(set("world"), world[0], world[1]); gl.uniform1f(set("pace"), pace); gl.uniform4fv(set("stir"), stir); gl.uniform4fv(set("ring"), ringNow); gl.uniform1f(set("wind"), wind);
+      gl.uniform4fv(set("eye"), eye); gl.uniform1f(set("layered"), dust ? depth : 0); gl.uniform1i(set("every"), every); fill();
       current = 1 - current;
     };
 
@@ -300,7 +281,6 @@ o=vec4(tone*hole+vec3(.11*lip),hole+.11*lip);}`
         // Dust comes up after the sparks; with more points each one is fainter, so the field keeps its weight.
         const rise = Math.min(1, Math.max(0, (age - 350) / 1600));
         gl.uniform3f(set("show"), rise * rise * (3 - 2 * rise), .8 * Math.min(1, age / 500), Math.min(1.25, 512 / side));
-        bind(set, "h0", 1, haloed.textures[0]); bind(set, "h1", 2, haloed.textures[1]);
         gl.bindVertexArray(none); gl.drawArrays(gl.POINTS, 0, side * side); gl.disable(gl.BLEND);
       } else {
         bind(set, "c0", 0, coarse.textures[0]); bind(set, "c1", 1, coarse.textures[1]);
