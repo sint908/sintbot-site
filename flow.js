@@ -100,7 +100,7 @@ vec2 x=p.xy+v*(${FLOAT(K.dt)}*pace);x=mod(x+world*.5,world)-world*.5;o=vec4(x,v)
     // gathered and lit around it: both were tried and taken out again (user 11-29).
     // The canvas is fixed behind the page and looks into the field through an eye that scrolling and the pointer move. At the top of the
     // page the dust is faint behind the text and full beside it; further down (deep) it is an even, quiet ground.
-    dustV: HEAD + SPACE + `uniform sampler2D state;uniform int side;uniform vec2 fit;uniform float ratio;uniform vec3 show;uniform float edge;uniform vec2 world;uniform float deep;uniform float clock;
+    dustV: HEAD + SPACE + `uniform sampler2D state;uniform int side;uniform vec2 fit;uniform float ratio;uniform vec3 show;uniform float edge;uniform vec2 world;uniform float deep;uniform float clock;uniform float sparkSize;
 out vec2 dir;flat out vec4 look;const float TONE[5]=float[5](.05,.05,.15,.24,.085);
 void main(){int id=gl_VertexID;vec4 p=texelFetch(state,ivec2(id%side,id/side),0);bool spark=id%every==0;float z=depthOf(id),g=near(z);
 // Past the plane in focus a point goes soft: it is drawn larger and fainter, and only some are drawn, each standing for its neighbours.
@@ -110,8 +110,8 @@ vec2 c=(mod(p.xy-gaze(z)+world*.5,world)-world*.5)*fit*g;gl_Position=vec4(c,0.,1
 float sp=length(p.zw);dir=sp>1e-4?p.zw/sp:vec2(1.,0.);vec2 uv=c*.5+.5;
 float fade=mix(smoothstep(1.,.86,uv.y)*mix(.1,1.,smoothstep(edge-.06,edge+.22,uv.x)),.3,deep),grow=mix(1.,eye.w,.5);
 // A spark drifts nearer and further in its own slow time: larger and softer as it comes, smaller and crisp as it goes. It does not
-// breathe or flash (user 11-29, after trying both).
-if(spark){float zs=clamp(z+.24*sin(clock*.3+float(id%89)*.71),0.,1.);blur=max(0.,zs-.62)*14.;float size=(mix(2.6,8.5,zs)*2.4+2.*blur)*grow;
+// breathe or flash (user 11-29, after trying both). sparkSize scales the whole spark, outline and softness alike (phones: smaller, user 11-29).
+if(spark){float zs=clamp(z+.24*sin(clock*.3+float(id%89)*.71),0.,1.);blur=max(0.,zs-.62)*14.*sparkSize;float size=(mix(2.6,8.5,zs)*2.4*sparkSize+2.*blur)*grow;
 look=vec4(fade*show.y*mix(.55,1.,1.-abs(zs-.5)*2.),1.,blur,size);gl_PointSize=size*ratio;}
 else{float size=(4.+2.*blur)*mix(.78,1.3,z)*grow;look=vec4(fade*TONE[id%5]*show.x*show.z/(keep*(1.25+blur)*(.42+blur)/.525),0.,blur,size);gl_PointSize=size*ratio;}}`,
     dustF: HEAD + `in vec2 dir;flat in vec4 look;uniform vec3 ink;uniform float ratio;out vec4 o;
@@ -145,7 +145,7 @@ o=vec4(tone*hole+vec3(.11*lip),hole+.11*lip);}`
 
   // opt: mode "dust" | "grille", side (points = side²), calm (speed once settled, 1 = the reference), sites (dust only: where the still
   // sparks are, CSS pixels from the canvas corner, nearest the middle of the field first), even (dust only: the same quiet level everywhere
-  // from the start, for screens where the text fills the width), onFail (called once if it has to give up).
+  // from the start, for screens where the text fills the width), spark (dust only: the sparks' size, 1 = as on a desktop), onFail (called once if it has to give up).
   function create(canvas, opt) {
     let gl = null;
     try { gl = canvas.getContext("webgl2", { alpha: true, premultipliedAlpha: true, antialias: false, depth: false, stencil: false }); } catch (error) {}
@@ -277,7 +277,7 @@ o=vec4(tone*hole+vec3(.11*lip),hole+.11*lip);}`
         gl.enable(gl.BLEND); gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA);
         bind(set, "state", 0, states[current].textures[0]); gl.uniform1i(set("side"), side); gl.uniform1i(set("every"), every);
         gl.uniform2f(set("fit"), scale * 2 / width, scale * 2 / height); gl.uniform1f(set("ratio"), ratio); gl.uniform3fv(set("ink"), ink); gl.uniform1f(set("edge"), edge);
-        gl.uniform2f(set("world"), world[0], world[1]); gl.uniform4fv(set("eye"), eye); gl.uniform1f(set("layered"), depth); gl.uniform1f(set("deep"), deep); gl.uniform1f(set("clock"), age / 1000);
+        gl.uniform2f(set("world"), world[0], world[1]); gl.uniform4fv(set("eye"), eye); gl.uniform1f(set("layered"), depth); gl.uniform1f(set("deep"), deep); gl.uniform1f(set("clock"), age / 1000); gl.uniform1f(set("sparkSize"), opt.spark || 1);
         gl.uniform1i(set("every"), every);
         // Dust comes up after the sparks; with more points each one is fainter, so the field keeps its weight.
         const rise = Math.min(1, Math.max(0, (age - 350) / 1600));
