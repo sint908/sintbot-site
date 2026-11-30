@@ -10,12 +10,18 @@
      copy-oneline      block                         copy button on the one-line installer
      copy-other        block                         any other copy button
      copy-manual       block                         text selected and copied from a code block
-     github-click      target                        sintbot / sintbot-docs / sintbot-desktop / cc-bot / owner
+     github-click      target, where                 sintbot / sintbot-docs / sintbot-desktop / cc-bot / owner
      outbound          host                          any other external link
-     nav-click         to, where                     links to other site pages and in-page anchors
+     nav-click         to, where                     links to other site pages and in-page anchors (where: header, hero,
+                                                    body, closing, toc, footer)
      toc-click         id                            guide table of contents
      lang-en, lang-zh                                language switch
-     cta-install, cta-meet                           homepage hero buttons
+     lang-menu                                       language menu opened
+     theme-switch      theme                         appearance switch: auto / light / dark
+     cta-install, cta-meet  where                    homepage keys to the install section and the tour (hero / closing)
+     dl-switch         to                            the chip switch under the download key (apple / intel)
+     use-case          role                          homepage use-case tab
+     button-click      button, where                 any other button (its label key, accessible name or short text)
      section-<id>                                    homepage section reached (names kept from before)
      guide-section     id                            guide section reached
      faq-open          q, question                   homepage FAQ opened by a click
@@ -23,6 +29,14 @@
      image-open        image                         guide screenshot enlarged
      demo-tab          tab                           homepage showcase tab
      demo-playback                                   showcase pause / play
+     demo-watched      tab                           a showcase scene played to its end on screen, once per scene
+     swipe             area, dir                     sideways swipe on the demo or use-case window (next / prev)
+     flow              state, points / reason        the moving background: on (with its size) or off (and why)
+     flow-drop         points                        the background carried fewer points because frames came late
+     flow-fallback     reason                        the background gave up and the still texture came back
+     flow-gather       input                         first press on the background (mouse / touch), once
+     js-error          file, line, message           an error in one of this site's own scripts, up to five per page
+     page-speed        ttfb, ready, load, lcp        load timings in ms, rounded to 100, once
      scroll-depth      depth                         25 / 50 / 75 / 100 percent, once each
      engaged           seconds                       30 / 120 / 300 seconds visible, once each
      not-found         path, ref                     404 page */
@@ -81,6 +95,8 @@
     : /\/guide\/slack\//.test(path) ? "guide-slack"
     : /\/guide\/feishu\//.test(path) ? "guide-feishu"
     : /\/guide\/wecom\//.test(path) ? "guide-wecom"
+    : /\/guide\/claude-code-api-key\//.test(path) ? "guide-api-key"
+    : /\/guide\/claude-code-codex-chat\//.test(path) ? "guide-compare"
     : /\/changelog\//.test(path) ? "changelog"
     : /\/terms(\.html)?$/.test(path) ? "terms"
     : /\/privacy(\.html)?$/.test(path) ? "privacy"
@@ -115,7 +131,14 @@
     if (a.closest(".guide-toc")) return "toc";
     if (a.closest("header, .nav, .guide-nav")) return "header";
     if (a.closest("footer")) return "footer";
+    if (a.closest(".hero")) return "hero";
+    if (a.closest(".cta, .guide-next")) return "closing";
     return "body";
+  }
+  // A button's name for the counts: its translation key where it has one (the same in both languages), else what it is called.
+  function label(el) {
+    const key = el.getAttribute("data-i18n") || el.querySelector("[data-i18n]")?.getAttribute("data-i18n");
+    return short(key || el.getAttribute("aria-label") || el.textContent || el.id || el.className, 40);
   }
 
   // One delegated listener for links and buttons, so content added later is covered too.
@@ -130,12 +153,17 @@
       track(text.includes("install.sh") ? "copy-oneline" : "copy-other", { block: id || "home-install" });
       return;
     }
+    const theme = el.closest("[data-theme-choice]");
+    if (theme) return track("theme-switch", { theme: theme.getAttribute("data-theme-choice") });
+    const role = el.closest(".roles__tab[data-role]");
+    if (role) return track("use-case", { role: (role.id || "").replace(/^roletab-/, "") });
     const tab = el.closest(".showcase__tab[data-showcase-tab]");
     if (tab) return track("demo-tab", { tab: tab.getAttribute("data-showcase-tab") });
-    if (el.closest(".playback")) return track("demo-playback");
+    if (el.closest(".showcase__playback, .playback")) return track("demo-playback");
     const summary = el.closest("summary");
     if (summary) {
       const details = summary.parentElement;
+      if (details && details.tagName === "DETAILS" && !details.open && details.classList.contains("language-picker")) return track("lang-menu");
       if (details && details.tagName === "DETAILS" && !details.open) { // this click opens it
         const label = summary.querySelector('[data-i18n^="faq."]');
         const key = label?.getAttribute("data-i18n") || "";
@@ -148,9 +176,15 @@
     if (image) return track("image-open", { image: (image.getAttribute("href") || "").split("/").pop() });
 
     const a = el.closest("a[href]");
-    if (!a) return;
+    if (!a) {
+      const button = el.closest("button, [role=button], [role=tab]");
+      if (button) track("button-click", { button: label(button), where: where(button) });
+      return;
+    }
     // The chip switch under the download button only changes the button (download.js).
-    if (a.matches("[data-dl-switch]") && !(event.metaKey || event.ctrlKey || event.shiftKey || event.button)) return;
+    if (a.matches("[data-dl-switch]") && !(event.metaKey || event.ctrlKey || event.shiftKey || event.button)) {
+      return track("dl-switch", { to: /_x64\.dmg$/.test(a.href) ? "intel" : "apple" });
+    }
     let url;
     try { url = new URL(a.getAttribute("href"), location.href); } catch (e) { return; }
     if (/\/sintbot-desktop\/releases\/.+\.dmg$/.test(url.pathname)) {
@@ -158,17 +192,46 @@
       return track("download-dmg", { version: file[1] || "", chip: file[2] === "x64" ? "intel" : file[2] ? "apple" : "" });
     }
     if (url.host !== location.host) {
-      return url.hostname.endsWith("github.com") ? track("github-click", { target: githubTarget(url) }) : track("outbound", { host: url.hostname });
+      return url.hostname.endsWith("github.com") ? track("github-click", { target: githubTarget(url), where: where(a) }) : track("outbound", { host: url.hostname });
     }
     if (a.matches(".lang-toggle__btn[data-lang], .guide-lang")) {
       return track("lang-" + (a.getAttribute("data-lang") || (/^\/zh\//.test(url.pathname) ? "zh" : "en")));
     }
-    if (a.matches('.btn[href="#plugin"]')) return track("cta-install");
-    if (a.matches('.btn[href="#what"]')) return track("cta-meet");
+    if (a.matches('.btn[href="#plugin"]')) return track("cta-install", { where: where(a) });
+    if (a.matches('.btn[href="#what"]')) return track("cta-meet", { where: where(a) });
     if (a.closest(".guide-toc") && url.hash) return track("toc-click", { id: url.hash.slice(1) });
     const samePage = url.pathname === location.pathname;
     track("nav-click", { to: samePage && url.hash ? url.hash : url.pathname + url.hash, where: where(a) });
   }, true);
+
+  // Events from the page's own scripts (motion.js): the demo, swipes and the moving background. Only these names are passed on.
+  const passed = new Set(["demo-watched", "swipe", "flow", "flow-drop", "flow-fallback", "flow-gather"]);
+  document.addEventListener("sintbot:track", (event) => {
+    const detail = event.detail || {};
+    if (passed.has(detail.name)) track(detail.name, detail.data || {});
+  });
+
+  // Errors in this site's own scripts (not extensions or other hosts): file, line and the first 100 characters, five at most per page.
+  const errors = new Set();
+  addEventListener("error", (event) => {
+    if (!event.filename || errors.size >= 5) return;
+    let file;
+    try { const url = new URL(event.filename); if (url.host !== location.host) return; file = url.pathname; } catch (_) { return; }
+    const message = short(event.message, 100), key = file + ":" + event.lineno + ":" + message;
+    if (errors.has(key)) return;
+    errors.add(key);
+    track("js-error", { file, line: event.lineno || 0, message });
+  });
+
+  // How fast the page came up, once: first byte, document ready, load and largest paint, in ms rounded to 100.
+  let lcp = 0;
+  try { new PerformanceObserver((list) => { const last = list.getEntries().pop(); if (last) lcp = last.startTime; }).observe({ type: "largest-contentful-paint", buffered: true }); } catch (_) {}
+  addEventListener("load", () => setTimeout(() => {
+    const nav = performance.getEntriesByType?.("navigation")[0];
+    if (!nav) return;
+    const ms = (value) => Math.max(0, Math.round(value / 100) * 100);
+    track("page-speed", { ttfb: ms(nav.responseStart), ready: ms(nav.domContentLoadedEventEnd), load: ms(nav.loadEventEnd), lcp: ms(lcp) });
+  }, 4000), { once: true });
 
   // Text copied by hand out of a code block (the copy buttons' own fallback is not inside one).
   document.addEventListener("copy", () => {

@@ -320,12 +320,13 @@ o=vec4(tone*hole+vec3(.11*lip),hole+.11*lip);}`
     };
     // Fewer points when frames come late: a quarter each time, the survivors keep their places. Below the smallest size it gives up.
     const lighter = () => {
-      if (side <= 256) { fail(); return; }
+      if (side <= 256) { fail("slow"); return; }
       const before = states[current]; side /= 2; every = sparse();
       const next = [state(null), state(null)], set = use("half", next[0]); bind(set, "state", 0, before.textures[0]); fill();
       states.forEach(old => { gl.deleteTexture(old.textures[0]); gl.deleteFramebuffer(old.buffer); }); states = next; current = 0; canvas.dataset.points = side * side;
+      opt.onLighter?.(side * side);
     };
-    function fail() { lost = true; running = false; cancelAnimationFrame(frame); frame = 0; opt.onFail?.(); }
+    function fail(why) { lost = true; running = false; cancelAnimationFrame(frame); frame = 0; opt.onFail?.(why); }
     const tick = now => {
       frame = 0;
       if (!running || lost) return;
@@ -377,7 +378,7 @@ o=vec4(tone*hole+vec3(.11*lip),hole+.11*lip);}`
       if (running) { size(); frame = requestAnimationFrame(tick); } else { cancelAnimationFrame(frame); frame = 0; }
     };
     document.addEventListener("visibilitychange", () => play(wanted));
-    canvas.addEventListener("webglcontextlost", event => { event.preventDefault(); if (!lost) fail(); });
+    canvas.addEventListener("webglcontextlost", event => { event.preventDefault(); if (!lost) fail("context-lost"); });
     if (window.ResizeObserver) new ResizeObserver(size).observe(canvas);
     window.addEventListener("resize", size, { passive: true });
     size();

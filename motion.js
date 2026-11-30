@@ -3,16 +3,18 @@
   "use strict";
   const reduced = window.matchMedia("(prefers-reduced-motion: reduce)");
   const gsap = window.gsap;
+  // Counts for track.js (it passes on only the names it lists; nothing is sent when the visitor has opted out).
+  const note = (name, data = {}) => document.dispatchEvent(new CustomEvent("sintbot:track", { detail: { name, data } }));
   // A quick sideways swipe on a window turns its scenes (phones and tablets; user 11-29). Vertical swipes still scroll the page, nothing
   // stops pinch zoom, and a swipe that starts in something that scrolls sideways (a code read-out) belongs to that.
-  function swipe(el, turn) {
+  function swipe(el, turn, area) {
     let from = null;
     const sideways = node => { for (let at = node; at && at !== el; at = at.parentElement) if (at.scrollWidth > at.clientWidth + 1 && /auto|scroll/.test(getComputedStyle(at).overflowX)) return true; return false; };
     el.addEventListener("touchstart", event => { const t = event.touches[0]; from = event.touches.length === 1 && !sideways(event.target) ? { x: t.clientX, y: t.clientY, at: performance.now() } : null; }, { passive: true });
     el.addEventListener("touchend", event => {
       if (!from) return;
       const t = event.changedTouches[0], dx = t.clientX - from.x, dy = t.clientY - from.y, quick = performance.now() - from.at < 800; from = null;
-      if (quick && Math.abs(dx) > 56 && Math.abs(dx) > Math.abs(dy) * 1.6) turn(dx < 0 ? 1 : -1);
+      if (quick && Math.abs(dx) > 56 && Math.abs(dx) > Math.abs(dy) * 1.6) { turn(dx < 0 ? 1 : -1); note("swipe", { area, dir: dx < 0 ? "next" : "prev" }); }
     }, { passive: true });
     el.addEventListener("touchcancel", () => { from = null; }, { passive: true });
   }
@@ -28,6 +30,7 @@
     list.dataset.motionBound = 'true';
     let activeIndex = Math.max(0, tabs.findIndex(t => t.getAttribute('aria-selected') === 'true'));
     let indicator, scene, transition, clock, remaining = 10000, started = 0;
+    const watched = new Set();
     let visible = false, hovered = false, focusPaused = false, stopped = false, leaving = false, hasEntered = false;
     const progress = tabs.map(tab => {
       const el = document.createElement('span');
@@ -198,7 +201,12 @@
       if (blocked) return;
       started = performance.now();
       gsap.to(progress[activeIndex],{scaleX:1,duration:remaining/1000,ease:'none'});
-      clock = setTimeout(() => {clock=null; remaining=0; select((activeIndex+1)%tabs.length);},remaining);
+      clock = setTimeout(() => {
+        clock=null; remaining=0;
+        const done = tabs[activeIndex].dataset.showcaseTab;
+        if (!watched.has(done)) { watched.add(done); note("demo-watched", { tab: done }); }
+        select((activeIndex+1)%tabs.length);
+      },remaining);
     }
     function select(index, focus = false) {
       if (index === activeIndex) { if (focus) tabs[index].focus({preventScroll:true}); return; }
@@ -230,7 +238,7 @@
       if(next===undefined)return; event.preventDefault(); focusPaused=true; select(next,true); sync();
     });
     control?.addEventListener('click',() => {stopped=!stopped; if(!stopped)focusPaused=false; sync();});
-    swipe(workspace, step => select((activeIndex+step+tabs.length)%tabs.length));
+    swipe(workspace, step => select((activeIndex+step+tabs.length)%tabs.length), "demo");
     host.addEventListener('pointerenter',event => {if(event.pointerType==='mouse'){hovered=true;sync();}});
     host.addEventListener('pointerleave',event => {if(event.pointerType==='mouse'){hovered=false;sync();}});
     host.addEventListener('pointerdown',() => {focusPaused=false;sync();});
@@ -443,7 +451,7 @@
       });
     });
     const stage = host.querySelector(".roles__stage");
-    if (stage) swipe(stage, step => pick((current + step + tabs.length) % tabs.length));
+    if (stage) swipe(stage, step => pick((current + step + tabs.length) % tabs.length), "uses");
   }
 
   // Fallback for the dot field without WebGL: the pointer moves the mask of the lit CSS layer.
@@ -632,9 +640,10 @@ void main() {
     if (/^(256|512|768|1024)$/.test(asked || "")) side = Number(asked);
     // Sparks are drawn in CSS pixels, so on a phone the same spark takes a far larger share of the screen: there they are drawn smaller (user 11-29 12:00; .75 since the sparks themselves were made smaller at 18:03, .6 left them hard to see).
     const field = window.sbFlow.create(canvas, { mode: "dust", side, sites, even: narrow, spark: narrow ? .75 : 1,
-      onShow: () => hero.classList.add("has-flow"),
-      onFail: () => { hero.classList.remove("has-flow"); mount.remove(); } });
-    if (!field) { mount.remove(); return; }
+      onShow: () => { hero.classList.add("has-flow"); note("flow", { state: "on", points: Number(canvas.dataset.points) || side * side }); },
+      onLighter: points => note("flow-drop", { points }),
+      onFail: why => { hero.classList.remove("has-flow"); mount.remove(); note("flow-fallback", { reason: why || "" }); } });
+    if (!field) { mount.remove(); note("flow", { state: "off", reason: String(window.sbFlow.why || "").slice(0, 60) }); return; }
     const tint = () => { const parts = getComputedStyle(mount).color.match(/[\d.]+/g) || [18, 18, 20]; field.ink(parts[0] / 255, parts[1] / 255, parts[2] / 255); };
     // The dust stays faint behind the hero text: tell the field where the text column ends, and how far the page has to move before the hero
     // text has gone (from there on the dust is the same everywhere); again when the layout changes.
@@ -652,17 +661,19 @@ void main() {
     // Mouse and pen: the pointer stirs, and held down (the left button) it gathers the dust (user 11-29 18:17, as the reference does).
     // A pen that lifts is gone; a mouse that stops is still there.
     const finger = event => event.pointerType === "touch";
+    let gathered = false;
+    const first = input => { if (!gathered) { gathered = true; note("flow-gather", { input }); } };
     window.addEventListener("pointermove", event => { if (!finger(event)) field.move(event.clientX, event.clientY); }, { passive: true });
     document.documentElement.addEventListener("pointerleave", event => { if (!finger(event)) field.leave(); });
     const lifted = event => { if (finger(event)) return; field.release(); if (event.pointerType === "pen") field.leave(); };
     window.addEventListener("pointerup", lifted, { passive: true }); window.addEventListener("pointercancel", lifted, { passive: true });
-    window.addEventListener("pointerdown", event => { if (!finger(event) && event.button === 0) field.press(event.clientX, event.clientY); }, { passive: true });
+    window.addEventListener("pointerdown", event => { if (!finger(event) && event.button === 0) { field.press(event.clientX, event.clientY); first(event.pointerType); } }, { passive: true });
     // A finger (user 11-29: the touch feel on phones). Pointer events stop at the first pan, touch events keep coming while the page scrolls
     // under it, so the finger draws the dust along all the way through a swipe, and gathers it while it is down. A lifted finger is gone.
     window.addEventListener("touchstart", event => {
       const t = event.touches[0];
       if (event.touches.length !== 1) { field.release(); return; }
-      field.press(t.clientX, t.clientY);
+      field.press(t.clientX, t.clientY); first("touch");
     }, { passive: true });
     window.addEventListener("touchmove", event => { const t = event.touches[0]; if (t) field.move(t.clientX, t.clientY); }, { passive: true });
     const lift = event => { if (!event.touches.length) field.leave(); };
@@ -685,7 +696,7 @@ void main() {
   // Brand details. All of it is enhancement: without it the rules, the dot field and the wordmark are simply there.
   function details() {
     const root = document.documentElement;
-    if (reduced.matches) return;
+    if (reduced.matches) { if (document.querySelector(".hero")) note("flow", { state: "off", reason: "reduced-motion" }); return; }
     root.classList.add("sb-motion");
     // Section heads: the rule is drawn and the label settles when the head comes into view.
     const heads = [...document.querySelectorAll(".section__kicker")];
