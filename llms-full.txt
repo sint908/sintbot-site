@@ -13,7 +13,7 @@ Generated from https://sintbot.com/ and its guide pages by scripts/build-zh.mjs,
 - Models: Claude through Claude Code, GPT through Codex; GLM, MiniMax, DeepSeek, Kimi and other services through compatible endpoints and your own API keys.
 - Install (recommended, desktop app 0.2.1): download https://github.com/sint908/sintbot-desktop/releases/latest/download/SintBot_0.2.1_aarch64.dmg (Intel: https://github.com/sint908/sintbot-desktop/releases/latest/download/SintBot_0.2.1_x64.dmg), move SintBot to Applications and open it. The app includes the SintBot service and Node.js.
 - Install (terminal, needs Node.js 22+): `curl -fsSL https://sintbot.com/install.sh | bash`, then follow https://sintbot.com/guide/install/#terminal
-- Current versions: service 1.5.6 (npm package `sintbot`), desktop app 0.2.1.
+- Current versions: service 1.5.7 (npm package `sintbot`), desktop app 0.2.1.
 - Updates: from the console, Settings → Software updates.
 - Data: projects, notes and settings are ordinary files on your Mac; chat platforms and model services need a network connection.
 - Author and publisher: SintLab.
@@ -300,7 +300,7 @@ Check the connection status under Settings → WeCom. If it shows Disconnected, 
 
 ### Prepare your project Mac
 
-The terminal steps below are for **SintBot 1.5.6** on macOS with Node.js 22 or later; setup installs a missing Codex or Claude Code, and you then sign in to one of them or add an API key under Models in the console. Start with local conversations, or connect 1–32 project conversations: Slack direct messages or channels, with Feishu China groups and WeCom chats or groups also supported. The desktop App includes Node.js.
+The terminal steps below are for **SintBot 1.5.7** on macOS with Node.js 22 or later; setup installs a missing Codex or Claude Code, and you then sign in to one of them or add an API key under Models in the console. Start with local conversations, or connect 1–32 project conversations: Slack direct messages or channels, with Feishu China groups and WeCom chats or groups also supported. The desktop App includes Node.js.
 
 - You can start with the automatically created project folder or choose an existing project on this Mac.
 - Node.js is version 22 or later.
@@ -335,7 +335,7 @@ curl -fsSL https://sintbot.com/install.sh | bash
 
 **Installation complete**
 
-When you see `Installed and verified SintBot 1.5.6`, installation is complete. Continue with the project and chat platform setup.
+When you see `Installed and verified SintBot 1.5.7`, installation is complete. Continue with the project and chat platform setup.
 
 ##### Optional: preview the installation plan
 
@@ -407,7 +407,7 @@ Compare the reply with the file. This checks the chat connection, the runner and
 
 In a Feishu group, any text message is a task; the reply card appears once the model starts, or after 3 seconds if it is still working without output. While it runs, the card shows how long it has run, what it is doing and the steps already delivered, which fold into a Process section at the end. These commands are answered at once and never take a task slot:
 
-- **`/status`**: Model, project, busy or idle (steps and current work while busy), and queue.
+- **`/status`**: Model (and a pending model change), project, busy or idle (steps and current work while busy), and queue.
 
 - **`/skip`**: Cancel only the current task; queued messages run next and the conversation is kept.
 
@@ -415,7 +415,7 @@ In a Feishu group, any text message is a task; the reply card appears once the m
 
 - **`/new`**: Start a new conversation, forgetting the previous one, while the group is idle.
 
-- **`/model`**: Opens a tap-to-pick card: choose the backend, model and thinking depth, then confirm. You can also send `/model high`, `/model <model>` or `/model <backend>`. A model or depth change continues the conversation; a backend change starts a new one. Only while the group is idle.
+- **`/model`**: Opens a tap-to-pick card: choose the backend, model and thinking depth, then confirm. You can also send `/model high`, `/model <model>` or `/model <backend>`. A model or depth change continues the conversation; a backend change starts a new one. Change it at any time: a change made while a task runs applies from the next task, and the running task finishes on the model it started with.
 
 - **`/hud`**: Quota of the current model and usage of this conversation.
 
@@ -427,7 +427,7 @@ Send a command as a message of its own; except for `/issue` and `/model`, add no
 
 In Slack, commands start with `!` instead of `/`, because Slack keeps `/` for itself: `!status`, `!stop`, `!skip`, `!new`, `!model` and `!help`. In a channel, @mention the bot with the command. Your message shows ⏳ while the task runs and ✅ when the answer arrives; the [Slack walkthrough](https://sintbot.com/guide/slack/) covers everyday use. In WeCom, @mention the bot in a group for every task and command.
 
-With `--ui`, open `http://127.0.0.1:4600` on this Mac to see every group, stop tasks, start a new conversation for an idle group, bind new groups, switch the model or project of an idle group, remove a group project or disband a Feishu group (the last section of its card’s settings panel), and add or configure models. Set a console password in its settings before enabling LAN access. To add a group without the console, add it to the configuration and restart; it is registered automatically.
+With `--ui`, open `http://127.0.0.1:4600` on this Mac to see every group, stop tasks, start a new conversation for an idle group, bind new groups, switch a group's model (a change made during a task applies from the next task) or an idle group's project, remove a group project or disband a Feishu group (the last section of its card’s settings panel), and add or configure models. Set a console password in its settings before enabling LAN access. To add a group without the console, add it to the configuration and restart; it is registered automatically.
 
 Model and thinking depth are chosen per group: click the group’s card, and in the settings panel that opens, Model has the backend, the model and the thinking depth. Codex and Claude lists are read live from the local executors; DeepSeek, GLM, Kimi and MiniMax lists come live from the provider once the model card has an API key. Those cards keep only the connection and key and have no model field (a custom endpoint still asks for its model name); a group that has not chosen runs the card’s default.
 
@@ -599,11 +599,11 @@ Make the active navigation item easier to see, using the existing accent color.
 Send an updated screenshot after checking the same two widths.
 ```
 
-**While a task is running in 1.5.6**
+**While a task is running in 1.5.7**
 
 Send additional instructions directly in the project group. Busy follow-ups are on by default for Claude Code and Codex; they queue when disabled or unavailable. “Joined” means the model has read the message, and long-running tools can delay that step.
 
-The console’s Message action also works while a group is busy. It follows the group’s follow-up setting: the message waits for model reading or joins the queue. “Accepted” does not yet confirm that the model has read it. Start a new session or switch models only after the group is idle.
+The console’s Message action also works while a group is busy. It follows the group’s follow-up setting: the message waits for model reading or joins the queue. “Accepted” does not yet confirm that the model has read it. Start a new session only after the group is idle; a model change made while it is busy applies from its next task.
 
 04
 
@@ -626,7 +626,7 @@ Ask SintBot to record decisions and unfinished work in the project. Switching th
 
 When Codex or Claude Code on this Mac is already signed in, setup reads its live model list and saves the recommended model and thinking depth for the new group; change them later in Groups · Projects. Otherwise the group is created waiting for a model: a message there gets one line asking an admin to add one on the console’s Models page, where the Claude and Codex cards sign in to a Claude or ChatGPT account in the browser, or you add an API key. The first model added becomes the default. Existing group choices are preserved.
 
-Model and thinking depth are chosen per group: click the group’s card in the console and change them in its settings panel, or send `/model` in the group for a tap-to-pick card and confirm; text such as `/model high` also works. Either needs the group to be idle.
+Model and thinking depth are chosen per group: click the group’s card in the console and change them in its settings panel, or send `/model` in the group for a tap-to-pick card and confirm; text such as `/model high` also works. Both work at any time: a change made while a task runs applies from the next task, and the card and `/status` show it as Pending.
 
 **Codex speed (Fast).** Codex models have a Speed option: Standard or Fast, Standard by default. Three ways to turn it on: send `/model fast` in the group (`/model standard` to go back); the `/model` card gains a Speed row, pick then confirm as usual; the group’s settings panel in the console gains a Speed row. Changing only the speed never resets the session, works while a task is running and applies from the next message. It is remembered per group and per model card: Fast on GPT in one group does not affect that group’s other models. Only models with a Fast tier can turn it on; otherwise the request is refused and nothing changes, and switching to a model without it returns to Standard with a note. The receipt states the cost: the model is unchanged, requests are queued at a higher priority, about 1.5–2x faster depending on the model, and included subscription usage is charged at 2.5x (purchased credits at 2x). When Fast is off, every turn explicitly asks for standard speed. When App Server explicitly reports a fallback, the card footer omits Fast. Older executors and the exec route may not report the effective tier; a Fast label alone is not proof that acceleration took effect.
 
@@ -704,7 +704,7 @@ Click a group’s card in the console; Scheduled tasks is a section of its setti
 
 Project files stay on the machine; chat messages and model requests use the configured external services. Account terms and usage limits apply.
 
-##### Starting and stopping the 1.5.6 foreground installation
+##### Starting and stopping the 1.5.7 foreground installation
 
 Keep the terminal running while you use the connected group. Press Ctrl-C and wait for shutdown to finish. For a normal restart, use the same start command from the installation guide; do not rerun initialization.
 
@@ -930,7 +930,7 @@ The quick acknowledgement and the progress updates are not the result: wait for 
 
 ### Everyday use and current limits
 
-This guide covers Feishu project groups. Add context in the group, use `/status` to check activity, `/stop` to cancel, and `/model` while idle to choose a model. Each group is bound to a local folder; add another group project in the console for another project.
+This guide covers Feishu project groups. Add context in the group, use `/status` to check activity, `/stop` to cancel, and `/model` to choose a model (a change made during a task applies from the next task). Each group is bound to a local folder; add another group project in the console for another project.
 
 Model availability depends on your installed coding agent and configured services. Verify third-party API access separately, and keep keys out of chat. The Mac must stay awake with SintBot running.
 
@@ -1180,7 +1180,7 @@ Sources: [DeepSeek models and pricing](https://api-docs.deepseek.com/quick_start
 1. Download the SintBot desktop app and open it; it starts the setup page on your Mac. If Claude Code is missing, setup installs it in the background, and falls back to a mainland mirror when the official npm registry is unreachable.
 2. Name the project and connect your chat: Slack with your own app, or Feishu and WeCom by scanning a QR code. See the [install guide](https://sintbot.com/guide/install/). With no model set up yet the conversation is still created, marked “waiting for a model”.
 3. Open Models · Library in the console, click Add model, choose DeepSeek, Zhipu GLM, Kimi or MiniMax, paste the API key and click Verify key. Save once it shows “Works ✓”. The first model you add becomes the default, and conversations waiting for a model start using it.
-4. Under Groups · Projects, pick the model and thinking depth for the conversation, or send `/model` while it is idle.
+4. Under Groups · Projects, pick the model and thinking depth for the conversation, or send `/model` in the group at any time (a change made during a task applies from the next task).
 5. Start with a read-only task, for example “Read the README and say in three sentences what this project does.” Once the reply looks right, give it real changes.
 
 ### When verification fails
@@ -1248,9 +1248,17 @@ CHANGELOG
 
 ## What changed in each release
 
-Every SintBot release from 1.4.1 to 1.5.6, newest first, with the notes published for that version.
+Every SintBot release from 1.4.1 to 1.5.7, newest first, with the notes published for that version.
 
-[Latest release: 1.5.6](https://sintbot.com/changelog/#v1.5.6)
+[Latest release: 1.5.7](https://sintbot.com/changelog/#v1.5.7)
+
+2026-11-30
+
+### 1.5.7 · Change the model while a task runs
+
+- **Change the model at any time**: /model in the group, the model card and the console's group settings now accept a change while a task runs. The running task and the follow-ups it takes finish on the model they started with, and the next task uses the new one; a change made while the group is idle applies from the next message. The project folder and other settings still wait for the group to be idle.
+
+- **See a change that has not applied yet**: A held change shows as Pending in /status, on the model card and on the console's group card; choosing the setting in use again, or Cancel in the console, cancels it. When the next task starts, its reply card says Switched to …, or which model it stayed on if the change could not be made.
 
 2026-11-28
 
@@ -1824,7 +1832,7 @@ Every SintBot release from 1.4.1 to 1.5.6, newest first, with the notes publishe
 
 - **Incident seal command**: Restart first; for a group that is still paused, stop the service and run sintbot incident seal --group <group ID>. The old records are kept unchanged, the group reopens with new records, and messages left unfinished before the seal are not processed again.
 
-To update, open Settings → Software updates in the console. This page is generated from [CHANGELOG.en.json](https://github.com/sintlab/sintbot/blob/v1.5.6/CHANGELOG.en.json) at the v1.5.6 tag of the public repository.
+To update, open Settings → Software updates in the console. This page is generated from [CHANGELOG.en.json](https://github.com/sintlab/sintbot/blob/v1.5.7/CHANGELOG.en.json) at the v1.5.7 tag of the public repository.
 
 
 # 中文
@@ -1840,7 +1848,7 @@ To update, open Settings → Software updates in the console. This page is gener
 - 模型：通过 Claude Code 用 Claude，通过 Codex 用 GPT；GLM、MiniMax、DeepSeek、Kimi 等通过兼容端点和自己的 API Key 接入。
 - 安装（推荐，桌面版 0.2.1）：下载 https://github.com/sint908/sintbot-desktop/releases/latest/download/SintBot_0.2.1_aarch64.dmg （Intel 芯片：https://github.com/sint908/sintbot-desktop/releases/latest/download/SintBot_0.2.1_x64.dmg），把 SintBot 拖进「应用程序」后打开。App 自带 SintBot 服务和 Node.js。
 - 安装（终端，需要 Node.js 22 及以上）：`curl -fsSL https://sintbot.com/install.sh | bash`，后续步骤见 https://sintbot.com/zh/guide/install/#terminal
-- 当前版本：服务 1.5.6（npm 包 `sintbot`），桌面版 0.2.1。
+- 当前版本：服务 1.5.7（npm 包 `sintbot`），桌面版 0.2.1。
 - 更新：在控制台「设置 → 软件更新」里完成。
 - 数据：项目、笔记和设置是你 Mac 上的普通文件；聊天平台和模型服务需要联网。
 - 作者和发布方：SintLab。
@@ -2123,7 +2131,7 @@ SintBot 把这个会话绑定到项目，机器人回复「已连接项目 …�
 
 ### 准备项目所在的 Mac
 
-以下终端步骤对应 **SintBot 1.5.6**，需要 macOS 和 Node.js 22 及以上；缺的 Codex、Claude Code 由接入页自动安装，之后在控制台「模型 · 库」登录其中一个账号，或添加 API Key。可以先使用本机对话，也可连接共 1–32 个项目对话：中国区飞书群、企业微信单聊或群、Slack 私信或频道；桌面 App 已自带 Node.js。
+以下终端步骤对应 **SintBot 1.5.7**，需要 macOS 和 Node.js 22 及以上；缺的 Codex、Claude Code 由接入页自动安装，之后在控制台「模型 · 库」登录其中一个账号，或添加 API Key。可以先使用本机对话，也可连接共 1–32 个项目对话：中国区飞书群、企业微信单聊或群、Slack 私信或频道；桌面 App 已自带 Node.js。
 
 - 可以先用自动创建的项目目录，也可以选择这台 Mac 上已有的项目。
 - Node.js 版本为 22 或以上。
@@ -2158,7 +2166,7 @@ curl -fsSL https://sintbot.com/install.sh | bash
 
 **安装完成**
 
-看到 `Installed and verified SintBot 1.5.6` 即表示安装完成。接下来配置飞书和项目。
+看到 `Installed and verified SintBot 1.5.7` 即表示安装完成。接下来配置飞书和项目。
 
 ##### 可选：先预览安装计划
 
@@ -2230,7 +2238,7 @@ Terminal
 
 直接发文字就是派任务；模型开始输出时回复卡片就会出现，3 秒还没有输出也会先出现。运行中卡片显示已跑多久、正在做什么和已完成的步骤，结束后这些步骤收进「过程」折叠区。下面的命令立即应答，不占用任务：
 
-- **`/status`**: 模型、项目、是否在忙（在忙时含步数和正在做什么）和排队数。
+- **`/status`**: 模型（含待生效的更改）、项目、是否在忙（在忙时含步数和正在做什么）和排队数。
 
 - **`/skip`**: 只放弃当前任务，排队的接着处理，之前的对话保留。
 
@@ -2238,7 +2246,7 @@ Terminal
 
 - **`/new`**: 在本群空闲时忘掉之前的对话，开始新的一段。
 
-- **`/model`**: 打开点选卡，选后端、型号和思考深度后点「确认更新」；也可直接发 `/model high`、`/model 型号`、`/model 后端`。换型号或调深度接着当前对话，换后端开始新的一段对话；只在本群空闲时生效。
+- **`/model`**: 打开点选卡，选后端、型号和思考深度后点「确认更新」；也可直接发 `/model high`、`/model 型号`、`/model 后端`。换型号或调深度接着当前对话，换后端开始新的一段对话；随时可改，任务进行中改的下个任务起生效，当前任务仍用原来的模型做完。
 
 - **`/hud`**: 当前模型的额度与本段对话的用量。
 
@@ -2248,7 +2256,7 @@ Terminal
 
 命令单独发一条；除 `/issue` 和 `/model` 外，后面不要跟别的字。飞书应用订阅了消息撤回事件时，撤回自己发的消息即取消那件事。已交给执行器的补话被撤回时取消整轮，包括已受理但尚未读取的补话。
 
-带 `--ui` 启动后，在本机打开 `http://127.0.0.1:4600`，可以查看各群、停止任务、给空闲的群开新会话、绑定新群、给空闲的群切换模型或项目目录、移除群项目或解散飞书群（群卡片设置面板的最后一节），以及添加和设置模型。开启局域网访问前，先在控制台设置里设访问密码。不用控制台也能加群：在配置里加上新群后重启，会自动登记。
+带 `--ui` 启动后，在本机打开 `http://127.0.0.1:4600`，可以查看各群、停止任务、给空闲的群开新会话、绑定新群、给群切换模型（任务进行中改的下个任务起生效）、给空闲的群切换项目目录、移除群项目或解散飞书群（群卡片设置面板的最后一节），以及添加和设置模型。开启局域网访问前，先在控制台设置里设访问密码。不用控制台也能加群：在配置里加上新群后重启，会自动登记。
 
 型号与思考深度按群选：在「群 · 项目」里点这个群的卡片，右侧设置面板的「模型」一节选后端、型号和思考深度。Codex、Claude 的清单取自本机执行器的实时数据；DeepSeek、GLM、Kimi、MiniMax 的模型卡填好 API Key 后，清单实时取自该家服务。这些模型卡只管连接和 Key，没有型号栏（自定义端点仍要手填型号）；群里没选时用卡上的默认型号。
 
@@ -2420,11 +2428,11 @@ APP
 检查同样的两种宽度后，发更新截图。
 ```
 
-**1.5.6 任务进行中如何补充要求**
+**1.5.7 任务进行中如何补充要求**
 
 直接在项目群发送补充。Claude Code 与 Codex 默认开启忙时跟进，关闭或暂不支持时排队。“已加入”表示模型已读取，执行较长的工具步骤时可能需要等待。
 
-群忙时也可以使用控制台「插话」：按本群跟进设置，等待模型读取或进入队列。「已受理」不代表模型已经读取。新会话和模型切换仍需等群空闲后操作。
+群忙时也可以使用控制台「插话」：按本群跟进设置，等待模型读取或进入队列。「已受理」不代表模型已经读取。新会话仍需等群空闲后操作；群忙时改的模型，下个任务起生效。
 
 04
 
@@ -2447,7 +2455,7 @@ APP
 
 本机的 Codex 或 Claude Code 已经登录时，接入会读取它的实时模型清单，把推荐型号和思考深度保存为新群的初始设置，之后可在「群 · 项目」修改。都没登录时群照样建好，状态是「等模型」：在群里发消息只会收到一句提示，请管理员到控制台「模型 · 库」添加模型——Claude 卡和 Codex 卡可以直接在浏览器登录 Claude 或 ChatGPT 账号，也可以添加 API Key。添加的第一个模型自动成为默认。已有群的选择保持不变。
 
-型号与思考深度按群选：在控制台「群 · 项目」卡上改，或在群里发 `/model` 打开点选卡，选好后点「确认更新」；也可以直接发 `/model high` 这类文字。都要等本群空闲。
+型号与思考深度按群选：在控制台「群 · 项目」卡上改，或在群里发 `/model` 打开点选卡，选好后点「确认更新」；也可以直接发 `/model high` 这类文字。随时可改：任务进行中改的下个任务起生效，卡片和 `/status` 上显示为「待生效」。
 
 **Codex 速度（Fast）。**Codex 模型多一个「速度」选项：标准或 Fast，默认标准。三种开法：群里发 `/model fast`（回到标准发 `/model 标准`）；`/model` 弹出的模型卡上多一行「速度」，照旧先选、再确认；控制台里这个群的设置面板多一行「速度」。只改速度不会重置会话，任务进行中也能改，下一条消息生效。按群、按模型卡分开记：这个群在 GPT 上开了 Fast，不影响它在别的模型上的设置。只有支持 Fast 的型号才能开，否则直接拒绝、什么都不改；换到不支持的型号时自动回到标准并说一句。开的回执会写明代价：模型能力不变，只是请求排进更高优先级，约快 1.5–2 倍（因型号而异），订阅包含的额度按标准的 2.5 倍扣，另购 credits 按 2 倍扣。没开 Fast 时，每一轮都明确要求标准速度。App Server 明确回报回退时，卡片页脚不再显示 Fast；旧执行器或 exec 路线可能不回报实际档位，不能仅凭 Fast 标记证明加速已生效。
 
@@ -2525,7 +2533,7 @@ Claude Code 群在执行器自报支持压缩时，可在两轮之间整理当�
 
 项目文件保存在本机；群消息和模型请求会使用配置的外部服务，并遵循对应账号的条款和用量限制。
 
-##### 1.5.6 前台安装的启动与停止
+##### 1.5.7 前台安装的启动与停止
 
 使用已接入的群时，保持启动终端运行。停止时按 Ctrl-C，等待进程退出。日常重启沿用安装指南里的启动命令，不要重复初始化。
 
@@ -2751,7 +2759,7 @@ SintBot 会继续创建应用、检查权限、建立项目群并保存配置。
 
 ### 日常使用与当前范围
 
-本页介绍飞书项目群接入。群内可以继续补充任务，使用 `/status` 查看状态、`/stop` 停止、`/model` 在空闲时选择型号。一个项目群绑定一个本机目录；增加项目时在控制台新建项目群。
+本页介绍飞书项目群接入。群内可以继续补充任务，使用 `/status` 查看状态、`/stop` 停止、`/model` 选择型号（任务进行中改的下个任务起生效）。一个项目群绑定一个本机目录；增加项目时在控制台新建项目群。
 
 模型来自本机执行器与已配置服务。第三方 API Key 的可用性需要单独验证；不要把 Key 发到群里。Mac 应保持唤醒且服务运行。
 
@@ -3000,7 +3008,7 @@ macOS · Claude Code · 更新于 2026-11-22
 1. 下载桌面版 SintBot，打开后进入本机接入页。没装 Claude Code 的话，接入页会在后台装好；npm 官方源连不上时，自动改用国内镜像。
 2. 在接入页填项目名，用手机飞书扫码确认，SintBot 会建好应用和项目群。还没配模型时群也照样建好，状态是「等模型」。接企业微信、Slack 或先用本机对话，见[安装指南](https://sintbot.com/zh/guide/install/)。
 3. 打开控制台「模型 · 库」，点「添加模型」，选 DeepSeek、智谱 GLM、Kimi 或 MiniMax，粘贴 API Key，点「验证 Key」。看到「可用 ✓」再保存。添加的第一个模型自动成为默认，等模型的群就能用了。
-4. 到「群 · 项目」给这个群选型号和思考深度，也可以在群空闲时发 `/model`。
+4. 到「群 · 项目」给这个群选型号和思考深度，也可以随时在群里发 `/model`（任务进行中改的下个任务起生效）。
 5. 先在群里发一个只读任务，例如「读一下 README，用三句话说明这个项目做什么」。回复正常，再派改代码的活。
 
 ### 验证失败时
@@ -3068,9 +3076,17 @@ Source: https://sintbot.com/zh/changelog/
 
 ## 每个版本改了什么
 
-SintBot 从 1.4.1 到 1.5.6 的每个版本，新版在前，内容与该版发布的更新说明一致。
+SintBot 从 1.4.1 到 1.5.7 的每个版本，新版在前，内容与该版发布的更新说明一致。
 
-[最新版本 1.5.6](https://sintbot.com/zh/changelog/#v1.5.6)
+[最新版本 1.5.7](https://sintbot.com/zh/changelog/#v1.5.7)
+
+2026-11-30
+
+### 1.5.7 · 任务进行中也能换模型
+
+- **模型随时都能换**: 群里的 /model、型号卡和控制台的群设置，任务进行中也能改。当前任务和期间补充的话仍用原来的模型做完，下一个任务起改用新模型；群空闲时改的，下条消息就生效。项目目录等其余设置仍要等群空闲。
+
+- **看得到还没生效的更改**: 记下的更改在 /status、型号卡和控制台的群卡片上显示为「待生效」；再选回正在用的设置，或点控制台里的「取消」，就取消。下个任务开始时，回复卡片底部写「已换成 …」；换不成时写明仍用哪个模型。
 
 2026-11-28
 
@@ -3644,4 +3660,4 @@ SintBot 从 1.4.1 到 1.5.6 的每个版本，新版在前，内容与该版发�
 
 - **新增封存命令**: 先重启服务；仍然暂停的群，在服务停止后运行 sintbot incident seal --group 群 ID。原记录原样封存，这个群换一份新记录重新开放，封存前未完成的消息不会再处理。
 
-在控制台「设置 → 软件更新」里升级。本页由公开仓 v1.5.6 标签里的 [CHANGELOG.json](https://github.com/sintlab/sintbot/blob/v1.5.6/CHANGELOG.json) 生成。
+在控制台「设置 → 软件更新」里升级。本页由公开仓 v1.5.7 标签里的 [CHANGELOG.json](https://github.com/sintlab/sintbot/blob/v1.5.7/CHANGELOG.json) 生成。
