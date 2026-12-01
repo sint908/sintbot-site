@@ -499,7 +499,7 @@ Finish the [Slack setup walkthrough](https://sintbot.com/guide/install/#slack) f
 - In a channel, each thread is its own task. While a task runs, a message in its thread (@mention the bot there) joins that task once the model reads it; it gets ⏳ too, and the answer arrives in that thread. A new @mention outside that thread waits as a task of its own: its thread says it is queued, and the answer arrives in its own thread. At most two messages wait; beyond that the bot asks you to send again once the current task is done. In a direct message, a message sent while a task runs joins it. To make every message wait instead of joining, turn off busy follow-ups for that project in the console. `!skip` drops the current task and continues with the queue.
 - Send images and files together with the task; they are saved on your Mac for the task to read. Files over 30 MB are not downloaded.
 - Deleting your message cancels it: a waiting message is dropped and a running task stops.
-- The task cannot send files into Slack yet; the answer names the file’s path in the project. Long answers arrive as several consecutive messages.
+- The bot can post files and images from the project to the current thread or direct message, and can read earlier messages in the conversation or thread when it needs to. Long answers arrive as several consecutive messages.
 
 ### Start work in your Feishu group
 
@@ -2385,7 +2385,7 @@ APP
 - 频道里每个线程是一件独立的任务。任务进行中，在它的线程里再发一条（同样要 @它），模型读到后会补进当前任务，这条消息也会挂上 ⏳，答案回在这个线程里。在这个线程之外另起的 @ 会作为单独的任务排队：它的线程里会提示「已排队」，答案回在它自己的线程里。最多排两条，再多会请你等当前任务结束后重发。私聊里，任务进行中再发的消息补进当前任务。想让所有消息都排队而不补进，在控制台把这个项目的「忙时跟进」关掉。`!skip` 跳过当前任务，接着处理排队的。
 - 图片和文件随任务一起发，会保存到你的 Mac 供任务读取。超过 30 MB 的文件不下载。
 - 删除你发的消息等于取消：排队中的消息会被丢弃，正在执行的任务会停止。
-- 任务暂时不能把文件发进 Slack，答案里会写明文件在项目里的路径。很长的答案会分成连续的几条消息。
+- 机器人可以把项目里的文件和图片发到当前线程或私聊，需要时也能读这个会话或线程之前的消息。很长的答案会分成连续的几条消息。
 
 01
 
