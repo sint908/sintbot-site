@@ -80,11 +80,12 @@
       place(true);
     }
     // From the height the window had to the height of the scene now in it, read every frame so a row that grows in meanwhile is followed.
-    function fit(from) {
+    const padding = () => {const css = getComputedStyle(workspace); return parseFloat(css.paddingTop) + parseFloat(css.paddingBottom);};
+    function fit(from, duration = .45) {
       fitting?.kill(); fitting = null;
       if (!gsap || reduced.matches || !narrow.matches) { workspace.style.height = ''; return; }
-      const css = getComputedStyle(workspace), pad = parseFloat(css.paddingTop) + parseFloat(css.paddingBottom), panel = panels[activeIndex], p = {t:0};
-      fitting = gsap.to(p,{t:1,duration:.45,ease:'power2.inOut',
+      const pad = padding(), panel = panels[activeIndex], p = {t:0};
+      fitting = gsap.to(p,{t:1,duration,ease:'power2.out',
         onUpdate() {workspace.style.height = `${from + (panel.offsetHeight + pad - from) * p.t}px`;},
         onComplete() {workspace.style.height = ''; fitting = null;}});
     }
@@ -225,7 +226,7 @@
       if (index === activeIndex) { if (focus) tabs[index].focus({preventScroll:true}); return; }
       stopClock();
       const previous = panels.find(panel => !panel.hidden);
-      // Hold the window at its height while the old scene fades (clean() shows that scene finished), then fit() eases it to the new one.
+      // Phones: hold the window at its height (clean() shows the old scene finished), draw it back below, then fit() lets the new scene grow.
       const from = narrow.matches && gsap && !reduced.matches ? workspace.offsetHeight : 0;
       fitting?.kill(); fitting = null;
       if (from) workspace.style.height = `${from}px`;
@@ -242,11 +243,17 @@
         panels.forEach((panel,i) => {panel.hidden=i!==index; panel.classList.toggle('is-active',i===index);});
         if (gsap && previous) gsap.set(previous,{clearProps:'opacity,visibility,transform'});
         enter(panels[index]); sync();
-        if (from) fit(from);
+        if (from) fit(workspace.offsetHeight,.3);
       };
       if (previous && gsap && !reduced.matches && visible) {
         leaving = true;
-        transition = gsap.to(previous,{autoAlpha:0,duration:.22,ease:'power1.in',onComplete:show});
+        // On a phone the window draws back first: the thread shrinks to nothing above the composer, the old scene sliding up under the
+        // header and fading at the end, and the next scene grows in from there. Elsewhere the window keeps its measured height and only fades.
+        transition = from
+          ? gsap.timeline({onComplete:show})
+            .to(workspace,{height:padding(),duration:.5,ease:'power2.inOut'},0)
+            .to(previous,{autoAlpha:0,duration:.22,ease:'power1.in'},.28)
+          : gsap.to(previous,{autoAlpha:0,duration:.22,ease:'power1.in',onComplete:show});
       } else show();
     }
     tabs.forEach((tab,index) => tab.addEventListener('click',() => select(index)));
