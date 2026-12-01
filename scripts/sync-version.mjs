@@ -91,6 +91,9 @@ if (raw.status === 200) {
 } else {
   throw new Error(`取 v${latest} 标签的 install.sh 失败:HTTP ${raw.status}`)
 }
+// Windows 的一键安装脚本 install.ps1 同样跟标签对齐；早于它的标签没有这个文件，取不到就保留现有的
+const rawPs = get(`https://raw.githubusercontent.com/sintlab/sintbot/v${latest}/install.ps1`)
+const winInstaller = rawPs.status === 200 ? rawPs.text : null
 // 更新记录两页按同一标签的 CHANGELOG.en.json / CHANGELOG.json 生成;取不到或缺这一版的条目就不推进版本
 let notes = null
 try {
@@ -102,6 +105,7 @@ try {
 
 // Fetch everything first, then write: a failed fetch leaves every file as it was.
 if (installer !== null && installer !== read('install.sh')) { writeFileSync(file('install.sh'), installer); changed.push(`install.sh 换成 v${latest} 标签的版本`) }
+if (winInstaller !== null && (!existsSync(file('install.ps1')) || winInstaller !== read('install.ps1'))) { writeFileSync(file('install.ps1'), winInstaller); changed.push(`install.ps1 换成 v${latest} 标签的版本`) }
 for (const [f, html] of notes || []) {
   if (existsSync(file(f)) && read(f) === html) continue
   mkdirSync(path.dirname(file(f)), { recursive: true })
