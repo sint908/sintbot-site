@@ -76,14 +76,14 @@ html.guide-root:has(:focus-visible){scroll-behavior:auto}
 @media(max-width:700px){.guide-footer .language-picker{flex-basis:100%;margin-left:0}.guide-footer .language-picker summary{width:max-content}}
 /* Page-top example: the platform's first exchange in a dark window of greys and white; each app's own theme is applied below. Decorative; the Markdown export skips it. */
 .guide-demo{max-width:560px;margin:28px 0 0;padding:0 0 14px;overflow:hidden;border-radius:16px;background:#1c1c1c;color:#e1e1e1;box-shadow:0 0 0 1px #ffffff1f,0 22px 48px -30px #16161699;font-size:14px;line-height:1.55}
-.gd-bar{display:flex;align-items:center;gap:6px;height:38px;margin-bottom:8px;padding:0 14px;border-bottom:1px solid #ffffff12;font-size:12.5px}.gd-bar i{width:7px;height:7px;border-radius:50%;background:#ffffff26}.gd-bar b{margin-left:8px;font-weight:600}.gd-bar span{margin-left:auto;color:#949494;font-size:11.5px}
+.gd-bar{display:flex;align-items:center;gap:6px;height:38px;margin-bottom:8px;padding:0 14px;border-bottom:1px solid #ffffff12;font-size:12px}.gd-bar i{width:7px;height:7px;border-radius:50%;background:#ffffff26}.gd-bar b{margin-left:8px;font-weight:600}.gd-bar span{margin-left:auto;color:#949494;font-size:11px}
 .gd-msg{display:flex;gap:11px;padding:8px 16px;animation:gd-in .55s cubic-bezier(.2,.8,.2,1) .4s both}.gd-msg--bot{animation-delay:1.6s}
 .guide-demo .gd-ava{flex:none;display:grid;place-items:center;width:32px;height:32px;margin:0;border:0;border-radius:9px;background:linear-gradient(135deg,#3fa59a,#2c7f86);box-shadow:none;color:#fff;font:600 13px var(--f-ui);font-style:normal}.guide-demo .gd-ava--bot{overflow:hidden;background:#dfe1e4}.guide-demo .gd-ava--bot img{display:block;width:100%;height:100%;margin:0;border:0;border-radius:0;box-shadow:none}
 .guide-demo .gd-msg p{min-width:0;margin:0;color:inherit;font-size:inherit;line-height:inherit}.gd-msg b{display:block;margin-bottom:2px;color:#f4f4f4;font-size:13px}.gd-msg span{display:block;text-wrap:pretty}.gd-msg em{padding:0 3px;border-radius:4px;background:#b2b2b224;color:#b2b2b2;font-style:normal}
 @keyframes gd-in{from{opacity:0;transform:translateY(8px)}}
 @media(prefers-reduced-motion:reduce){.gd-msg{animation:none}}
 /* Each guide's example wears that app's dark theme. */
-.guide-demo--slack{background:#1a1d21;color:#d1d2d3}.guide-demo--slack .gd-bar{background:#121016}.guide-demo--slack .gd-ava{border-radius:6px}.guide-demo--slack .gd-msg b{font-size:14.5px;font-weight:700}.guide-demo--slack .gd-msg em{padding:0 3px 1px;border-radius:3px;background:#1d9bd11f;color:#1d9bd1}
+.guide-demo--slack{background:#1a1d21;color:#d1d2d3}.guide-demo--slack .gd-bar{background:#121016}.guide-demo--slack .gd-ava{border-radius:6px}.guide-demo--slack .gd-msg b{font-size:14px;font-weight:700}.guide-demo--slack .gd-msg em{padding:0 3px 1px;border-radius:3px;background:#1d9bd11f;color:#1d9bd1}
 .guide-demo--feishu,.guide-demo--wecom{background:#1a1a1a;color:#ebebeb}.guide-demo--feishu .gd-bar,.guide-demo--wecom .gd-bar{background:#252525}.guide-demo--feishu .gd-ava,.guide-demo--wecom .gd-ava{border-radius:50%}
 .guide-demo--feishu .gd-msg b,.guide-demo--wecom .gd-msg b{margin-bottom:5px;color:#8f959e;font-size:12px;font-weight:450}.guide-demo--feishu .gd-msg span,.guide-demo--wecom .gd-msg span{display:inline-block;padding:8px 13px;border-radius:8px;background:#2b2b2b}
 .guide-demo--feishu .gd-msg:not(.gd-msg--bot) span{background:#1e3769;color:#edf2ff}.guide-demo--wecom .gd-msg:not(.gd-msg--bot) span{background:#1d4a7c;color:#eef5ff}.guide-demo--feishu .gd-msg em,.guide-demo--wecom .gd-msg em{padding:0;background:none;color:#8fb4ff}
@@ -119,9 +119,9 @@ html[data-theme=dark] .guide-first-message>span{color:var(--text-2)}
 html[data-theme=dark] .guide-shot{background:#1a1a1c}
 
 /* Copy keys carry a glyph only (guidelines: keys show a glyph or English, never Chinese). The word stays in the button as its accessible name and tooltip; a tick replaces the glyph when the copy worked. */
-:root{--i-copy:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'><rect x='8' y='8' width='13' height='13' rx='2'/><path d='M16 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h3'/></svg>");--i-tick:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'><path d='M20 6 9 17l-5-5'/></svg>")}
+:root{--i-copy:/*icon:copy@16*/url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' width='16' height='16' fill='none' stroke='%23000' stroke-width='1.875' stroke-linecap='butt' stroke-linejoin='round'%3E%3Cpath d='M7 9.667a2.667 2.667 0 0 1 2.667 -2.667h8.666a2.667 2.667 0 0 1 2.667 2.667v8.666a2.667 2.667 0 0 1 -2.667 2.667h-8.666a2.667 2.667 0 0 1 -2.667 -2.667l0 -8.666'/%3E%3Cpath d='M4.012 16.737a2.005 2.005 0 0 1 -1.012 -1.737v-10c0 -1.1 .9 -2 2 -2h10c.75 0 1.158 .385 1.5 1'/%3E%3C/svg%3E");--i-tick:/*icon:check@16*/url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' width='16' height='16' fill='none' stroke='%23000' stroke-width='1.875' stroke-linecap='butt' stroke-linejoin='round'%3E%3Cpath d='M5 12l5 5l10 -10'/%3E%3C/svg%3E")}
 .copy,.guide-copy,.guide-code .guide-copy,.guide-example__head .guide-copy,.guide-code__bar .guide-copy{display:inline-grid;place-items:center;width:32px;min-width:32px;height:32px;min-height:32px;padding:0;border-radius:999px;font-size:0;line-height:0;letter-spacing:0}
-.copy::before,.guide-copy::before{content:"";width:15px;height:15px;background:currentColor;-webkit-mask:var(--i-copy) center/contain no-repeat;mask:var(--i-copy) center/contain no-repeat}
+.copy::before,.guide-copy::before{content:"";width:16px;height:16px;background:currentColor;-webkit-mask:var(--i-copy) center/contain no-repeat;mask:var(--i-copy) center/contain no-repeat}
 .copy.is-ok::before,.guide-copy.is-ok::before{-webkit-mask-image:var(--i-tick);mask-image:var(--i-tick)}
 @media(forced-colors:active){.copy,.guide-copy,.guide-code .guide-copy,.guide-example__head .guide-copy{width:auto;padding:0 10px;font-size:12px;line-height:1}.copy::before,.guide-copy::before{display:none}}
 
@@ -136,12 +136,12 @@ html[data-theme=dark] .guide-shot{background:#1a1a1c}
 @media(min-width:701px){.guide-toc a:has(>span:first-child){display:grid;grid-template-columns:auto minmax(0,1fr);column-gap:8px;align-items:baseline}.guide-toc a>span:first-child{margin-right:0}}
 /* Detail pass 3 (11-27 22:08). Table heads are labels, like the section labels: small, set apart by a firmer rule rather than a filled band. */
 .guide-article th{padding-block:10px;background:none;font:400 11px/1.5 var(--f-mono);letter-spacing:.06em;text-transform:uppercase;color:var(--text-2);border-bottom-color:color-mix(in srgb,currentColor 45%,transparent)}
-html:lang(zh) .guide-article th{font:500 12.5px/1.5 var(--f-ui);letter-spacing:.1em;word-break:keep-all}
+html:lang(zh) .guide-article th{font:500 12px/1.5 var(--f-ui);letter-spacing:.1em;word-break:keep-all}
 .guide-article td{line-height:1.5}
 @media(max-width:520px){.guide-article th,.guide-article td{padding:12px 10px}.guide-article :is(th,td):first-child{padding-left:0}}
 /* Labels on the guide and changelog pages match the homepage section labels: mono 11px capitals in English, 12.5px with open tracking in Chinese. */
 .guide-eyebrow,.guide-kicker,.guide-toc>p,.guide-step{font:400 11px/1.5 var(--f-mono);letter-spacing:.06em;text-transform:uppercase;color:var(--text-2)}
-html:lang(zh) :is(.guide-eyebrow,.guide-kicker,.guide-toc>p){font:400 12.5px/1.5 var(--f-ui);letter-spacing:.1em}
+html:lang(zh) :is(.guide-eyebrow,.guide-kicker,.guide-toc>p){font:400 12px/1.5 var(--f-ui);letter-spacing:.1em}
 .guide-toc a>span:first-child{text-transform:uppercase;letter-spacing:.04em}
 /* The bar's rule ends where its content ends (brand on the left, last link on the right), like the section rules on the homepage. */
 @media(min-width:701px){.guide-nav{border-bottom-color:transparent}.guide-nav::after{content:"";position:absolute;left:24px;right:24px;bottom:-1px;border-bottom:1px solid var(--hair);pointer-events:none}}

@@ -473,7 +473,7 @@
     });
   }
 
-  // The dot field of the closing panel as one fragment shader on a small canvas, drawn as a perforated plate (Braun's speaker grilles):
+  // The dot field of the closing panel as one fragment shader on a small canvas, drawn as a perforated plate (like an old speaker grille):
   // the guideline grid (9px pitch, 2.2px holes, whole holes only, centred so the margins match), each hole with the plate's thickness
   // shading its upper edge and a hairline of light on its lower lip, as the light comes from above. Light comes through the holes from
   // behind, from three things: the pointer (followed with a little lag), a slow slanted band when the panel is left alone, and a ring that
