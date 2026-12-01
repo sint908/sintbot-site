@@ -492,7 +492,7 @@ Local conversations need no Slack, Feishu or WeCom account. To work in Slack, co
 Finish the [Slack setup walkthrough](https://sintbot.com/guide/install/#slack) first. In a direct message, every message is a task and the answer arrives in the conversation. In a channel, @mention the bot; the answer arrives in a thread under your message, and to follow up you @mention it again in that thread. Start with a small task to confirm the project, then continue with longer ones.
 
 - Commands start with `!`, because Slack keeps `/` for its own commands: `!status`, `!stop`, `!skip`, `!new`, `!model` and `!help`. Outside threads, `/sint stop` and the other commands also work.
-- While a task runs, your message shows ⏳; it becomes ✅ when the answer arrives. Progress text is not shown while it runs.
+- While a task runs, your message shows ⏳; it becomes ✅ when the answer arrives. If the task is stopped or fails, the ⏳ is removed and no ✅ is added. Where the answer will appear (the thread in a channel, the conversation in a direct message), a progress message ticks off steps as they finish and closes as Done, Stopped or Did not finish.
 - The bot’s own notices and command replies are in English in Slack. To switch a conversation to Chinese, click its card in the console and choose Notice language under Permissions and behavior; the model still answers in the language you write to it.
 - To stop a task, say stop where the task is. In the task’s thread, @mention the bot with `!stop`: only that thread’s task stops, and queued tasks still run. To stop the whole channel, the current task and everything queued, @mention the bot with `!stop` as a new message in the channel, or use `/sint stop` there. In a direct message, just send `!stop`. Apps declared as a Slack Agent also show Slack’s own Stop button in channel threads; it does the same as `!stop` typed in that thread.
 - A task that could not finish, for example because the service was stopped mid-way, gets ⚠️ instead of ⏳, and its thread says it did not finish. SintBot never runs it again by itself; send it again if you still need it.
@@ -2378,7 +2378,7 @@ APP
 先完成 [Slack 接入图解](https://sintbot.com/zh/guide/install/#slack)。私聊里每条消息都是任务，答案直接回在会话里。频道里要 @机器人，答案回在你那条消息的线程里；要继续追问，在线程里再 @它。先用一个小任务确认项目，再交代更长的任务。
 
 - 命令以 `!` 开头，因为 `/` 被 Slack 留给它自己的命令：`!status`、`!stop`、`!skip`、`!new`、`!model`、`!help`。线程之外也可以用 `/sint stop` 等斜杠命令。
-- 任务进行中，你的消息上会有 ⏳，答案送达后变成 ✅。进行中不显示文字进度。
+- 任务进行中，你的消息上会有 ⏳，答案送达后变成 ✅；任务被停止或出错时，⏳ 直接撤掉，不打 ✅。答案将要出现的地方（频道里是线程，私聊里是对话）会有一条进度消息，步骤完成一项勾一项，结束时收成「完成」「已停止」或「没有完成」。
 - 在 Slack 里，机器人自己的提示和命令回复默认是英文。要改成中文，在控制台点这个会话的卡片，在设置面板的「权限与行为」里选「提示语言」；模型仍按你对它说话的语言回答。
 - 停止任务：在哪说停，就停哪。在任务的线程里 @机器人发 `!stop`，只停这个线程的任务，排队的照常处理。要停整个频道（当前任务和所有排队的），在频道里另发一条消息 @机器人 `!stop`，或者用 `/sint stop`。私聊里直接发 `!stop`。声明为 Slack Agent 的应用，频道线程里还有 Slack 原生的停止（Stop）按钮，效果和在这个线程里发 `!stop` 一样。
 - 没能完成的任务（比如服务中途被停掉）会把 ⏳ 换成 ⚠️，线程里会说这条没有完成。SintBot 不会自己重跑；还需要的话请重发。
