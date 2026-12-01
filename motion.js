@@ -32,6 +32,9 @@
     let indicator, scene, transition, clock, remaining = 10000, started = 0;
     const watched = new Set();
     let visible = false, hovered = false, focusPaused = false, stopped = false, leaving = false, hasEntered = false;
+    // Phones: no measured height; the window is as tall as the scene so far (the composer stays in sight), and fit() eases it between scenes.
+    const narrow = window.matchMedia('(max-width: 767px)');
+    let fitting = null, wasNarrow = null;
     const progress = tabs.map(tab => {
       const el = document.createElement('span');
       el.className = 'showcase__progress'; el.setAttribute('aria-hidden', 'true'); tab.append(el); return el;
@@ -58,8 +61,9 @@
     function measure(force) {
       const css = getComputedStyle(workspace);
       const width = workspace.clientWidth - parseFloat(css.paddingLeft) - parseFloat(css.paddingRight);
-      if (width <= 0 || (force !== true && width === measured)) return;
-      measured = width;
+      if (width <= 0 || (force !== true && width === measured && narrow.matches === wasNarrow)) return;
+      measured = width; wasNarrow = narrow.matches;
+      if (wasNarrow) { workspace.style.minHeight = ''; place(true); return; }
       const playing = !!scene && !transition;
       if (playing) clean();
       let height = 0;
@@ -74,6 +78,15 @@
       workspace.style.minHeight = `${Math.ceil(height + parseFloat(css.paddingTop) + parseFloat(css.paddingBottom))}px`;
       if (playing) enter(panels[activeIndex]);
       place(true);
+    }
+    // From the height the window had to the height of the scene now in it, read every frame so a row that grows in meanwhile is followed.
+    function fit(from) {
+      fitting?.kill(); fitting = null;
+      if (!gsap || reduced.matches || !narrow.matches) { workspace.style.height = ''; return; }
+      const css = getComputedStyle(workspace), pad = parseFloat(css.paddingTop) + parseFloat(css.paddingBottom), panel = panels[activeIndex], p = {t:0};
+      fitting = gsap.to(p,{t:1,duration:.45,ease:'power2.inOut',
+        onUpdate() {workspace.style.height = `${from + (panel.offsetHeight + pad - from) * p.t}px`;},
+        onComplete() {workspace.style.height = ''; fitting = null;}});
     }
     function clean() {
       scene?.kill(); transition?.kill(); scene = transition = null; leaving = false;
@@ -212,6 +225,10 @@
       if (index === activeIndex) { if (focus) tabs[index].focus({preventScroll:true}); return; }
       stopClock();
       const previous = panels.find(panel => !panel.hidden);
+      // Hold the window at its height while the old scene fades (clean() shows that scene finished), then fit() eases it to the new one.
+      const from = narrow.matches && gsap && !reduced.matches ? workspace.offsetHeight : 0;
+      fitting?.kill(); fitting = null;
+      if (from) workspace.style.height = `${from}px`;
       clean();
       activeIndex = index;
       tabs.forEach((tab,i) => {
@@ -225,6 +242,7 @@
         panels.forEach((panel,i) => {panel.hidden=i!==index; panel.classList.toggle('is-active',i===index);});
         if (gsap && previous) gsap.set(previous,{clearProps:'opacity,visibility,transform'});
         enter(panels[index]); sync();
+        if (from) fit(from);
       };
       if (previous && gsap && !reduced.matches && visible) {
         leaving = true;
@@ -246,9 +264,10 @@
     host.addEventListener('focusout',() => queueMicrotask(() => {if(!host.contains(document.activeElement)){focusPaused=false;sync();}}));
     function settle() {
       tabs.forEach((tab,i) => tab.append(progress[i]));
+      fitting?.kill(); fitting = null; workspace.style.height = '';
       clean(); panels.forEach((panel,i) => {panel.hidden=i!==activeIndex;panel.classList.toggle('is-active',i===activeIndex);});
       measure(true); resetClock(); sync();
-      if (hasEntered && visible) enter(panels[activeIndex]);
+      if (hasEntered && (visible || narrow.matches)) enter(panels[activeIndex]);
     }
     document.addEventListener('sintbot:languagechange',settle);
     reduced.addEventListener('change',settle);
@@ -265,6 +284,10 @@
     if(window.ResizeObserver)new ResizeObserver(measure).observe(workspace);
     window.addEventListener('resize',measure);
     document.fonts?.ready.then(() => measure(true));
+    // On phones the first scene is set at its opening line straight away (paused until the window is in view), so the window starts short
+    // with the composer in sight, instead of at the finished height and dropping when the scene starts.
+    if (gsap && !reduced.matches && narrow.matches && !hasEntered) { hasEntered = true; enter(panels[activeIndex]); }
+    narrow.addEventListener('change',() => measure(true));
     measure(); resetClock(); sync();
   }
 
