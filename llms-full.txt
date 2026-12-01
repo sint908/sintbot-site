@@ -155,7 +155,7 @@ Send to the bot in Slack (@mention it in a channel)
 
 Read the first line of this project’s README.md and reply with only that line. Do not change any files.
 
-Check the reply against the first line of the file on your Mac. While the task runs your message shows ⏳; it becomes ✅ when the answer arrives. To stop a task, send `!stop` (@mention the bot in a channel). Then continue with [working in Slack](https://sintbot.com/guide/usage/#slack-workflow).
+Check the reply against the first line of the file on your Mac. While the task runs your message shows ⏳ and a progress message in the thread or direct message ticks off steps; ⏳ becomes ✅ when the answer arrives, or is removed if the task is stopped or fails. To stop a task, send `!stop` (@mention the bot in a channel). Then continue with [working in Slack](https://sintbot.com/guide/usage/#slack-workflow).
 
 ##### Already using Feishu, WeCom or local chat? Add Slack
 
@@ -425,7 +425,7 @@ In a Feishu group, any text message is a task; the reply card appears once the m
 
 Send a command as a message of its own; except for `/issue` and `/model`, add no other text. If the Feishu app subscribes to the message-recall event, recalling your own message cancels it.
 
-In Slack, commands start with `!` instead of `/`, because Slack keeps `/` for itself: `!status`, `!stop`, `!skip`, `!new`, `!model` and `!help`. In a channel, @mention the bot with the command. Your message shows ⏳ while the task runs and ✅ when the answer arrives; the [Slack walkthrough](https://sintbot.com/guide/slack/) covers everyday use. In WeCom, @mention the bot in a group for every task and command.
+In Slack, commands start with `!` instead of `/`, because Slack keeps `/` for itself: `!status`, `!stop`, `!skip`, `!new`, `!model` and `!help`. In a channel, @mention the bot with the command. Your message shows ⏳ while the task runs and ✅ when the answer arrives (⏳ is removed if the task is stopped or fails); the [Slack walkthrough](https://sintbot.com/guide/slack/) covers everyday use. In WeCom, @mention the bot in a group for every task and command.
 
 With `--ui`, open `http://127.0.0.1:4600` on this Mac to see every group, stop tasks, start a new conversation for an idle group, bind new groups, switch a group's model (a change made during a task applies from the next task) or an idle group's project, remove a group project or disband a Feishu group (the last section of its card’s settings panel), and add or configure models. Set a console password in its settings before enabling LAN access. To add a group without the console, add it to the configuration and restart; it is registered automatically.
 
@@ -780,7 +780,7 @@ Send to the bot in Slack (@mention it in a channel)
 
 Read the first line of this project’s README.md and reply with only that line. Do not change any files.
 
-Check the reply against the first line of the file on your Mac. While the task runs your message shows ⏳; it becomes ✅ when the answer arrives. To stop a task, send `!stop` (@mention the bot in a channel). Then continue with [working in Slack](https://sintbot.com/guide/usage/#slack-workflow).
+Check the reply against the first line of the file on your Mac. While the task runs your message shows ⏳ and a progress message in the thread or direct message ticks off steps; ⏳ becomes ✅ when the answer arrives, or is removed if the task is stopped or fails. To stop a task, send `!stop` (@mention the bot in a channel). Then continue with [working in Slack](https://sintbot.com/guide/usage/#slack-workflow).
 
 ##### Already using Feishu, WeCom or local chat? Add Slack
 
@@ -2129,7 +2129,7 @@ SintBot 把这个会话绑定到项目，机器人回复「已连接项目 …�
 
 读取这个项目 README.md 的第一行，只回复这一行。不要改任何文件。
 
-把回复和 Mac 上文件的第一行对照。任务进行中，你的消息上会有 ⏳，答案送达后变成 ✅。要停止任务，发 `!stop`（频道里要 @机器人）。接着看[在 Slack 里工作](https://sintbot.com/zh/guide/usage/#slack-workflow)。
+把回复和 Mac 上文件的第一行对照。任务进行中，你的消息上会有 ⏳，线程或私聊里有一条进度消息逐步打勾；答案送达后 ⏳ 变成 ✅，任务被停止或出错时 ⏳ 直接撤掉。要停止任务，发 `!stop`（频道里要 @机器人）。接着看[在 Slack 里工作](https://sintbot.com/zh/guide/usage/#slack-workflow)。
 
 ##### 已经在用飞书、企业微信或本机对话？添加 Slack
 
@@ -2631,7 +2631,7 @@ SintBot 把这个会话绑定到项目，机器人回复「已连接项目 …�
 
 读取这个项目 README.md 的第一行，只回复这一行。不要改任何文件。
 
-把回复和 Mac 上文件的第一行对照。任务进行中，你的消息上会有 ⏳，答案送达后变成 ✅。要停止任务，发 `!stop`（频道里要 @机器人）。接着看[在 Slack 里工作](https://sintbot.com/zh/guide/usage/#slack-workflow)。
+把回复和 Mac 上文件的第一行对照。任务进行中，你的消息上会有 ⏳，线程或私聊里有一条进度消息逐步打勾；答案送达后 ⏳ 变成 ✅，任务被停止或出错时 ⏳ 直接撤掉。要停止任务，发 `!stop`（频道里要 @机器人）。接着看[在 Slack 里工作](https://sintbot.com/zh/guide/usage/#slack-workflow)。
 
 ##### 已经在用飞书、企业微信或本机对话？添加 Slack
 
