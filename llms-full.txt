@@ -1,6 +1,6 @@
 # SintBot — full documentation
 
-> SintBot is a free, open-source personal AI agent on your own Mac. Message it in Slack, Feishu or WeCom and it works with Claude Code or Codex, alone or in a team channel.
+> SintBot is a free, open-source personal AI agent on your own computer. Message it in Slack, Feishu or WeCom and it works with Claude Code or Codex, alone or in a team channel.
 
 Generated from https://sintbot.com/ and its guide pages by scripts/build-zh.mjs, with the same text as the pages. Summary: https://sintbot.com/llms.txt
 
@@ -14,7 +14,7 @@ Generated from https://sintbot.com/ and its guide pages by scripts/build-zh.mjs,
 - Install (recommended, desktop app 0.2.1): download https://github.com/sint908/sintbot-desktop/releases/latest/download/SintBot_0.2.1_aarch64.dmg (Intel: https://github.com/sint908/sintbot-desktop/releases/latest/download/SintBot_0.2.1_x64.dmg), move SintBot to Applications and open it. The app includes the SintBot service and Node.js.
 - Install (terminal, needs Node.js 22+): `curl -fsSL https://sintbot.com/install.sh | bash`, then follow https://sintbot.com/guide/install/#terminal
 - Install (Windows preview, PowerShell, needs Node.js 22+): `irm https://sintbot.com/install.ps1 | iex`; it runs in the background and opens local setup, see https://sintbot.com/guide/install/#windows
-- Current versions: service 1.5.10 (npm package `sintbot`), desktop app 0.2.1.
+- Current versions: service 1.5.11 (npm package `sintbot`), desktop app 0.2.1.
 - Updates: from the console, Settings → Software updates.
 - Data: projects, notes and settings are ordinary files on your own computer; chat platforms and model services need a network connection.
 - Author and publisher: SintLab.
@@ -325,7 +325,7 @@ To upgrade, use Settings → Software updates in the console, or run the install
 
 ##### Manage the background service
 
-Run this in PowerShell. `status` shows whether SintBot is running; use `restart` instead to restart it, or `uninstall` to stop it and remove the background task while keeping settings and history.
+Run this in PowerShell. `status` shows whether SintBot is running; use `restart` instead to restart it, or `uninstall` to stop it and remove the background task while keeping settings and history. From 1.5.11, `stop` stops SintBot and keeps it stopped, also after you sign in again, until you run `start`.
 
 PowerShell
 
@@ -351,7 +351,7 @@ PowerShell
 
 **Setup says an executor failed to install.** Check the network or proxy and choose Retry. If this PC goes online through a proxy, enter it under Settings → General in the console after connecting; it takes effect after a restart.
 
-**An upgrade in the console keeps waiting.** Run the install command again; it upgrades to the latest version as well.
+**An upgrade in the console keeps waiting.** In 1.5.10 and earlier, a task that failed before its agent started could keep an upgrade waiting for ever. Run the install command again; it upgrades to the latest version, which no longer waits on such a task.
 
 ##### Uninstall
 
@@ -367,7 +367,7 @@ PowerShell
 
 ### Prepare your project Mac
 
-The terminal steps below are for **SintBot 1.5.10** on macOS with Node.js 22 or later; setup installs a missing Codex or Claude Code, and you then sign in to one of them or add an API key under Models in the console. Start with local conversations, or connect 1–32 project conversations: Slack direct messages or channels, with Feishu China groups and WeCom chats or groups also supported. The desktop App includes Node.js.
+The terminal steps below are for **SintBot 1.5.11** on macOS with Node.js 22 or later; setup installs a missing Codex or Claude Code, and you then sign in to one of them or add an API key under Models in the console. Start with local conversations, or connect 1–32 project conversations: Slack direct messages or channels, with Feishu China groups and WeCom chats or groups also supported. The desktop App includes Node.js.
 
 - You can start with the automatically created project folder or choose an existing project on this Mac.
 - Node.js is version 22 or later.
@@ -402,7 +402,7 @@ curl -fsSL https://sintbot.com/install.sh | bash
 
 **Installation complete**
 
-When you see `Installed and verified SintBot 1.5.10`, installation is complete. Continue with the project and chat platform setup.
+When you see `Installed and verified SintBot 1.5.11`, installation is complete. Continue with the project and chat platform setup.
 
 ##### Optional: preview the installation plan
 
@@ -666,7 +666,7 @@ Make the active navigation item easier to see, using the existing accent color.
 Send an updated screenshot after checking the same two widths.
 ```
 
-**While a task is running in 1.5.10**
+**While a task is running in 1.5.11**
 
 Send additional instructions directly in the project group. Busy follow-ups are on by default for Claude Code and Codex; they queue when disabled or unavailable. “Joined” means the model has read the message, and long-running tools can delay that step.
 
@@ -771,7 +771,7 @@ Click a group’s card in the console; Scheduled tasks is a section of its setti
 
 Project files stay on the machine; chat messages and model requests use the configured external services. Account terms and usage limits apply.
 
-##### Starting and stopping the 1.5.10 foreground installation
+##### Starting and stopping the 1.5.11 foreground installation
 
 Keep the terminal running while you use the connected group. Press Ctrl-C and wait for shutdown to finish. For a normal restart, use the same start command from the installation guide; do not rerun initialization.
 
@@ -1315,9 +1315,21 @@ CHANGELOG
 
 ## What changed in each release
 
-Every SintBot release from 1.4.1 to 1.5.10, newest first, with the notes published for that version.
+Every SintBot release from 1.4.1 to 1.5.11, newest first, with the notes published for that version.
 
-[Latest release: 1.5.10](https://sintbot.com/changelog/#v1.5.10)
+[Latest release: 1.5.11](https://sintbot.com/changelog/#v1.5.11)
+
+2026-12-02
+
+### 1.5.11 · Upgrades no longer wait on a task that never started; Windows preview refinements
+
+- **Upgrades no longer wait for ever**: A task that failed before its agent started used to count as unfinished: an upgrade, a restart or a settings change from the console kept waiting for every group to be idle, while the page showed no group it was waiting for. Such a task now counts as finished. macOS and Windows were both affected; on Windows, if an upgrade is already stuck, run the install command again.
+
+- **Windows: stop, start and uninstall**: New commands sintbot service stop and sintbot service start: a stopped service stays stopped, also after you sign in again, until you start it. Uninstalling while an upgrade is in progress no longer brings the service back. Running the install command again stops the running service first and keeps its config and data folders.
+
+- **Windows: data folder and console wording**: A data folder outside your personal folder no longer takes its parent folder's permissions; it is left to you, the system and administrators. On Windows the console says this PC instead of this Mac.
+
+- **Public Feishu sign-in is off by default**: Until a public address is entered, public Feishu sign-in is off, so it no longer makes saving LAN access on the same page fail. Installations that already have a public address keep it on.
 
 2026-12-02
 
@@ -1929,7 +1941,7 @@ Every SintBot release from 1.4.1 to 1.5.10, newest first, with the notes publish
 
 - **Incident seal command**: Restart first; for a group that is still paused, stop the service and run sintbot incident seal --group <group ID>. The old records are kept unchanged, the group reopens with new records, and messages left unfinished before the seal are not processed again.
 
-To update, open Settings → Software updates in the console. This page is generated from [CHANGELOG.en.json](https://github.com/sintlab/sintbot/blob/v1.5.10/CHANGELOG.en.json) at the v1.5.10 tag of the public repository.
+To update, open Settings → Software updates in the console. This page is generated from [CHANGELOG.en.json](https://github.com/sintlab/sintbot/blob/v1.5.11/CHANGELOG.en.json) at the v1.5.11 tag of the public repository.
 
 
 # 中文
@@ -1946,7 +1958,7 @@ To update, open Settings → Software updates in the console. This page is gener
 - 安装（推荐，桌面版 0.2.1）：下载 https://github.com/sint908/sintbot-desktop/releases/latest/download/SintBot_0.2.1_aarch64.dmg （Intel 芯片：https://github.com/sint908/sintbot-desktop/releases/latest/download/SintBot_0.2.1_x64.dmg），把 SintBot 拖进「应用程序」后打开。App 自带 SintBot 服务和 Node.js。
 - 安装（终端，需要 Node.js 22 及以上）：`curl -fsSL https://sintbot.com/install.sh | bash`，后续步骤见 https://sintbot.com/zh/guide/install/#terminal
 - 安装（Windows 预览，PowerShell，需要 Node.js 22 及以上）：`irm https://sintbot.com/install.ps1 | iex`，装好后在后台运行并打开本机接入页，说明见 https://sintbot.com/zh/guide/install/#windows
-- 当前版本：服务 1.5.10（npm 包 `sintbot`），桌面版 0.2.1。
+- 当前版本：服务 1.5.11（npm 包 `sintbot`），桌面版 0.2.1。
 - 更新：在控制台「设置 → 软件更新」里完成。
 - 数据：项目、笔记和设置是你自己电脑上的普通文件；聊天平台和模型服务需要联网。
 - 作者和发布方：SintLab。
@@ -2253,7 +2265,7 @@ irm https://sintbot.com/install.ps1 | iex
 
 ##### 管理后台服务
 
-在 PowerShell 里运行。`status` 查看是否在运行；换成 `restart` 是重启，换成 `uninstall` 是停止并移除后台任务，设置和历史保留。
+在 PowerShell 里运行。`status` 查看是否在运行；换成 `restart` 是重启，换成 `uninstall` 是停止并移除后台任务，设置和历史保留。1.5.11 起，`stop` 是停止，重新登录后也不会自己启动，直到你运行 `start`。
 
 PowerShell
 
@@ -2279,7 +2291,7 @@ PowerShell
 
 **接入页的执行器一栏显示安装失败。**检查网络或代理后点「重试」。这台电脑要经代理上网时，接入后在控制台「设置 → 通用设置」里填代理，重启服务后生效。
 
-**控制台里的升级一直停在等待。**再运行一次安装命令，同样会升级到最新版。
+**控制台里的升级一直停在等待。**1.5.10 及更早的版本里，执行器没启动就失败的任务会让升级一直等下去。再运行一次安装命令，会升级到最新版，新版不再被这类任务卡住。
 
 ##### 卸载
 
@@ -2295,7 +2307,7 @@ PowerShell
 
 ### 准备项目所在的 Mac
 
-以下终端步骤对应 **SintBot 1.5.10**，需要 macOS 和 Node.js 22 及以上；缺的 Codex、Claude Code 由接入页自动安装，之后在控制台「模型 · 库」登录其中一个账号，或添加 API Key。可以先使用本机对话，也可连接共 1–32 个项目对话：中国区飞书群、企业微信单聊或群、Slack 私信或频道；桌面 App 已自带 Node.js。
+以下终端步骤对应 **SintBot 1.5.11**，需要 macOS 和 Node.js 22 及以上；缺的 Codex、Claude Code 由接入页自动安装，之后在控制台「模型 · 库」登录其中一个账号，或添加 API Key。可以先使用本机对话，也可连接共 1–32 个项目对话：中国区飞书群、企业微信单聊或群、Slack 私信或频道；桌面 App 已自带 Node.js。
 
 - 可以先用自动创建的项目目录，也可以选择这台 Mac 上已有的项目。
 - Node.js 版本为 22 或以上。
@@ -2330,7 +2342,7 @@ curl -fsSL https://sintbot.com/install.sh | bash
 
 **安装完成**
 
-看到 `Installed and verified SintBot 1.5.10` 即表示安装完成。接下来配置飞书和项目。
+看到 `Installed and verified SintBot 1.5.11` 即表示安装完成。接下来配置飞书和项目。
 
 ##### 可选：先预览安装计划
 
@@ -2592,7 +2604,7 @@ APP
 检查同样的两种宽度后，发更新截图。
 ```
 
-**1.5.10 任务进行中如何补充要求**
+**1.5.11 任务进行中如何补充要求**
 
 直接在项目群发送补充。Claude Code 与 Codex 默认开启忙时跟进，关闭或暂不支持时排队。“已加入”表示模型已读取，执行较长的工具步骤时可能需要等待。
 
@@ -2697,7 +2709,7 @@ Claude Code 群在执行器自报支持压缩时，可在两轮之间整理当�
 
 项目文件保存在本机；群消息和模型请求会使用配置的外部服务，并遵循对应账号的条款和用量限制。
 
-##### 1.5.10 前台安装的启动与停止
+##### 1.5.11 前台安装的启动与停止
 
 使用已接入的群时，保持启动终端运行。停止时按 Ctrl-C，等待进程退出。日常重启沿用安装指南里的启动命令，不要重复初始化。
 
@@ -3240,9 +3252,21 @@ Source: https://sintbot.com/zh/changelog/
 
 ## 每个版本改了什么
 
-SintBot 从 1.4.1 到 1.5.10 的每个版本，新版在前，内容与该版发布的更新说明一致。
+SintBot 从 1.4.1 到 1.5.11 的每个版本，新版在前，内容与该版发布的更新说明一致。
 
-[最新版本 1.5.10](https://sintbot.com/zh/changelog/#v1.5.10)
+[最新版本 1.5.11](https://sintbot.com/zh/changelog/#v1.5.11)
+
+2026-12-02
+
+### 1.5.11 · 升级不再被没启动的任务卡住；Windows 预览版的几处完善
+
+- **升级不再一直等**: 执行器没启动就失败的任务，以前会被当成没结清：控制台里的升级、重启和改设置会一直等所有群空闲，页面上却看不到在等哪个群。现在这类任务算已结清。macOS 和 Windows 都受影响；Windows 上已经被卡住的，重新运行一次安装命令即可。
+
+- **Windows：停止、启动和卸载**: 新增 sintbot service stop 和 sintbot service start：停止后服务不会自己再起来，重新登录后也不会，直到你再启动。升级过程中卸载，服务不会再被装回来。重新运行安装命令会先停下正在运行的服务，并沿用原来的配置和数据目录。
+
+- **Windows：数据目录和控制台用词**: 数据目录放在个人文件夹之外时，不再沿用上级文件夹的权限，只留给你自己、系统和管理员。控制台在 Windows 上说这台电脑，不再说这台 Mac。
+
+- **公网飞书登录默认关闭**: 没填过公网地址时，公网飞书登录默认是关的，不会再让同一页的局域网访问保存失败；已经填了公网地址的保持开着。
 
 2026-12-02
 
@@ -3854,4 +3878,4 @@ SintBot 从 1.4.1 到 1.5.10 的每个版本，新版在前，内容与该版发
 
 - **新增封存命令**: 先重启服务；仍然暂停的群，在服务停止后运行 sintbot incident seal --group 群 ID。原记录原样封存，这个群换一份新记录重新开放，封存前未完成的消息不会再处理。
 
-在控制台「设置 → 软件更新」里升级。本页由公开仓 v1.5.10 标签里的 [CHANGELOG.json](https://github.com/sintlab/sintbot/blob/v1.5.10/CHANGELOG.json) 生成。
+在控制台「设置 → 软件更新」里升级。本页由公开仓 v1.5.11 标签里的 [CHANGELOG.json](https://github.com/sintlab/sintbot/blob/v1.5.11/CHANGELOG.json) 生成。

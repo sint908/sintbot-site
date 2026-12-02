@@ -14,7 +14,7 @@
   // section and the JSON-LD softwareVersion. Mirror of the latest npm release;
   // keep this aligned with the versioned installation guide.
   // Bump this one line only, then run scripts/build-zh.mjs.
-  const VERSION = "1.5.10";
+  const VERSION = "1.5.11";
 
   const translations = {
   "nav.install": {en:"Install",zh:"安装指南"},
@@ -55,7 +55,7 @@
     "zh": "SintBot｜飞书、企业微信、Slack × Claude Code / Codex"
   },
   "meta.description": {
-    "en": "SintBot is a free, open-source personal AI agent on your own Mac. Message it in Slack, Feishu or WeCom and it works with Claude Code or Codex, alone or in a team channel.",
+    "en": "SintBot is a free, open-source personal AI agent on your own computer. Message it in Slack, Feishu or WeCom and it works with Claude Code or Codex, alone or in a team channel.",
     "zh": "SintBot 是跑在你本地电脑上的免费开源 AI 助理：在飞书、企业微信或 Slack 里交代一句，本机的 Claude Code / Codex 就开工。一个人用或进项目群都行，模型可选 GPT、Claude、GLM、DeepSeek、MiniMax、Kimi，项目文件与共享记忆留在本机。"
   },
   "meta.ogAlt": {
@@ -83,7 +83,7 @@
     "zh": "<span class=\"zh-title-line hero__lead\">把你的</span><span class=\"zh-title-line hero__main\"><span class=\"zh-latin\">Agents</span><svg class=\"hero__spark\" aria-hidden=\"true\"><use href=\"#i-spark\"/></svg></span><span class=\"zh-title-line hero__tail\">接进项目群</span>"
   },
   "hero.lede": {
-    "en": "A free, open-source personal AI agent on your own Mac. Message it in Slack, Feishu or WeCom and it puts Claude Code or Codex to work: your assistant when you are on your own, the team's teammate in a channel or project group. Choose GPT, Claude, GLM, DeepSeek, MiniMax or Kimi. Your files and project memory stay on your machine.",
+    "en": "A free, open-source personal AI agent on your own computer. Message it in Slack, Feishu or WeCom and it puts Claude Code or Codex to work: your assistant when you are on your own, the team's teammate in a channel or project group. Choose GPT, Claude, GLM, DeepSeek, MiniMax or Kimi. Your files and project memory stay on your machine.",
     "zh": "跑在你本地电脑上的免费开源 AI 助理。在飞书、企业微信或 Slack 里交代一句，它就让 Claude Code 或 Codex 开工：一个人用是助理，进了项目群是团队的同事。GPT、Claude、GLM、DeepSeek、MiniMax、Kimi，按任务选择。项目文件与写下的记忆，留在自己的机器上。"
   },
   "hero.cta.primary": {
@@ -121,8 +121,8 @@
     "zh": "免费开源"
   },
   "plugin.meta.kind": {
-    "en": "npm · sintbot v1.5.10",
-    "zh": "npm · sintbot v1.5.10"
+    "en": "npm · sintbot v1.5.11",
+    "zh": "npm · sintbot v1.5.11"
   },
   "plat.win": {
     "en": "Windows 10 & 11 · preview",
@@ -137,8 +137,8 @@
     "zh": "终端安装（备选）"
   },
   "install.lede": {
-    "en": "Use the <a class=\"install-guide\" href=\"/guide/install/\">1.5.10 installation guide</a> for the full configuration and exact startup commands.",
-    "zh": "完整配置和准确的启动步骤见 <a class=\"install-guide\" href=\"/zh/guide/install/\">1.5.10 安装指南</a>。"
+    "en": "Use the <a class=\"install-guide\" href=\"/guide/install/\">1.5.11 installation guide</a> for the full configuration and exact startup commands.",
+    "zh": "完整配置和准确的启动步骤见 <a class=\"install-guide\" href=\"/zh/guide/install/\">1.5.11 安装指南</a>。"
   },
   "install.quick": {
     "en": "Install with one command. The installer checks your environment, installs SintBot and verifies the result.",
