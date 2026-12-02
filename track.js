@@ -7,6 +7,7 @@
      gpt-referral     source, source_via             recognized ChatGPT landing (not unique people)
      deepseek-referral source, source_via             recognized DeepSeek landing
      download-dmg      version, chip                 desktop disk image link (chip: apple / intel, from the file)
+     download-exe      where                         Windows installer link (where: install on the homepage, else hero / body / closing)
      copy-oneline      block                         copy button on the one-line installer
      copy-other        block                         any other copy button
      copy-manual       block                         text selected and copied from a code block
@@ -190,6 +191,9 @@
     if (/\/sintbot-desktop\/releases\/.+\.dmg$/.test(url.pathname)) {
       const file = url.pathname.match(/_(\d+\.\d+\.\d+)_(aarch64|x64)\.dmg$/) || [];
       return track("download-dmg", { version: file[1] || "", chip: file[2] === "x64" ? "intel" : file[2] ? "apple" : "" });
+    }
+    if (/\/releases\/download\/[^/]+\/[^/]+\.exe$/.test(url.pathname)) {
+      return track("download-exe", { where: a.closest("#plugin") ? "install" : where(a) });
     }
     if (url.host !== location.host) {
       return url.hostname.endsWith("github.com") ? track("github-click", { target: githubTarget(url), where: where(a) }) : track("outbound", { host: url.hostname });

@@ -8,12 +8,13 @@ Generated from https://sintbot.com/ and its guide pages by scripts/build-zh.mjs,
 
 - Cost: free and open source, with no paid tier and no SintBot account. The only costs are the model plans or API keys you choose.
 - License: PolyForm Shield 1.0.0 (https://polyformproject.org/licenses/shield/1.0.0).
-- Runs on: Macs with Apple silicon or Intel, macOS 12 or later; in preview on x64 PCs with Windows 10 version 1809 or later or Windows 11 (one PowerShell command, Node.js 22 or newer, no desktop app); needs a Claude or ChatGPT account or a model API key, and setup installs Claude Code and Codex.
+- Runs on: Macs with Apple silicon or Intel, macOS 12 or later; in preview on x64 PCs with Windows 10 version 1809 or later or Windows 11 (an installer, or one PowerShell command; no desktop app); needs a Claude or ChatGPT account or a model API key, and setup installs Claude Code and Codex.
 - Chat platforms: Slack channels and direct messages, Feishu groups, WeCom groups and direct chats; or a local conversation in the app with no chat account.
 - Models: Claude through Claude Code, GPT through Codex; GLM, MiniMax, DeepSeek, Kimi and other services through compatible endpoints and your own API keys.
 - Install (recommended, desktop app 0.2.1): download https://github.com/sint908/sintbot-desktop/releases/latest/download/SintBot_0.2.1_aarch64.dmg (Intel: https://github.com/sint908/sintbot-desktop/releases/latest/download/SintBot_0.2.1_x64.dmg), move SintBot to Applications and open it. The app includes the SintBot service and Node.js.
 - Install (terminal, needs Node.js 22+): `curl -fsSL https://sintbot.com/install.sh | bash`, then follow https://sintbot.com/guide/install/#terminal
-- Install (Windows preview, PowerShell, needs Node.js 22+): `irm https://sintbot.com/install.ps1 | iex`; it runs in the background and opens local setup, see https://sintbot.com/guide/install/#windows
+- Install (Windows preview, installer): download https://github.com/sintlab/sintbot/releases/download/setup-win-1/SintBot-Setup-x64.exe and double-click it. The installer is not code-signed: when Windows says it protected your PC, choose More info, then Run anyway. It includes Node.js, needs no administrator rights, runs in the background and opens local setup, see https://sintbot.com/guide/install/#windows
+- Install (Windows preview, PowerShell, needs Node.js 22+): `irm https://sintbot.com/install.ps1 | iex`; it runs in the background and opens local setup, see https://sintbot.com/guide/install/#windows-terminal
 - Current versions: service 1.5.11 (npm package `sintbot`), desktop app 0.2.1.
 - Updates: from the console, Settings → Software updates.
 - Data: projects, notes and settings are ordinary files on your own computer; chat platforms and model services need a network connection.
@@ -39,7 +40,7 @@ No. SintBot and the project run on your machine, but the chat platform and confi
 
 ### What do I need to install it?
 
-A Mac with Apple silicon or Intel running macOS 12 or later, and a Claude or ChatGPT account or a model API key. The desktop app includes Node.js, and setup installs Claude Code and Codex for you. Local conversations need no chat account. Slack needs a workspace where you can install an app (a free one works); connecting Feishu needs a China team identity and phone confirmation. Terminal installation requires Node.js 22+. On Windows 10 (version 1809 or later) or Windows 11, x64, a preview installs from PowerShell with one command and needs Node.js 22+; the desktop app is macOS only.
+A Mac with Apple silicon or Intel running macOS 12 or later, and a Claude or ChatGPT account or a model API key. The desktop app includes Node.js, and setup installs Claude Code and Codex for you. Local conversations need no chat account. Slack needs a workspace where you can install an app (a free one works); connecting Feishu needs a China team identity and phone confirmation. Terminal installation requires Node.js 22+. On Windows 10 (version 1809 or later) or Windows 11, x64, there is a preview: download the installer, which includes Node.js, or install from PowerShell with one command, which needs Node.js 22+. The desktop app is macOS only.
 
 ### Which models can SintBot use?
 
@@ -299,9 +300,35 @@ Check the connection status under Settings → WeCom. If it shows Disconnected, 
 
 ### Install on Windows (preview)
 
-SintBot also runs on Windows 10 version 1809 or later and Windows 11, on x64, with Node.js 22 or newer. One command in PowerShell installs it and starts it in the background; no administrator rights are needed.
+SintBot also runs on Windows 10 version 1809 or later and Windows 11, on x64. Download the installer and double-click it: it includes Node.js, needs no administrator rights and starts SintBot in the background.
 
-Check Node.js first: run `node --version` in PowerShell. If it prints v22 or newer, go on. Otherwise install it from [nodejs.org](https://nodejs.org/en/download), or run the command below, then open PowerShell again.
+[Download for Windows](https://github.com/sintlab/sintbot/releases/download/setup-win-1/SintBot-Setup-x64.exe)
+
+`SintBot-Setup-x64.exe` · about 24 MB · x64
+
+#### 01 Download and double-click the installer
+
+Download `SintBot-Setup-x64.exe` with the key above, then double-click it in your Downloads folder.
+
+#### 02 Choose “Run anyway” when Windows asks
+
+The installer is not code-signed, so the first time it runs Windows shows “Windows protected your PC”. Choose More info, then Run anyway.
+
+#### 03 Connect in the browser
+
+After about a minute your browser opens local setup at `http://127.0.0.1:4600`. From there it works as on macOS: follow the [Slack](https://sintbot.com/guide/install/#slack), [Feishu](https://sintbot.com/guide/install/#feishu) or [WeCom](https://sintbot.com/guide/install/#wecom) walkthrough above.
+
+The installer brings its own Node.js and keeps it in SintBot’s folder, so any Node.js and PATH already on the PC are left as they are. It installs the latest SintBot into `%USERPROFILE%\.local\share\sintbot`, registers a background service that starts SintBot now and whenever you sign in, without a window, and adds SintBot to the Start menu to open the console. A missing Codex or Claude Code is installed for you, as on macOS; also install [Git for Windows](https://git-scm.com/download/win) so that Claude Code has its Bash tool.
+
+Projects go under `D:\Projects` when the PC has a D: drive, otherwise `%USERPROFILE%\Projects`; setup also lets you choose an existing folder. Settings, history and logs are in `%USERPROFILE%\.sbot`. To open the console later, choose SintBot in the Start menu, or go to `http://127.0.0.1:4600` in your browser.
+
+**Keep the PC on and signed in.** SintBot starts when you sign in to Windows and stops when you sign out or shut down; locking the screen does not stop it. To keep it online, set sleep to Never while plugged in under Settings → System → Power.
+
+To upgrade, use Settings → Software updates in the console, or run the installer again; settings and history stay. The desktop app, with its menu bar icon and automatic updates, is macOS only: on Windows SintBot runs as a background service and you use it in the browser. The installer was checked on Windows 11: installing, updating over a running SintBot, running in the background and uninstalling. Please report problems on [GitHub](https://github.com/sintlab/sintbot/issues).
+
+##### Install from the terminal
+
+The other way to install, for example when Windows or security software blocks the installer. It needs Node.js 22 or newer. Check Node.js first: run `node --version` in PowerShell. If it prints v22 or newer, go on. Otherwise install it from [nodejs.org](https://nodejs.org/en/download), or run the command below, then open PowerShell again.
 
 PowerShell
 
@@ -315,13 +342,7 @@ PowerShell
 irm https://sintbot.com/install.ps1 | iex
 ```
 
-The installer installs SintBot into `%USERPROFILE%\.local\share\sintbot` and verifies it. It then registers a background task that starts SintBot now and whenever you sign in, without a window, and opens local setup in the browser at `http://127.0.0.1:4600`. From there it works as on macOS: follow the [Slack](https://sintbot.com/guide/install/#slack), [Feishu](https://sintbot.com/guide/install/#feishu) or [WeCom](https://sintbot.com/guide/install/#wecom) walkthrough above. A missing Codex or Claude Code is installed for you, as on macOS; also install [Git for Windows](https://git-scm.com/download/win) so that Claude Code has its Bash tool.
-
-Projects go under `D:\Projects` when the PC has a D: drive, otherwise `%USERPROFILE%\Projects`; setup also lets you choose an existing folder. Settings, history and logs are in `%USERPROFILE%\.sbot`. To open the console later, go to `http://127.0.0.1:4600` in your browser.
-
-**Keep the PC on and signed in.** SintBot starts when you sign in to Windows and stops when you sign out or shut down; locking the screen does not stop it. To keep it online, set sleep to Never while plugged in under Settings → System → Power.
-
-To upgrade, use Settings → Software updates in the console, or run the install command again; settings and history stay. The desktop app is macOS only. The preview was checked on Windows 11: installation, connecting by QR code, running in the background and starting at sign-in. Please report problems on [GitHub](https://github.com/sintlab/sintbot/issues).
+The install command installs SintBot into `%USERPROFILE%\.local\share\sintbot` and verifies it. It then registers a background task that starts SintBot now and whenever you sign in, without a window, and opens local setup in the browser at `http://127.0.0.1:4600`. To upgrade, run it again or use the console as above. This route was checked on Windows 11: installation, connecting by QR code, running in the background and starting at sign-in.
 
 ##### Manage the background service
 
@@ -335,7 +356,7 @@ PowerShell
 
 ##### Install without starting it
 
-Use this command instead. When it finishes, it shows how to start SintBot in that window or register the background service later.
+From the terminal, use this command instead. When it finishes, it shows how to start SintBot in that window or register the background service later.
 
 PowerShell
 
@@ -345,17 +366,23 @@ PowerShell
 
 ##### If something goes wrong
 
-**“Install Node.js 22 or newer first.”** Install Node.js as described above, open PowerShell again and run the install command.
+**Windows stops the installer and offers no Run anyway, or security software blocks it.** This happens, for example, when Smart App Control is on. Use the [terminal installation](https://sintbot.com/guide/install/#windows-terminal) instead.
+
+**The installer says the background service could not be registered.** Right-click the installer, choose Run as administrator and install again. This happens when SintBot was installed from an administrator window before, or when you use the built-in Administrator account.
+
+**“Install Node.js 22 or newer first.”** The terminal installation needs Node.js. Install it as described there, open PowerShell again and run the install command.
 
 **The browser did not open.** Go to `http://127.0.0.1:4600` yourself. If the installer says another program answers on port 4600, close that program, then run the command under “Manage the background service” with `restart`.
 
 **Setup says an executor failed to install.** Check the network or proxy and choose Retry. If this PC goes online through a proxy, enter it under Settings → General in the console after connecting; it takes effect after a restart.
 
-**An upgrade in the console keeps waiting.** In 1.5.10 and earlier, a task that failed before its agent started could keep an upgrade waiting for ever. Run the install command again; it upgrades to the latest version, which no longer waits on such a task.
+**An upgrade in the console keeps waiting.** In 1.5.10 and earlier, a task that failed before its agent started could keep an upgrade waiting for ever. Run the installer or the install command again; it upgrades to the latest version, which no longer waits on such a task.
 
 ##### Uninstall
 
-Stop and remove the background task first, then delete the `%USERPROFILE%\.local\share\sintbot` folder. Settings and history are in `%USERPROFILE%\.sbot`; delete that too once you are sure you no longer need them.
+In Windows Settings → Apps → Installed apps, find SintBot and uninstall it. Settings and history stay in `%USERPROFILE%\.sbot`; delete that folder too once you are sure you no longer need them.
+
+Or from PowerShell: stop and remove the background task with the command below, then delete the `%USERPROFILE%\.local\share\sintbot` folder.
 
 PowerShell
 
@@ -1952,12 +1979,13 @@ To update, open Settings → Software updates in the console. This page is gener
 
 - 费用：免费开源，没有付费版，不用注册 SintBot 账号。费用只来自你自己选的模型套餐或 API Key。
 - 许可：PolyForm Shield 1.0.0（https://polyformproject.org/licenses/shield/1.0.0）。
-- 运行环境：macOS 12 及以上的 Mac（M 芯片或 Intel 芯片）；Windows 10（1809 及以上）和 Windows 11 的 x64 电脑可用预览版（PowerShell 一行安装，需要 Node.js 22 及以上，没有桌面 App）；需要一个 Claude 或 ChatGPT 账号，或一个模型 API Key，Claude Code 和 Codex 由接入页自动安装。
+- 运行环境：macOS 12 及以上的 Mac（M 芯片或 Intel 芯片）；Windows 10（1809 及以上）和 Windows 11 的 x64 电脑可用预览版（下载安装程序，或在 PowerShell 里一行命令安装；没有桌面 App）；需要一个 Claude 或 ChatGPT 账号，或一个模型 API Key，Claude Code 和 Codex 由接入页自动安装。
 - 聊天平台：飞书群、企业微信的群和单聊、Slack 的频道和私聊；也可以不接聊天平台，在 App 里本机对话。
 - 模型：通过 Claude Code 用 Claude，通过 Codex 用 GPT；GLM、MiniMax、DeepSeek、Kimi 等通过兼容端点和自己的 API Key 接入。
 - 安装（推荐，桌面版 0.2.1）：下载 https://github.com/sint908/sintbot-desktop/releases/latest/download/SintBot_0.2.1_aarch64.dmg （Intel 芯片：https://github.com/sint908/sintbot-desktop/releases/latest/download/SintBot_0.2.1_x64.dmg），把 SintBot 拖进「应用程序」后打开。App 自带 SintBot 服务和 Node.js。
 - 安装（终端，需要 Node.js 22 及以上）：`curl -fsSL https://sintbot.com/install.sh | bash`，后续步骤见 https://sintbot.com/zh/guide/install/#terminal
-- 安装（Windows 预览，PowerShell，需要 Node.js 22 及以上）：`irm https://sintbot.com/install.ps1 | iex`，装好后在后台运行并打开本机接入页，说明见 https://sintbot.com/zh/guide/install/#windows
+- 安装（Windows 预览，安装程序）：下载 https://github.com/sintlab/sintbot/releases/download/setup-win-1/SintBot-Setup-x64.exe 后双击运行。安装程序没有代码签名，Windows 提示时点「更多信息」→「仍要运行」。自带 Node.js，不需要管理员权限，装好后在后台运行并打开本机接入页，说明见 https://sintbot.com/zh/guide/install/#windows
+- 安装（Windows 预览，PowerShell，需要 Node.js 22 及以上）：`irm https://sintbot.com/install.ps1 | iex`，装好后在后台运行并打开本机接入页，说明见 https://sintbot.com/zh/guide/install/#windows-terminal
 - 当前版本：服务 1.5.11（npm 包 `sintbot`），桌面版 0.2.1。
 - 更新：在控制台「设置 → 软件更新」里完成。
 - 数据：项目、笔记和设置是你自己电脑上的普通文件；聊天平台和模型服务需要联网。
@@ -1983,7 +2011,7 @@ SintBot 可接入飞书群、企业微信的群和单聊、Slack 的频道和私
 
 ### 安装需要准备什么？
 
-桌面版需要 macOS 12 及以上的 Mac（M 芯片或 Intel 芯片均可），以及一个 Claude 或 ChatGPT 账号，或一个模型 API Key。App 自带 Node.js，Claude Code 和 Codex 由接入页自动安装。本机对话无需飞书身份；连接飞书时才需要中国版的企业或团队身份和手机扫码确认。终端安装需要 Node.js 22 及以上。Windows 10（1809 及以上）和 Windows 11 的 x64 电脑可以用预览版：在 PowerShell 里一行命令安装，需要 Node.js 22 及以上；桌面 App 只有 macOS 版。
+桌面版需要 macOS 12 及以上的 Mac（M 芯片或 Intel 芯片均可），以及一个 Claude 或 ChatGPT 账号，或一个模型 API Key。App 自带 Node.js，Claude Code 和 Codex 由接入页自动安装。本机对话无需飞书身份；连接飞书时才需要中国版的企业或团队身份和手机扫码确认。终端安装需要 Node.js 22 及以上。Windows 10（1809 及以上）和 Windows 11 的 x64 电脑可以用预览版：下载安装程序（自带 Node.js），或在 PowerShell 里一行命令安装（需要 Node.js 22 及以上）。桌面 App 只有 macOS 版。
 
 ### SintBot 可以使用哪些模型？
 
@@ -2239,9 +2267,35 @@ SintBot 把这个会话绑定到项目，机器人回复「已连接项目 …�
 
 ### 在 Windows 上安装（预览）
 
-SintBot 也能在 Windows 上运行：Windows 10 1809 及以上或 Windows 11，x64，需要 Node.js 22 及以上。在 PowerShell 里运行一行命令，装好后就在后台启动，不需要管理员权限。
+SintBot 也能在 Windows 上运行：Windows 10 1809 及以上或 Windows 11，x64。下载安装程序，双击运行：它自带 Node.js，不需要管理员权限，装好后就在后台启动。
 
-先确认 Node.js：在 PowerShell 里运行 `node --version`，显示 v22 或更高就可以直接安装。没有的话从 [nodejs.org](https://nodejs.org/zh-cn/download) 下载安装包，或运行下面这条，装完重新打开 PowerShell。
+[下载 Windows 版](https://github.com/sintlab/sintbot/releases/download/setup-win-1/SintBot-Setup-x64.exe)
+
+`SintBot-Setup-x64.exe` · 约 24 MB · x64
+
+#### 01 下载并双击安装程序
+
+用上面的按钮下载 `SintBot-Setup-x64.exe`，在「下载」文件夹里双击它。
+
+#### 02 Windows 提示时点「仍要运行」
+
+安装程序没有代码签名，所以第一次运行时 Windows 会显示「Windows 已保护你的电脑」。点「更多信息」，再点「仍要运行」。
+
+#### 03 在浏览器里接入
+
+大约一分钟后，浏览器会打开本机接入页 `http://127.0.0.1:4600`。之后和 macOS 一样，按上面的[飞书](https://sintbot.com/zh/guide/install/#feishu)、[企业微信](https://sintbot.com/zh/guide/install/#wecom)或 [Slack](https://sintbot.com/zh/guide/install/#slack) 接入图解操作。
+
+安装程序自带 Node.js，放在 SintBot 自己的文件夹里，不动电脑上已有的 Node.js 和 PATH。它把最新版 SintBot 装到 `%USERPROFILE%\.local\share\sintbot`，注册一个后台服务：现在就启动 SintBot，以后每次登录 Windows 也自动启动，不弹窗口；并在开始菜单加一项「SintBot」，用来打开控制台。缺的 Codex、Claude Code 和 macOS 上一样自动安装；建议再装 [Git for Windows](https://git-scm.com/download/win)，Claude Code 的 Bash 工具要用它。
+
+项目默认建在 `D:\Projects`（有 D 盘时）或 `%USERPROFILE%\Projects`，接入页里也可以选已有的文件夹。设置、历史和日志在 `%USERPROFILE%\.sbot`；以后要打开控制台，点开始菜单里的「SintBot」，或在浏览器访问 `http://127.0.0.1:4600`。
+
+**保持这台电脑开着并登录。**SintBot 随你登录 Windows 启动，注销或关机后停止，锁屏不影响。要让它一直在线，在「设置 → 系统 → 电源」里把接通电源时的睡眠时间设为「从不」。
+
+升级：在控制台「设置 → 软件更新」里升级，或者再运行一次安装程序，设置和历史不变。带菜单栏图标和自动更新的桌面 App 只有 macOS 版；在 Windows 上 SintBot 作为后台服务运行，界面在浏览器里。安装程序已在 Windows 11 上验证过安装、覆盖正在运行的旧版、后台运行和卸载；遇到问题请到 [GitHub](https://github.com/sintlab/sintbot/issues) 反馈。
+
+##### 用终端安装
+
+另一种安装办法，比如 Windows 或安全软件拦下了安装程序时用。它需要 Node.js 22 及以上。先确认 Node.js：在 PowerShell 里运行 `node --version`，显示 v22 或更高就可以直接安装。没有的话从 [nodejs.org](https://nodejs.org/zh-cn/download) 下载安装包，或运行下面这条，装完重新打开 PowerShell。
 
 PowerShell
 
@@ -2255,13 +2309,7 @@ PowerShell
 irm https://sintbot.com/install.ps1 | iex
 ```
 
-安装器把 SintBot 装到 `%USERPROFILE%\.local\share\sintbot` 并验证。然后注册一个后台任务：现在就启动 SintBot，以后每次登录 Windows 也自动启动，不弹窗口；再在浏览器打开本机接入页 `http://127.0.0.1:4600`。之后和 macOS 一样，按上面的[飞书](https://sintbot.com/zh/guide/install/#feishu)、[企业微信](https://sintbot.com/zh/guide/install/#wecom)或 [Slack](https://sintbot.com/zh/guide/install/#slack) 接入图解操作。缺的 Codex、Claude Code 和 macOS 上一样自动安装；建议再装 [Git for Windows](https://git-scm.com/download/win)，Claude Code 的 Bash 工具要用它。
-
-项目默认建在 `D:\Projects`（有 D 盘时）或 `%USERPROFILE%\Projects`，接入页里也可以选已有的文件夹。设置、历史和日志在 `%USERPROFILE%\.sbot`；以后要打开控制台，在浏览器访问 `http://127.0.0.1:4600`。
-
-**保持这台电脑开着并登录。**SintBot 随你登录 Windows 启动，注销或关机后停止，锁屏不影响。要让它一直在线，在「设置 → 系统 → 电源」里把接通电源时的睡眠时间设为「从不」。
-
-升级：在控制台「设置 → 软件更新」里升级，或者再运行一次上面的安装命令，设置和历史不变。桌面 App 只有 macOS 版。预览版已在 Windows 11 上验证过安装、扫码接入、后台运行和登录自启；遇到问题请到 [GitHub](https://github.com/sintlab/sintbot/issues) 反馈。
+这条安装命令把 SintBot 装到 `%USERPROFILE%\.local\share\sintbot` 并验证。然后注册一个后台任务：现在就启动 SintBot，以后每次登录 Windows 也自动启动，不弹窗口；再在浏览器打开本机接入页 `http://127.0.0.1:4600`。要升级，再运行一次这条命令，或照上面在控制台里升级。这种安装方式已在 Windows 11 上验证过安装、扫码接入、后台运行和登录自启。
 
 ##### 管理后台服务
 
@@ -2275,7 +2323,7 @@ PowerShell
 
 ##### 只安装，先不启动
 
-改用下面这条命令。装完会告诉你怎样在当前窗口启动，或之后再注册后台服务。
+用终端安装时改用下面这条命令。装完会告诉你怎样在当前窗口启动，或之后再注册后台服务。
 
 PowerShell
 
@@ -2285,17 +2333,23 @@ PowerShell
 
 ##### 遇到问题
 
-**提示 Install Node.js 22 or newer first。**按上面的办法装好 Node.js，重新打开 PowerShell 再运行安装命令。
+**Windows 直接拦下安装程序、没有「仍要运行」，或被安全软件拦截。**比如开了「智能应用控制」时就会这样。改用[终端安装](https://sintbot.com/zh/guide/install/#windows-terminal)。
+
+**安装程序提示后台服务注册失败。**右键安装程序，选「以管理员身份运行」，再装一次。以前在管理员窗口里装过 SintBot，或者用的是 Windows 内置的 Administrator 账户时会这样。
+
+**提示 Install Node.js 22 or newer first。**终端安装需要 Node.js。按那里的办法装好 Node.js，重新打开 PowerShell 再运行安装命令。
 
 **浏览器没有自动打开。**手动访问 `http://127.0.0.1:4600`。安装器提示 4600 端口被别的程序占用时，关掉那个程序，再按「管理后台服务」里的命令执行 `restart`。
 
 **接入页的执行器一栏显示安装失败。**检查网络或代理后点「重试」。这台电脑要经代理上网时，接入后在控制台「设置 → 通用设置」里填代理，重启服务后生效。
 
-**控制台里的升级一直停在等待。**1.5.10 及更早的版本里，执行器没启动就失败的任务会让升级一直等下去。再运行一次安装命令，会升级到最新版，新版不再被这类任务卡住。
+**控制台里的升级一直停在等待。**1.5.10 及更早的版本里，执行器没启动就失败的任务会让升级一直等下去。再运行一次安装程序或安装命令，会升级到最新版，新版不再被这类任务卡住。
 
 ##### 卸载
 
-先停止并移除后台任务，再删除 `%USERPROFILE%\.local\share\sintbot` 文件夹。设置和历史在 `%USERPROFILE%\.sbot`，确定不再需要时一并删除。
+在 Windows「设置 → 应用 → 安装的应用」里找到 SintBot，卸载即可。设置和历史留在 `%USERPROFILE%\.sbot`，确定不再需要时一并删除。
+
+也可以用 PowerShell：先用下面这条命令停止并移除后台任务，再删除 `%USERPROFILE%\.local\share\sintbot` 文件夹。
 
 PowerShell
 
