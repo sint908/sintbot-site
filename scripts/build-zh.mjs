@@ -203,7 +203,7 @@ function facts(lang) {
 - 安装（推荐，桌面版 ${DESKTOP}）：下载 ${DMG} （Intel 芯片：${DMG.replace('_aarch64.dmg', '_x64.dmg')}），把 SintBot 拖进「应用程序」后打开。App 自带 SintBot 服务和 Node.js。
 - 安装（终端，需要 Node.js 22 及以上）：\`curl -fsSL ${SITE}/install.sh | bash\`，后续步骤见 ${SITE}/zh/guide/install/#terminal
 - 安装（Windows 预览，安装程序）：下载 ${EXE} 后双击运行。安装程序没有代码签名，Windows 提示时点「更多信息」→「仍要运行」。自带 Node.js，不需要管理员权限，装好后在后台运行并打开本机接入页，说明见 ${SITE}/zh/guide/install/#windows
-- 安装（Windows 预览，PowerShell，需要 Node.js 22 及以上）：\`irm ${SITE}/install.ps1 | iex\`，装好后在后台运行并打开本机接入页，说明见 ${SITE}/zh/guide/install/#windows-terminal
+- 安装（Windows 预览，PowerShell，没有 Node.js 22 时自己取一份）：\`irm ${SITE}/install.ps1 | iex\`，装好后在后台运行并打开本机接入页，说明见 ${SITE}/zh/guide/install/#windows-terminal
 - 当前版本：服务 ${VERSION}（npm 包 \`sintbot\`），桌面版 ${DESKTOP}。
 - 更新：在控制台「设置 → 软件更新」里完成。
 - 数据：项目、笔记和设置是你自己电脑上的普通文件；聊天平台和模型服务需要联网。
@@ -218,7 +218,7 @@ function facts(lang) {
 - Install (recommended, desktop app ${DESKTOP}): download ${DMG} (Intel: ${DMG.replace('_aarch64.dmg', '_x64.dmg')}), move SintBot to Applications and open it. The app includes the SintBot service and Node.js.
 - Install (terminal, needs Node.js 22+): \`curl -fsSL ${SITE}/install.sh | bash\`, then follow ${SITE}/guide/install/#terminal
 - Install (Windows preview, installer): download ${EXE} and double-click it. The installer is not code-signed: when Windows says it protected your PC, choose More info, then Run anyway. It includes Node.js, needs no administrator rights, runs in the background and opens local setup, see ${SITE}/guide/install/#windows
-- Install (Windows preview, PowerShell, needs Node.js 22+): \`irm ${SITE}/install.ps1 | iex\`; it runs in the background and opens local setup, see ${SITE}/guide/install/#windows-terminal
+- Install (Windows preview, PowerShell, fetches Node.js 22 itself when there is none): \`irm ${SITE}/install.ps1 | iex\`; it runs in the background and opens local setup, see ${SITE}/guide/install/#windows-terminal
 - Current versions: service ${VERSION} (npm package \`sintbot\`), desktop app ${DESKTOP}.
 - Updates: from the console, Settings → Software updates.
 - Data: projects, notes and settings are ordinary files on your own computer; chat platforms and model services need a network connection.

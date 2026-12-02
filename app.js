@@ -14,7 +14,7 @@
   // section and the JSON-LD softwareVersion. Mirror of the latest npm release;
   // keep this aligned with the versioned installation guide.
   // Bump this one line only, then run scripts/build-zh.mjs.
-  const VERSION = "1.5.11";
+  const VERSION = "1.5.12";
 
   const translations = {
   "nav.install": {en:"Install",zh:"安装指南"},
@@ -117,42 +117,42 @@
     "en": "Your next project<br><em>in the group chat</em>",
     "zh": "<span class=\"zh-title-line\">把下一个项目</span><span class=\"zh-title-line\"><em>接进群里</em></span>"
   },
-  "plugin.lede": {"en": "Sign in to Claude Code or Codex on your Mac, then open SintBot and choose a project folder. Send your first task locally or from Slack, Feishu or WeCom.", "zh": "先在 Mac 上登录 Claude Code 或 Codex，再打开 SintBot，选择项目文件夹。你可以在本机发出第一条任务，也可以接入飞书、Slack 或企业微信。"},
+  "plugin.lede": {"en": "Sign in to Claude Code or Codex on your computer, then open SintBot and choose a project folder. Send your first task locally or from Slack, Feishu or WeCom.", "zh": "先在自己的电脑上登录 Claude Code 或 Codex，再打开 SintBot，选择项目文件夹。你可以在本机发出第一条任务，也可以接入飞书、Slack 或企业微信。"},
   "plugin.meta.free": {
     "en": "Free & open source",
     "zh": "免费开源"
   },
   "plugin.meta.kind": {
-    "en": "npm · sintbot v1.5.11",
-    "zh": "npm · sintbot v1.5.11"
+    "en": "npm · sintbot v1.5.12",
+    "zh": "npm · sintbot v1.5.12"
   },
   "plat.win": {
     "en": "Windows 10 & 11 · preview",
     "zh": "Windows 10 / 11 · 预览"
   },
   "install.win": {
-    "en": "On Windows (preview), <a href=\"https://github.com/sintlab/sintbot/releases/download/setup-win-1/SintBot-Setup-x64.exe\">download the installer</a> and double-click it. It includes Node.js, runs SintBot in the background and opens setup in your browser. Or, with Node.js 22 or newer, run this in PowerShell. See <a class=\"install-guide\" href=\"/guide/install/#windows\">Install on Windows</a>.",
-    "zh": "Windows（预览）可以<a href=\"https://github.com/sintlab/sintbot/releases/download/setup-win-1/SintBot-Setup-x64.exe\">下载安装程序</a>，双击运行。它自带 Node.js，装好后在后台运行 SintBot，并在浏览器打开接入页。也可以在 PowerShell 里运行下面这条，需要 Node.js 22 及以上。详见<a class=\"install-guide\" href=\"/zh/guide/install/#windows\">在 Windows 上安装</a>。"
+    "en": "On Windows (preview), <a href=\"https://github.com/sintlab/sintbot/releases/download/setup-win-1/SintBot-Setup-x64.exe\">download the installer</a> and double-click it. It includes Node.js, runs SintBot in the background and opens setup in your browser. Or run this in PowerShell; it fetches Node.js itself when the PC has none. See <a class=\"install-guide\" href=\"/guide/install/#windows\">Install on Windows</a>.",
+    "zh": "Windows（预览）可以<a href=\"https://github.com/sintlab/sintbot/releases/download/setup-win-1/SintBot-Setup-x64.exe\">下载安装程序</a>，双击运行。它自带 Node.js，装好后在后台运行 SintBot，并在浏览器打开接入页。也可以在 PowerShell 里运行下面这条，电脑上没有 Node.js 时它会自己取一份。详见<a class=\"install-guide\" href=\"/zh/guide/install/#windows\">在 Windows 上安装</a>。"
   },
   "install.h": {
     "en": "Terminal installation (optional)",
     "zh": "终端安装（备选）"
   },
   "install.lede": {
-    "en": "Use the <a class=\"install-guide\" href=\"/guide/install/\">1.5.11 installation guide</a> for the full configuration and exact startup commands.",
-    "zh": "完整配置和准确的启动步骤见 <a class=\"install-guide\" href=\"/zh/guide/install/\">1.5.11 安装指南</a>。"
+    "en": "Use the <a class=\"install-guide\" href=\"/guide/install/\">1.5.12 installation guide</a> for the full configuration and exact startup commands.",
+    "zh": "完整配置和准确的启动步骤见 <a class=\"install-guide\" href=\"/zh/guide/install/\">1.5.12 安装指南</a>。"
   },
   "install.quick": {
     "en": "Install with one command. The installer checks your environment, installs SintBot and verifies the result.",
     "zh": "复制一条命令即可安装。安装器自动检查环境、安装程序并验证结果。"
   },
   "install.1.title": {
-    "en": "Prepare your Mac",
+    "en": "Prepare your computer",
     "zh": "准备运行环境"
   },
   "install.1.after": {
-    "en": "Confirm Node.js 22+. Claude Code and Codex need not be installed first: setup installs whichever is missing, and an existing sign-in is kept.",
-    "zh": "确认 Node.js 22 及以上。Claude Code、Codex 不用先装：接入页会装好缺的那个，已有的登录保留。"
+    "en": "On a Mac, confirm Node.js 22+; on Windows the installer brings its own. Claude Code and Codex need not be installed first: setup installs whichever is missing, and an existing sign-in is kept.",
+    "zh": "Mac 上先确认 Node.js 22 及以上，Windows 上安装器自带。Claude Code、Codex 不用先装：接入页会装好缺的那个，已有的登录保留。"
   },
   "install.2.title": {
     "en": "Install SintBot",
@@ -230,7 +230,7 @@
     "en": "What do I need to install it?",
     "zh": "安装需要准备什么？"
   },
-  "faq.5.a": {"en": "A Mac with Apple silicon or Intel running macOS 12 or later, and a Claude or ChatGPT account or a model API key. The desktop app includes Node.js, and setup installs Claude Code and Codex for you. Local conversations need no chat account. Slack needs a workspace where you can install an app (a free one works); connecting Feishu needs a China team identity and phone confirmation. Terminal installation requires Node.js 22+. On Windows 10 (version 1809 or later) or Windows 11, x64, there is a preview: download the installer, which includes Node.js, or install from PowerShell with one command, which needs Node.js 22+. The desktop app is macOS only.", "zh": "桌面版需要 macOS 12 及以上的 Mac（M 芯片或 Intel 芯片均可），以及一个 Claude 或 ChatGPT 账号，或一个模型 API Key。App 自带 Node.js，Claude Code 和 Codex 由接入页自动安装。本机对话无需飞书身份；连接飞书时才需要中国版的企业或团队身份和手机扫码确认。终端安装需要 Node.js 22 及以上。Windows 10（1809 及以上）和 Windows 11 的 x64 电脑可以用预览版：下载安装程序（自带 Node.js），或在 PowerShell 里一行命令安装（需要 Node.js 22 及以上）。桌面 App 只有 macOS 版。"},
+  "faq.5.a": {"en": "A Mac with Apple silicon or Intel running macOS 12 or later, and a Claude or ChatGPT account or a model API key. The desktop app includes Node.js, and setup installs Claude Code and Codex for you. Local conversations need no chat account. Slack needs a workspace where you can install an app (a free one works); connecting Feishu needs a China team identity and phone confirmation. Terminal installation on a Mac requires Node.js 22+. On Windows 10 (version 1809 or later) or Windows 11, x64, there is a preview: download the installer, or install from PowerShell with one command; neither needs Node.js installed first. The desktop app is macOS only.", "zh": "桌面版需要 macOS 12 及以上的 Mac（M 芯片或 Intel 芯片均可），以及一个 Claude 或 ChatGPT 账号，或一个模型 API Key。App 自带 Node.js，Claude Code 和 Codex 由接入页自动安装。本机对话无需飞书身份；连接飞书时才需要中国版的企业或团队身份和手机扫码确认。Mac 上用终端安装需要 Node.js 22 及以上。Windows 10（1809 及以上）和 Windows 11 的 x64 电脑可以用预览版：下载安装程序，或在 PowerShell 里一行命令安装，都不用先装 Node.js。桌面 App 只有 macOS 版。"},
   "cta.h": {
     "en": "Bring your project<br><em>into the group chat</em>",
     "zh": "<span class=\"zh-title-line\">让项目回到</span><span class=\"zh-title-line\">团队的对话里</span>"

@@ -14,8 +14,8 @@ Generated from https://sintbot.com/ and its guide pages by scripts/build-zh.mjs,
 - Install (recommended, desktop app 0.2.1): download https://github.com/sint908/sintbot-desktop/releases/latest/download/SintBot_0.2.1_aarch64.dmg (Intel: https://github.com/sint908/sintbot-desktop/releases/latest/download/SintBot_0.2.1_x64.dmg), move SintBot to Applications and open it. The app includes the SintBot service and Node.js.
 - Install (terminal, needs Node.js 22+): `curl -fsSL https://sintbot.com/install.sh | bash`, then follow https://sintbot.com/guide/install/#terminal
 - Install (Windows preview, installer): download https://github.com/sintlab/sintbot/releases/download/setup-win-1/SintBot-Setup-x64.exe and double-click it. The installer is not code-signed: when Windows says it protected your PC, choose More info, then Run anyway. It includes Node.js, needs no administrator rights, runs in the background and opens local setup, see https://sintbot.com/guide/install/#windows
-- Install (Windows preview, PowerShell, needs Node.js 22+): `irm https://sintbot.com/install.ps1 | iex`; it runs in the background and opens local setup, see https://sintbot.com/guide/install/#windows-terminal
-- Current versions: service 1.5.11 (npm package `sintbot`), desktop app 0.2.1.
+- Install (Windows preview, PowerShell, fetches Node.js 22 itself when there is none): `irm https://sintbot.com/install.ps1 | iex`; it runs in the background and opens local setup, see https://sintbot.com/guide/install/#windows-terminal
+- Current versions: service 1.5.12 (npm package `sintbot`), desktop app 0.2.1.
 - Updates: from the console, Settings → Software updates.
 - Data: projects, notes and settings are ordinary files on your own computer; chat platforms and model services need a network connection.
 - Author and publisher: SintLab.
@@ -40,7 +40,7 @@ No. SintBot and the project run on your machine, but the chat platform and confi
 
 ### What do I need to install it?
 
-A Mac with Apple silicon or Intel running macOS 12 or later, and a Claude or ChatGPT account or a model API key. The desktop app includes Node.js, and setup installs Claude Code and Codex for you. Local conversations need no chat account. Slack needs a workspace where you can install an app (a free one works); connecting Feishu needs a China team identity and phone confirmation. Terminal installation requires Node.js 22+. On Windows 10 (version 1809 or later) or Windows 11, x64, there is a preview: download the installer, which includes Node.js, or install from PowerShell with one command, which needs Node.js 22+. The desktop app is macOS only.
+A Mac with Apple silicon or Intel running macOS 12 or later, and a Claude or ChatGPT account or a model API key. The desktop app includes Node.js, and setup installs Claude Code and Codex for you. Local conversations need no chat account. Slack needs a workspace where you can install an app (a free one works); connecting Feishu needs a China team identity and phone confirmation. Terminal installation on a Mac requires Node.js 22+. On Windows 10 (version 1809 or later) or Windows 11, x64, there is a preview: download the installer, or install from PowerShell with one command; neither needs Node.js installed first. The desktop app is macOS only.
 
 ### Which models can SintBot use?
 
@@ -328,13 +328,7 @@ To upgrade, use Settings → Software updates in the console, or run the install
 
 ##### Install from the terminal
 
-The other way to install, for example when Windows or security software blocks the installer. It needs Node.js 22 or newer. Check Node.js first: run `node --version` in PowerShell. If it prints v22 or newer, go on. Otherwise install it from [nodejs.org](https://nodejs.org/en/download), or run the command below, then open PowerShell again.
-
-PowerShell
-
-```
-winget install OpenJS.NodeJS.22
-```
+The other way to install, for example when Windows or security software blocks the installer. From 1.5.12 there is no need to install Node.js first: when the PC has no Node.js 22, the install command fetches its own copy into the SintBot install folder and leaves the system Node.js alone.
 
 PowerShell
 
@@ -370,7 +364,7 @@ PowerShell
 
 **The installer says the background service could not be registered.** Right-click the installer, choose Run as administrator and install again. This happens when SintBot was installed from an administrator window before, or when you use the built-in Administrator account.
 
-**“Install Node.js 22 or newer first.”** The terminal installation needs Node.js. Install it as described there, open PowerShell again and run the install command.
+**“Node.js could not be downloaded.”** The install command could not fetch Node.js, usually because of the network; check it and run the command again. Or install Node.js 22 or newer yourself, from [nodejs.org](https://nodejs.org/en/download) or with `winget install OpenJS.NodeJS.22`, then open PowerShell again and run the install command.
 
 **The browser did not open.** Go to `http://127.0.0.1:4600` yourself. If the installer says another program answers on port 4600, close that program, then run the command under “Manage the background service” with `restart`.
 
@@ -394,7 +388,7 @@ PowerShell
 
 ### Prepare your project Mac
 
-The terminal steps below are for **SintBot 1.5.11** on macOS with Node.js 22 or later; setup installs a missing Codex or Claude Code, and you then sign in to one of them or add an API key under Models in the console. Start with local conversations, or connect 1–32 project conversations: Slack direct messages or channels, with Feishu China groups and WeCom chats or groups also supported. The desktop App includes Node.js.
+The terminal steps below are for **SintBot 1.5.12** on macOS with Node.js 22 or later; setup installs a missing Codex or Claude Code, and you then sign in to one of them or add an API key under Models in the console. Start with local conversations, or connect 1–32 project conversations: Slack direct messages or channels, with Feishu China groups and WeCom chats or groups also supported. The desktop App includes Node.js.
 
 - You can start with the automatically created project folder or choose an existing project on this Mac.
 - Node.js is version 22 or later.
@@ -429,7 +423,7 @@ curl -fsSL https://sintbot.com/install.sh | bash
 
 **Installation complete**
 
-When you see `Installed and verified SintBot 1.5.11`, installation is complete. Continue with the project and chat platform setup.
+When you see `Installed and verified SintBot 1.5.12`, installation is complete. Continue with the project and chat platform setup.
 
 ##### Optional: preview the installation plan
 
@@ -693,7 +687,7 @@ Make the active navigation item easier to see, using the existing accent color.
 Send an updated screenshot after checking the same two widths.
 ```
 
-**While a task is running in 1.5.11**
+**While a task is running in 1.5.12**
 
 Send additional instructions directly in the project group. Busy follow-ups are on by default for Claude Code and Codex; they queue when disabled or unavailable. “Joined” means the model has read the message, and long-running tools can delay that step.
 
@@ -798,7 +792,7 @@ Click a group’s card in the console; Scheduled tasks is a section of its setti
 
 Project files stay on the machine; chat messages and model requests use the configured external services. Account terms and usage limits apply.
 
-##### Starting and stopping the 1.5.11 foreground installation
+##### Starting and stopping the 1.5.12 foreground installation
 
 Keep the terminal running while you use the connected group. Press Ctrl-C and wait for shutdown to finish. For a normal restart, use the same start command from the installation guide; do not rerun initialization.
 
@@ -1342,9 +1336,17 @@ CHANGELOG
 
 ## What changed in each release
 
-Every SintBot release from 1.4.1 to 1.5.11, newest first, with the notes published for that version.
+Every SintBot release from 1.4.1 to 1.5.12, newest first, with the notes published for that version.
 
-[Latest release: 1.5.11](https://sintbot.com/changelog/#v1.5.11)
+[Latest release: 1.5.12](https://sintbot.com/changelog/#v1.5.12)
+
+2026-12-02
+
+### 1.5.12 · Windows installs without Node.js first; a missing agent is installed again
+
+- **Windows: no need to install Node.js first**: When the PC has no Node.js 22, the one-line install command fetches its own copy into the SintBot install folder and leaves the system Node.js alone. You can also download the installer from the website and double-click it.
+
+- **A missing agent is installed again**: When the service starts and the Claude Code or Codex it installed is gone, it installs it again and carries on. Before, reinstalling after an uninstall with the old settings left the service exiting again and again. An agent you pointed to yourself is left alone.
 
 2026-12-02
 
@@ -1968,7 +1970,7 @@ Every SintBot release from 1.4.1 to 1.5.11, newest first, with the notes publish
 
 - **Incident seal command**: Restart first; for a group that is still paused, stop the service and run sintbot incident seal --group <group ID>. The old records are kept unchanged, the group reopens with new records, and messages left unfinished before the seal are not processed again.
 
-To update, open Settings → Software updates in the console. This page is generated from [CHANGELOG.en.json](https://github.com/sintlab/sintbot/blob/v1.5.11/CHANGELOG.en.json) at the v1.5.11 tag of the public repository.
+To update, open Settings → Software updates in the console. This page is generated from [CHANGELOG.en.json](https://github.com/sintlab/sintbot/blob/v1.5.12/CHANGELOG.en.json) at the v1.5.12 tag of the public repository.
 
 
 # 中文
@@ -1985,8 +1987,8 @@ To update, open Settings → Software updates in the console. This page is gener
 - 安装（推荐，桌面版 0.2.1）：下载 https://github.com/sint908/sintbot-desktop/releases/latest/download/SintBot_0.2.1_aarch64.dmg （Intel 芯片：https://github.com/sint908/sintbot-desktop/releases/latest/download/SintBot_0.2.1_x64.dmg），把 SintBot 拖进「应用程序」后打开。App 自带 SintBot 服务和 Node.js。
 - 安装（终端，需要 Node.js 22 及以上）：`curl -fsSL https://sintbot.com/install.sh | bash`，后续步骤见 https://sintbot.com/zh/guide/install/#terminal
 - 安装（Windows 预览，安装程序）：下载 https://github.com/sintlab/sintbot/releases/download/setup-win-1/SintBot-Setup-x64.exe 后双击运行。安装程序没有代码签名，Windows 提示时点「更多信息」→「仍要运行」。自带 Node.js，不需要管理员权限，装好后在后台运行并打开本机接入页，说明见 https://sintbot.com/zh/guide/install/#windows
-- 安装（Windows 预览，PowerShell，需要 Node.js 22 及以上）：`irm https://sintbot.com/install.ps1 | iex`，装好后在后台运行并打开本机接入页，说明见 https://sintbot.com/zh/guide/install/#windows-terminal
-- 当前版本：服务 1.5.11（npm 包 `sintbot`），桌面版 0.2.1。
+- 安装（Windows 预览，PowerShell，没有 Node.js 22 时自己取一份）：`irm https://sintbot.com/install.ps1 | iex`，装好后在后台运行并打开本机接入页，说明见 https://sintbot.com/zh/guide/install/#windows-terminal
+- 当前版本：服务 1.5.12（npm 包 `sintbot`），桌面版 0.2.1。
 - 更新：在控制台「设置 → 软件更新」里完成。
 - 数据：项目、笔记和设置是你自己电脑上的普通文件；聊天平台和模型服务需要联网。
 - 作者和发布方：SintLab。
@@ -2011,7 +2013,7 @@ SintBot 可接入飞书群、企业微信的群和单聊、Slack 的频道和私
 
 ### 安装需要准备什么？
 
-桌面版需要 macOS 12 及以上的 Mac（M 芯片或 Intel 芯片均可），以及一个 Claude 或 ChatGPT 账号，或一个模型 API Key。App 自带 Node.js，Claude Code 和 Codex 由接入页自动安装。本机对话无需飞书身份；连接飞书时才需要中国版的企业或团队身份和手机扫码确认。终端安装需要 Node.js 22 及以上。Windows 10（1809 及以上）和 Windows 11 的 x64 电脑可以用预览版：下载安装程序（自带 Node.js），或在 PowerShell 里一行命令安装（需要 Node.js 22 及以上）。桌面 App 只有 macOS 版。
+桌面版需要 macOS 12 及以上的 Mac（M 芯片或 Intel 芯片均可），以及一个 Claude 或 ChatGPT 账号，或一个模型 API Key。App 自带 Node.js，Claude Code 和 Codex 由接入页自动安装。本机对话无需飞书身份；连接飞书时才需要中国版的企业或团队身份和手机扫码确认。Mac 上用终端安装需要 Node.js 22 及以上。Windows 10（1809 及以上）和 Windows 11 的 x64 电脑可以用预览版：下载安装程序，或在 PowerShell 里一行命令安装，都不用先装 Node.js。桌面 App 只有 macOS 版。
 
 ### SintBot 可以使用哪些模型？
 
@@ -2295,13 +2297,7 @@ SintBot 也能在 Windows 上运行：Windows 10 1809 及以上或 Windows 11，
 
 ##### 用终端安装
 
-另一种安装办法，比如 Windows 或安全软件拦下了安装程序时用。它需要 Node.js 22 及以上。先确认 Node.js：在 PowerShell 里运行 `node --version`，显示 v22 或更高就可以直接安装。没有的话从 [nodejs.org](https://nodejs.org/zh-cn/download) 下载安装包，或运行下面这条，装完重新打开 PowerShell。
-
-PowerShell
-
-```
-winget install OpenJS.NodeJS.22
-```
+另一种安装办法，比如 Windows 或安全软件拦下了安装程序时用。1.5.12 起不用先装 Node.js：电脑上没有 Node.js 22 时，安装命令会自己取一份放进 SintBot 的安装目录，不动系统里的 Node.js。
 
 PowerShell
 
@@ -2337,7 +2333,7 @@ PowerShell
 
 **安装程序提示后台服务注册失败。**右键安装程序，选「以管理员身份运行」，再装一次。以前在管理员窗口里装过 SintBot，或者用的是 Windows 内置的 Administrator 账户时会这样。
 
-**提示 Install Node.js 22 or newer first。**终端安装需要 Node.js。按那里的办法装好 Node.js，重新打开 PowerShell 再运行安装命令。
+**提示 Node.js could not be downloaded。**安装命令没能取到 Node.js，多半是网络问题，检查后再运行一次。也可以自己装 Node.js 22 及以上：从 [nodejs.org](https://nodejs.org/zh-cn/download) 下载安装包，或运行 `winget install OpenJS.NodeJS.22`，然后重新打开 PowerShell 再运行安装命令。
 
 **浏览器没有自动打开。**手动访问 `http://127.0.0.1:4600`。安装器提示 4600 端口被别的程序占用时，关掉那个程序，再按「管理后台服务」里的命令执行 `restart`。
 
@@ -2361,7 +2357,7 @@ PowerShell
 
 ### 准备项目所在的 Mac
 
-以下终端步骤对应 **SintBot 1.5.11**，需要 macOS 和 Node.js 22 及以上；缺的 Codex、Claude Code 由接入页自动安装，之后在控制台「模型 · 库」登录其中一个账号，或添加 API Key。可以先使用本机对话，也可连接共 1–32 个项目对话：中国区飞书群、企业微信单聊或群、Slack 私信或频道；桌面 App 已自带 Node.js。
+以下终端步骤对应 **SintBot 1.5.12**，需要 macOS 和 Node.js 22 及以上；缺的 Codex、Claude Code 由接入页自动安装，之后在控制台「模型 · 库」登录其中一个账号，或添加 API Key。可以先使用本机对话，也可连接共 1–32 个项目对话：中国区飞书群、企业微信单聊或群、Slack 私信或频道；桌面 App 已自带 Node.js。
 
 - 可以先用自动创建的项目目录，也可以选择这台 Mac 上已有的项目。
 - Node.js 版本为 22 或以上。
@@ -2396,7 +2392,7 @@ curl -fsSL https://sintbot.com/install.sh | bash
 
 **安装完成**
 
-看到 `Installed and verified SintBot 1.5.11` 即表示安装完成。接下来配置飞书和项目。
+看到 `Installed and verified SintBot 1.5.12` 即表示安装完成。接下来配置飞书和项目。
 
 ##### 可选：先预览安装计划
 
@@ -2658,7 +2654,7 @@ APP
 检查同样的两种宽度后，发更新截图。
 ```
 
-**1.5.11 任务进行中如何补充要求**
+**1.5.12 任务进行中如何补充要求**
 
 直接在项目群发送补充。Claude Code 与 Codex 默认开启忙时跟进，关闭或暂不支持时排队。“已加入”表示模型已读取，执行较长的工具步骤时可能需要等待。
 
@@ -2763,7 +2759,7 @@ Claude Code 群在执行器自报支持压缩时，可在两轮之间整理当�
 
 项目文件保存在本机；群消息和模型请求会使用配置的外部服务，并遵循对应账号的条款和用量限制。
 
-##### 1.5.11 前台安装的启动与停止
+##### 1.5.12 前台安装的启动与停止
 
 使用已接入的群时，保持启动终端运行。停止时按 Ctrl-C，等待进程退出。日常重启沿用安装指南里的启动命令，不要重复初始化。
 
@@ -3306,9 +3302,17 @@ Source: https://sintbot.com/zh/changelog/
 
 ## 每个版本改了什么
 
-SintBot 从 1.4.1 到 1.5.11 的每个版本，新版在前，内容与该版发布的更新说明一致。
+SintBot 从 1.4.1 到 1.5.12 的每个版本，新版在前，内容与该版发布的更新说明一致。
 
-[最新版本 1.5.11](https://sintbot.com/zh/changelog/#v1.5.11)
+[最新版本 1.5.12](https://sintbot.com/zh/changelog/#v1.5.12)
+
+2026-12-02
+
+### 1.5.12 · Windows 安装不用先装 Node.js；执行器不见了会自动装回来
+
+- **Windows：安装不用先装 Node.js**: 电脑上没有 Node.js 22 时，一行安装命令会自己取一份放进 SintBot 的安装目录，不动系统里的 Node.js。也可以从官网下载安装程序，双击安装。
+
+- **执行器不见了会自动装回来**: 服务启动时发现自己装的 Claude Code 或 Codex 不见了，会先装回来再继续。以前卸载后带着原来的设置重装，服务会反复退出、起不来。你自己指定的执行器不受影响。
 
 2026-12-02
 
@@ -3932,4 +3936,4 @@ SintBot 从 1.4.1 到 1.5.11 的每个版本，新版在前，内容与该版发
 
 - **新增封存命令**: 先重启服务；仍然暂停的群，在服务停止后运行 sintbot incident seal --group 群 ID。原记录原样封存，这个群换一份新记录重新开放，封存前未完成的消息不会再处理。
 
-在控制台「设置 → 软件更新」里升级。本页由公开仓 v1.5.11 标签里的 [CHANGELOG.json](https://github.com/sintlab/sintbot/blob/v1.5.11/CHANGELOG.json) 生成。
+在控制台「设置 → 软件更新」里升级。本页由公开仓 v1.5.12 标签里的 [CHANGELOG.json](https://github.com/sintlab/sintbot/blob/v1.5.12/CHANGELOG.json) 生成。
