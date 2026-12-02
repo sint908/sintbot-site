@@ -1,6 +1,6 @@
 # SintBot — full documentation
 
-> SintBot is a free, open-source personal AI agent on your own computer. Message it in Slack, Feishu or WeCom and it works with Claude Code or Codex, alone or in a team channel.
+> SintBot is a free, open-source personal AI agent on your own computer. Message it in Slack or Feishu and it works with Claude Code or Codex, alone or in a team channel.
 
 Generated from https://sintbot.com/ and its guide pages by scripts/build-zh.mjs, with the same text as the pages. Summary: https://sintbot.com/llms.txt
 
@@ -9,7 +9,7 @@ Generated from https://sintbot.com/ and its guide pages by scripts/build-zh.mjs,
 - Cost: free and open source, with no paid tier and no SintBot account. The only costs are the model plans or API keys you choose.
 - License: PolyForm Shield 1.0.0 (https://polyformproject.org/licenses/shield/1.0.0).
 - Runs on: Macs with Apple silicon or Intel, macOS 12 or later; in preview on x64 PCs with Windows 10 version 1809 or later or Windows 11 (an installer, or one PowerShell command; no desktop app); needs a Claude or ChatGPT account or a model API key, and setup installs Claude Code and Codex.
-- Chat platforms: Slack channels and direct messages, Feishu groups, WeCom groups and direct chats; or a local conversation in the app with no chat account.
+- Chat platforms: Slack channels and direct messages, and Feishu groups; or a local conversation in the app with no chat account.
 - Models: Claude through Claude Code, GPT through Codex; GLM, MiniMax, DeepSeek, Kimi and other services through compatible endpoints and your own API keys.
 - Install (recommended, desktop app 0.2.1): download https://github.com/sint908/sintbot-desktop/releases/latest/download/SintBot_0.2.1_aarch64.dmg (Intel: https://github.com/sint908/sintbot-desktop/releases/latest/download/SintBot_0.2.1_x64.dmg), move SintBot to Applications and open it. The app includes the SintBot service and Node.js.
 - Install (terminal, needs Node.js 22+): `curl -fsSL https://sintbot.com/install.sh | bash`, then follow https://sintbot.com/guide/install/#terminal
@@ -28,7 +28,7 @@ A coding assistant that connects a project group to Claude Code or Codex on your
 
 ### Which chat platforms can I use?
 
-SintBot connects to Slack channels and direct messages, Feishu groups and WeCom chats. Each conversation binds to a project, with progress and results returned in the conversation.
+SintBot connects to Slack channels and direct messages, and Feishu groups. Each conversation binds to a project, with progress and results returned in the conversation.
 
 ### How do teams manage projects?
 
@@ -58,13 +58,13 @@ Source: https://sintbot.com/guide/install/
 
 ## Install SintBot on your Mac
 
-Download the desktop app, move it to Applications and open it. Connect Slack, Feishu or WeCom, or start with a local conversation.
+Download the desktop app, move it to Applications and open it. Connect Slack or Feishu, or start with a local conversation.
 
-macOS · Node.js included · Codex / Claude Code · Slack · Feishu · WeCom
+macOS · Node.js included · Codex / Claude Code · Slack · Feishu
 
 [Install the desktop app](https://sintbot.com/guide/install/#desktop) [Connect Slack](https://sintbot.com/guide/install/#slack)
 
-Also supported: [Feishu](https://sintbot.com/guide/install/#feishu) · [WeCom](https://sintbot.com/guide/install/#wecom)
+Also supported: [Feishu](https://sintbot.com/guide/install/#feishu)
 
 ### Three steps to your first task
 
@@ -80,11 +80,11 @@ Open the downloaded DMG. Drag SintBot on the left to Applications on the right, 
 
 On first launch, the App prepares its local service and opens setup. Name your project; there is no executor to choose. Setup lists Claude Code and Codex with their install state and installs a missing one in the background while you carry on. Under Chat platform the English page lists Slack first: create your own Slack app from a link that is already filled in, paste two tokens, then send the bot one message. [Connect Slack](https://sintbot.com/guide/install/#slack) below has each step.
 
-Feishu and WeCom are also supported. Pick “Feishu” there to scan with a Feishu China team identity and connect a project group, or “WeCom” to scan with WeCom and create a bot; see [Feishu](https://sintbot.com/guide/install/#feishu) or [WeCom](https://sintbot.com/guide/install/#wecom) below. To start locally instead, choose “Use on this Mac first” and connect Slack later.
+Feishu is also supported. Pick “Feishu” there to scan with a Feishu China team identity and connect a project group; see [Feishu](https://sintbot.com/guide/install/#feishu) below. To start locally instead, choose “Use on this Mac first” and connect Slack later.
 
 #### 03 Send your first task
 
-Use Chat for local conversations, or the Slack conversation you connected (@mention the bot in a channel). With Feishu, use the new project group; with WeCom, the chat you connected. Ask “Read the first line of README.md and reply with that line only”, then compare the reply with your file. The screen below shows where to enter a local task.
+Use Chat for local conversations, or the Slack conversation you connected (@mention the bot in a channel). With Feishu, use the new project group. Ask “Read the first line of README.md and reply with that line only”, then compare the reply with your file. The screen below shows where to enter a local task.
 
 **Desktop installation is complete**
 
@@ -110,7 +110,7 @@ The official DMG is signed and Apple notarized. If the download is damaged or ca
 
 ##### Does this Mac go online through a proxy?
 
-From service 1.5.2, on a Mac whose system language is Chinese, the setup steps for Feishu, WeCom, Slack and local chat have a “Network proxy” line, prefilled with the proxy your terminal or the system is using. Change it or clear it. It is saved as the network proxy of the whole service, so the model tools use it too.
+From service 1.5.2, on a Mac whose system language is Chinese, the setup steps for Feishu, Slack and local chat have a “Network proxy” line, prefilled with the proxy your terminal or the system is using. Change it or clear it. It is saved as the network proxy of the whole service, so the model tools use it too.
 
 On an installation already in use, enter the proxy under Settings → General in the console; it takes effect after a restart. On such a Mac the overview says so when the system has a proxy the service is not using; choose “Use it and restart”. Without a proxy, each task may wait a minute or two before it starts.
 
@@ -159,7 +159,7 @@ Read the first line of this project’s README.md and reply with only that line.
 
 Check the reply against the first line of the file on your Mac. While the task runs, a progress message in the thread or direct message shows how long it has run and what it is doing; when the answer arrives the progress message goes away, and the answer ends with a grey line giving the time taken, usage and model. To stop a task, send `!stop` (@mention the bot in a channel). Then continue with [working in Slack](https://sintbot.com/guide/usage/#slack-workflow).
 
-##### Already using Feishu, WeCom or local chat? Add Slack
+##### Already using Feishu or local chat? Add Slack
 
 Open Settings in the console and expand the Slack card (platform cards start collapsed), choose the project folder and executor, then follow the same three steps and send the bot one message. Your existing connections, local chat and projects are kept.
 
@@ -234,70 +234,6 @@ Open Settings in the console and expand the Feishu card. You can leave the proje
 
 Check Settings → Feishu for connection status and Groups · Projects for the target group, folder and model. Confirm the bot is a member, the app is published, and message permissions and event subscriptions are enabled. Mention the bot if your group requires it.
 
-### Connect your project to WeCom
-
-Choose a project on your Mac, scan with WeCom on your phone to create a bot, then send it one message. SintBot receives tasks over a long connection, so you need no public callback URL and no group.
-
-1. **01**Project
-2. **02**Scan
-3. **03**One message
-4. **04**First task
-
-**Before you scan**
-
-Have a Claude or ChatGPT account, or a model API key: setup installs Codex and Claude Code, and you sign in or add the key under Models in the console. Install WeCom on your phone and join or create an organization. Creating one is free and needs no verification; an organization with only you in it works too.
-
-#### 01 Choose your project on the Mac
-
-First launch opens setup. Enter a project name, pick “WeCom” under Chat platform and select “Scan to create bot”. Use the new project folder or expand “Use an existing project folder”.
-
-#### 02 Scan with WeCom on your phone
-
-Keep setup open on your Mac and scan the code on your own page with the WeCom scanner on your phone.
-
-1. Check which organization is selected on your phone.
-2. Confirm creating the bot. It is named after you by default.
-3. The Bot ID and Secret are saved on this Mac. There is nothing to copy; never send them in a chat.
-
-These images show interface states, and the code is for illustration only. Scan the new code on your own Mac; an expired code is replaced automatically.
-
-#### 03 Send the bot one message
-
-When setup shows “Waiting for your message…”, send the bot any message in WeCom within 10 minutes: message it directly, or add it to a group and @mention it. Find it by searching its name at the top of WeCom, or under Workbench → Smart Bots.
-
-SintBot binds that chat to the project, the bot replies “已连接项目 …” (project connected) and setup opens the console.
-
-#### 04 Send your first task
-
-In the same chat, start with a read-only request:
-
-Send to the WeCom bot (@mention it in a group)
-
-Read the first line of this project’s README.md and reply with only that line. Do not change any files.
-
-Check the reply against the first line of the file on your Mac. The bot replies when a task finishes; progress is not shown while it runs. Then continue with [working in WeCom](https://sintbot.com/guide/usage/#wecom-workflow).
-
-##### Already using Feishu or local chat? Add WeCom
-
-Open Settings in the console and expand the WeCom card (platform cards start collapsed), choose the project folder and executor, select “Scan to create bot”, then send the bot one message as above. Your Feishu connection, local chat and projects are kept.
-
-Once connected, the card shows a status dot, the bot’s name and the number of bound conversations even when collapsed. Expand it, then Advanced, for the Bot ID and to refresh the connection status.
-
-##### Already have a bot? Enter Bot ID and Secret manually
-
-Expand “Already have a bot? Enter Bot ID and Secret” on the setup page, or Advanced on the console’s WeCom card, enter the existing bot’s Bot ID and Secret, then send the bot one message. To create a bot manually, use either entry below, choose API mode and select “Use long connection”:
-
-- WeCom desktop: Workbench → Smart Bots → Create bot → Manual creation.
-- Admin console at work.weixin.qq.com: Security & Management → Management Tools → Smart Bots.
-
-##### Bind another project
-
-Create a WeCom group, add the bot and @mention it once, then pick that group under Groups · Projects → Add a group project in the console and choose its folder and executor. One bot can serve several projects but connects to only one SintBot.
-
-##### No reply to your message?
-
-Check the connection status under Settings → WeCom. If it shows Disconnected, select Refresh connection status, check the network and make sure no other SintBot or tool is using this bot: each bot keeps only one connection at a time. In groups, @mention the bot; @All does not trigger it. If more than 10 minutes passed during setup without a message, select Retry on the setup page.
-
 ### Install on Windows (preview)
 
 SintBot also runs on Windows 10 version 1809 or later and Windows 11, on x64. Download the installer and double-click it: it includes Node.js, needs no administrator rights and starts SintBot in the background.
@@ -316,7 +252,7 @@ The installer is not code-signed, so the first time it runs Windows shows “Win
 
 #### 03 Connect in the browser
 
-After about a minute your browser opens local setup at `http://127.0.0.1:4600`. From there it works as on macOS: follow the [Slack](https://sintbot.com/guide/install/#slack), [Feishu](https://sintbot.com/guide/install/#feishu) or [WeCom](https://sintbot.com/guide/install/#wecom) walkthrough above.
+After about a minute your browser opens local setup at `http://127.0.0.1:4600`. From there it works as on macOS: follow the [Slack](https://sintbot.com/guide/install/#slack) or [Feishu](https://sintbot.com/guide/install/#feishu) walkthrough above.
 
 The installer brings its own Node.js and keeps it in SintBot’s folder, so any Node.js and PATH already on the PC are left as they are. It installs the latest SintBot into `%USERPROFILE%\.local\share\sintbot`, registers a background service that starts SintBot now and whenever you sign in, without a window, and adds SintBot to the Start menu to open the console. A missing Codex or Claude Code is installed for you, as on macOS; also install [Git for Windows](https://git-scm.com/download/win) so that Claude Code has its Bash tool.
 
@@ -388,12 +324,12 @@ PowerShell
 
 ### Prepare your project Mac
 
-The terminal steps below are for **SintBot 1.5.12** on macOS with Node.js 22 or later; setup installs a missing Codex or Claude Code, and you then sign in to one of them or add an API key under Models in the console. Start with local conversations, or connect 1–32 project conversations: Slack direct messages or channels, with Feishu China groups and WeCom chats or groups also supported. The desktop App includes Node.js.
+The terminal steps below are for **SintBot 1.5.12** on macOS with Node.js 22 or later; setup installs a missing Codex or Claude Code, and you then sign in to one of them or add an API key under Models in the console. Start with local conversations, or connect 1–32 project conversations: Slack direct messages or channels, with Feishu China groups also supported. The desktop App includes Node.js.
 
 - You can start with the automatically created project folder or choose an existing project on this Mac.
 - Node.js is version 22 or later.
 - You have a Claude or ChatGPT account, or a model API key; Codex and Claude Code need no manual install.
-- For Slack, you can install apps in the workspace; a free workspace you create yourself works. Feishu needs a team identity in Feishu on your phone, and WeCom a scan with WeCom.
+- For Slack, you can install apps in the workspace; a free workspace you create yourself works. Feishu needs a team identity in Feishu on your phone.
 
 ##### How do I check my environment?
 
@@ -445,11 +381,11 @@ SINTBOT="$HOME/.local/share/sintbot/bin/sintbot"
 "$SINTBOT" help
 ```
 
-SintBot is installed in `~/.local/share/sintbot`. Continue below to connect your project to Slack, Feishu or WeCom.
+SintBot is installed in `~/.local/share/sintbot`. Continue below to connect your project to Slack or Feishu.
 
 ### Open local setup
 
-Run this command. On the English setup page, Slack is listed first and already selected under Chat platform: follow the [Slack walkthrough](https://sintbot.com/guide/install/#slack) to create the app, paste two tokens and send the bot one message. Feishu and WeCom are also supported: pick “Feishu” or “企业微信 · WeCom” there and follow the [Feishu](https://sintbot.com/guide/install/#feishu) or [WeCom](https://sintbot.com/guide/install/#wecom) walkthrough. You can also choose “Use on this Mac first”.
+Run this command. On the English setup page, Slack is listed first and already selected under Chat platform: follow the [Slack walkthrough](https://sintbot.com/guide/install/#slack) to create the app, paste two tokens and send the bot one message. Feishu is also supported: pick “Feishu” there and follow the [Feishu](https://sintbot.com/guide/install/#feishu) walkthrough. You can also choose “Use on this Mac first”.
 
 ```
 "$HOME/.local/share/sintbot/bin/sintbot" start --ui
@@ -473,7 +409,7 @@ Terminal
 "$HOME/.local/share/sintbot/bin/sintbot" start --ui
 ```
 
-Keep the terminal open. Settings shows the Slack, Feishu and WeCom connection status; Groups · Projects manages bindings. Public console access and administrator sign-in are optional.
+Keep the terminal open. Settings shows the Slack and Feishu connection status; Groups · Projects manages bindings. Public console access and administrator sign-in are optional.
 
 ##### The console shows “Needs attention”?
 
@@ -485,7 +421,7 @@ Do not repeat setup (Slack tokens or a scan) or initialize again for a normal re
 
 ### Verify with a real message
 
-Send this in the conversation you just connected: the Slack direct message (in a channel, @mention the bot), the Feishu group or the WeCom chat:
+Send this in the conversation you just connected: the Slack direct message (in a channel, @mention the bot) or the Feishu group:
 
 > Read the first line of this project’s README.md and reply with only that line.
 
@@ -513,7 +449,7 @@ In a Feishu group, any text message is a task; the reply card appears once the m
 
 Send a command as a message of its own; except for `/issue` and `/model`, add no other text. If the Feishu app subscribes to the message-recall event, recalling your own message cancels it.
 
-In Slack, commands start with `!` instead of `/`, because Slack keeps `/` for itself: `!status`, `!stop`, `!skip`, `!new`, `!model` and `!help`. In a channel, @mention the bot with the command. While the task runs, a progress message shows what it is doing, and the answer ends with a grey line giving the time taken, usage and model; the [Slack walkthrough](https://sintbot.com/guide/slack/) covers everyday use. In WeCom, @mention the bot in a group for every task and command.
+In Slack, commands start with `!` instead of `/`, because Slack keeps `/` for itself: `!status`, `!stop`, `!skip`, `!new`, `!model` and `!help`. In a channel, @mention the bot with the command. While the task runs, a progress message shows what it is doing, and the answer ends with a grey line giving the time taken, usage and model; the [Slack walkthrough](https://sintbot.com/guide/slack/) covers everyday use.
 
 With `--ui`, open `http://127.0.0.1:4600` on this Mac to see every group, stop tasks, start a new conversation for an idle group, bind new groups, switch a group's model (a change made during a task applies from the next task) or an idle group's project, remove a group project or disband a Feishu group (the last section of its card’s settings panel), and add or configure models. Set a console password in its settings before enabling LAN access. To add a group without the console, add it to the configuration and restart; it is registered automatically.
 
@@ -552,7 +488,7 @@ Learn how to frame a task, share project context and review the result.
 
 [Read the usage guide](https://sintbot.com/guide/usage/)
 
-Platform walkthroughs: [Slack](https://sintbot.com/guide/slack/) · [Feishu](https://sintbot.com/guide/feishu/) · [WeCom](https://sintbot.com/guide/wecom/)
+Platform walkthroughs: [Slack](https://sintbot.com/guide/slack/) · [Feishu](https://sintbot.com/guide/feishu/)
 
 
 Source: https://sintbot.com/guide/usage/
@@ -561,19 +497,19 @@ USAGE GUIDE
 
 ## Your first task on your Mac
 
-Open the desktop App and give a task locally, in Slack, or in a Feishu or WeCom chat. Choose a project and model, review the result and continue.
+Open the desktop App and give a task locally, in Slack or in a Feishu group. Choose a project and model, review the result and continue.
 
 [Start with your first message](https://sintbot.com/guide/usage/#first-task)
 
-Start with the [desktop installation guide](https://sintbot.com/guide/install/#desktop), then [connect Slack](https://sintbot.com/guide/install/#slack) or choose a local conversation. [Feishu](https://sintbot.com/guide/install/#feishu) and [WeCom](https://sintbot.com/guide/install/#wecom) are also supported. Existing installations do not need to connect again.
+Start with the [desktop installation guide](https://sintbot.com/guide/install/#desktop), then [connect Slack](https://sintbot.com/guide/install/#slack) or choose a local conversation. [Feishu](https://sintbot.com/guide/install/#feishu) is also supported. Existing installations do not need to connect again.
 
 APP
 
 ### Your desktop workspace
 
-Open Chat to give a local task. Groups · Projects selects the folder, model and thinking depth. Models · Library manages accounts and API keys. Settings → General holds the interface language; Settings also holds the Slack, Feishu and WeCom connections and software updates. Use “Add a group project” in Groups · Projects and “Add model” in Models · Library to add entries. Start with a read-only task, then adjust execution permissions as needed.
+Open Chat to give a local task. Groups · Projects selects the folder, model and thinking depth. Models · Library manages accounts and API keys. Settings → General holds the interface language; Settings also holds the Slack and Feishu connections and software updates. Use “Add a group project” in Groups · Projects and “Add model” in Models · Library to add entries. Start with a read-only task, then adjust execution permissions as needed.
 
-Local conversations need no Slack, Feishu or WeCom account. To work in Slack, connect it first; Feishu and WeCom connect by scanning with your phone. Every route uses the same project and model settings.
+Local conversations need no Slack or Feishu account. To work in Slack, connect it first; Feishu connects by scanning with your phone. Every route uses the same project and model settings.
 
 ### Start working in Slack
 
@@ -614,15 +550,6 @@ Send a follow-up while the task runs. It joins the current turn when available, 
 `/stop` stops the task and clears queued messages. Use `/new` while idle for a new conversation.
 
 Closing the desktop window leaves the bot running. Keep the Mac on and connected, with the SintBot service running, to continue sending tasks from Feishu.
-
-### Start working in WeCom
-
-Finish the [WeCom setup walkthrough](https://sintbot.com/guide/install/#wecom) first. In a direct chat, send tasks without a mention. In a group, @mention the bot for every task or group command; @All does not trigger it. Start with a small task to confirm the project, then continue with longer tasks. The bot replies when a task finishes; progress is not shown while it runs.
-
-- Send files and images directly in a direct chat. In groups, the bot receives only text and messages that mix text and images: send images together with text, and put files in the project folder first or send them in a direct chat.
-- Ask the assistant to send project files and images back to the current chat. Size limits follow WeCom’s rules.
-- Use /status for status and /stop to stop a task. Recalling a message does not stop it.
-- Group history queries, editing, recall and reactions are unavailable. Do not automatically resend an unconfirmed delivery.
 
 01
 
@@ -673,7 +600,7 @@ List the deliverables in order and identify dependencies. State which parts can 
 
 ### Review results in the group
 
-The final answer returns to the conversation where you sent the task. Feishu also shows progress in its reply card; in Slack a progress message in the task’s thread lists the steps done so far; WeCom returns the answer without live progress text. Deliverables depend on the executor’s tools and the chat platform; in Slack the bot can upload result files and images to the thread.
+The final answer returns to the conversation where you sent the task. Feishu also shows progress in its reply card; in Slack a progress message in the task’s thread lists the steps done so far. Deliverables depend on the executor’s tools and the chat platform; in Slack the bot can upload result files and images to the thread.
 
 1. **Read the outcome**Check what changed, how it was checked and whether any part still needs a decision.
 2. **Inspect the artifact**Open the delivered file or preview. For code, inspect the changes in the project and run the checks appropriate to the work.
@@ -786,7 +713,7 @@ A newly connected group starts with full access and plain data output (phone num
 
 #### Scheduled tasks
 
-Click a group’s card in the console; Scheduled tasks is a section of its settings panel. At the set time SintBot can hand a task to the agent, post a reminder or run a command in the project folder, once or on a schedule. Each due time runs at most once, and a run missed while the service was off is not made up. WeCom chats do not have scheduled tasks yet.
+Click a group’s card in the console; Scheduled tasks is a section of its settings panel. At the set time SintBot can hand a task to the agent, post a reminder or run a command in the project folder, once or on a schedule. Each due time runs at most once, and a run missed while the service was off is not made up.
 
 #### Model services
 
@@ -810,7 +737,7 @@ The installation guide takes you from the local package to a verified group repl
 
 [Open installation guide](https://sintbot.com/guide/install/)
 
-Platform walkthroughs: [Slack](https://sintbot.com/guide/slack/) · [Feishu](https://sintbot.com/guide/feishu/) · [WeCom](https://sintbot.com/guide/wecom/)
+Platform walkthroughs: [Slack](https://sintbot.com/guide/slack/) · [Feishu](https://sintbot.com/guide/feishu/)
 
 
 Source: https://sintbot.com/guide/slack/
@@ -870,7 +797,7 @@ Read the first line of this project’s README.md and reply with only that line.
 
 Check the reply against the first line of the file on your Mac. While the task runs, a progress message in the thread or direct message shows how long it has run and what it is doing; when the answer arrives the progress message goes away, and the answer ends with a grey line giving the time taken, usage and model. To stop a task, send `!stop` (@mention the bot in a channel). Then continue with [working in Slack](https://sintbot.com/guide/usage/#slack-workflow).
 
-##### Already using Feishu, WeCom or local chat? Add Slack
+##### Already using Feishu or local chat? Add Slack
 
 Open Settings in the console and expand the Slack card (platform cards start collapsed), choose the project folder and executor, then follow the same three steps and send the bot one message. Your existing connections, local chat and projects are kept.
 
@@ -918,7 +845,7 @@ While a task runs, a progress message in the task’s thread (in a DM, in the co
 
 ### Other ways to connect
 
-[Feishu](https://sintbot.com/guide/feishu/) · [WeCom](https://sintbot.com/guide/wecom/)
+[Feishu](https://sintbot.com/guide/feishu/)
 
 [Complete installation guide →](https://sintbot.com/guide/install/)
 
@@ -1026,122 +953,7 @@ Model availability depends on your installed coding agent and configured service
 
 ### Other ways to connect
 
-[Slack](https://sintbot.com/guide/slack/) · [WeCom](https://sintbot.com/guide/wecom/)
-
-[Complete installation guide →](https://sintbot.com/guide/install/)
-
-[How this compares with cloud Slack integrations →](https://sintbot.com/guide/claude-code-codex-chat/)
-
-
-Source: https://sintbot.com/guide/wecom/
-
-## Your WeCom conversation, your Mac
-
-Connect a WeCom bot by QR code, then bind its first direct message or group @mention to a project. SintBot uses Claude Code or Codex to work with the files on your Mac.
-
-macOS · Claude Code / Codex · Updated November 22, 2026
-
-### Before you start
-
-Use a Mac that stays awake, and have a Claude or ChatGPT account or a model API key. Setup installs Claude Code and Codex if they are missing, and the desktop app includes Node.js. Follow the [download and first-launch steps](https://sintbot.com/guide/install/#desktop) before connecting a chat platform.
-
-WECOM · CHATS AND GROUPS
-
-### Connect your project to WeCom
-
-Choose a project on your Mac, scan with WeCom on your phone to create a bot, then send it one message. SintBot receives tasks over a long connection, so you need no public callback URL and no group.
-
-1. **01**Project
-2. **02**Scan
-3. **03**One message
-4. **04**First task
-
-**Before you scan**
-
-Have a Claude or ChatGPT account, or a model API key: setup installs Codex and Claude Code, and you sign in or add the key under Models in the console. Install WeCom on your phone and join or create an organization. Creating one is free and needs no verification; an organization with only you in it works too.
-
-#### 01 Choose your project on the Mac
-
-First launch opens setup. Enter a project name, pick “WeCom” under Chat platform and select “Scan to create bot”. Use the new project folder or expand “Use an existing project folder”.
-
-#### 02 Scan with WeCom on your phone
-
-Keep setup open on your Mac and scan the code on your own page with the WeCom scanner on your phone.
-
-1. Check which organization is selected on your phone.
-2. Confirm creating the bot. It is named after you by default.
-3. The Bot ID and Secret are saved on this Mac. There is nothing to copy; never send them in a chat.
-
-These images show interface states, and the code is for illustration only. Scan the new code on your own Mac; an expired code is replaced automatically.
-
-#### 03 Send the bot one message
-
-When setup shows “Waiting for your message…”, send the bot any message in WeCom within 10 minutes: message it directly, or add it to a group and @mention it. Find it by searching its name at the top of WeCom, or under Workbench → Smart Bots.
-
-SintBot binds that chat to the project, the bot replies “已连接项目 …” (project connected) and setup opens the console.
-
-#### 04 Send your first task
-
-In the same chat, start with a read-only request:
-
-Send to the WeCom bot (@mention it in a group)
-
-Read the first line of this project’s README.md and reply with only that line. Do not change any files.
-
-Check the reply against the first line of the file on your Mac. The bot replies when a task finishes; progress is not shown while it runs. Then continue with [working in WeCom](https://sintbot.com/guide/usage/#wecom-workflow).
-
-##### Already using Feishu or local chat? Add WeCom
-
-Open Settings in the console and expand the WeCom card (platform cards start collapsed), choose the project folder and executor, select “Scan to create bot”, then send the bot one message as above. Your Feishu connection, local chat and projects are kept.
-
-Once connected, the card shows a status dot, the bot’s name and the number of bound conversations even when collapsed. Expand it, then Advanced, for the Bot ID and to refresh the connection status.
-
-##### Already have a bot? Enter Bot ID and Secret manually
-
-Expand “Already have a bot? Enter Bot ID and Secret” on the setup page, or Advanced on the console’s WeCom card, enter the existing bot’s Bot ID and Secret, then send the bot one message. To create a bot manually, use either entry below, choose API mode and select “Use long connection”:
-
-- WeCom desktop: Workbench → Smart Bots → Create bot → Manual creation.
-- Admin console at work.weixin.qq.com: Security & Management → Management Tools → Smart Bots.
-
-##### Bind another project
-
-Create a WeCom group, add the bot and @mention it once, then pick that group under Groups · Projects → Add a group project in the console and choose its folder and executor. One bot can serve several projects but connects to only one SintBot.
-
-##### No reply to your message?
-
-Check the connection status under Settings → WeCom. If it shows Disconnected, select Refresh connection status, check the network and make sure no other SintBot or tool is using this bot: each bot keeps only one connection at a time. In groups, @mention the bot; @All does not trigger it. If more than 10 minutes passed during setup without a message, select Retry on the setup page.
-
-### Verify your first real task
-
-After the connection is bound, send a separate task:
-
-> Read the first line of the project README and reply with only that line.
-
-Compare the answer with the file on your Mac. Then try “Summarize the Git status without changing any files” before requesting a small, reversible edit. This verifies the platform, project folder and coding agent together.
-
-#### Confirm success
-
-Prepare a README.md in the bound folder with a non-sensitive first line you choose. Ask the agent to read only that line and reply verbatim without modifying files, or report a missing file explicitly. Wait for the task to finish and compare the answer with the local file.
-
-#### If it fails
-
-- No reply: check that SintBot is running, the platform is connected and the conversation is bound.
-- Missing file or incorrect contents: check the project folder and filename.
-- Model or sign-in error: in the console under Models, check the account sign-in or API key and the quota, then retry.
-
-The quick acknowledgement and the progress updates are not the result: wait for the finished reply. When asking for help, share only the failing step and error category, not keys, full logs or project contents.
-
-### Everyday use and current limits
-
-Verify the first task in a direct conversation before adding a project group. @mention the bot for group tasks. A WeCom bot supports only one long connection, so do not share it between two Macs. Keep SintBot running and the Mac awake.
-
-The QR flow does not preset the bot name; rename it using WeCom’s controls if needed. Message display and media capabilities differ from Feishu. Refer to the installation guide for the current supported scope.
-
-[Read the full usage guide →](https://sintbot.com/guide/usage/)
-
-### Other ways to connect
-
-[Slack](https://sintbot.com/guide/slack/) · [Feishu](https://sintbot.com/guide/feishu/)
+[Slack](https://sintbot.com/guide/slack/)
 
 [Complete installation guide →](https://sintbot.com/guide/install/)
 
@@ -1152,14 +964,14 @@ Source: https://sintbot.com/guide/claude-code-codex-chat/
 
 ## Run Claude Code or Codex from chat, on your own Mac
 
-Send a task in a Slack channel or DM, a Feishu group or a WeCom chat. SintBot runs Claude Code or Codex on your Mac, in the project folder bound to that conversation, and replies in the same place. The project does not need to be on GitHub, and the Mac needs no public IP.
+Send a task in a Slack channel or DM, or a Feishu group. SintBot runs Claude Code or Codex on your Mac, in the project folder bound to that conversation, and replies in the same place. The project does not need to be on GitHub, and the Mac needs no public IP.
 
 macOS · Claude Code / Codex · Updated December 2, 2026
 
 ### The short answer
 
 - The official Slack integrations work in the cloud. Claude in Slack starts a Claude Code session on claude.ai/code from a GitHub repository; ChatGPT in Slack, which replaced `@Codex`, sends repository work to a Codex Cloud task.
-- To keep the work on your own computer, run an agent on your Mac that listens to the chat. SintBot is a free, open-source app that does this for Slack, Feishu and WeCom, with Claude Code or Codex.
+- To keep the work on your own computer, run an agent on your Mac that listens to the chat. SintBot is a free, open-source app that does this for Slack and Feishu, with Claude Code or Codex.
 - Each conversation is bound to one project folder on your Mac, and each one has its own coding agent and model.
 
 ### Cloud or your own Mac
@@ -1170,7 +982,7 @@ Compared from each product’s documentation in November 2026:
 | --- | --- | --- | --- |
 | Where the work runs | A Claude Code cloud session on claude.ai/code | A Codex Cloud task | Claude Code or Codex on your Mac |
 | Project files | GitHub repositories only | A published, workspace-shared Codex Cloud environment | Any folder on your Mac; GitHub is not needed |
-| Where you ask | Slack channels it was invited to; not DMs | Enabled Slack channels | Slack channels and DMs, Feishu groups, WeCom groups and direct chats |
+| Where you ask | Slack channels it was invited to; not DMs | Enabled Slack channels | Slack channels and DMs, Feishu groups |
 | Models | Claude | OpenAI models in Codex | Claude through Claude Code, GPT through Codex, and other models through compatible endpoints with your own API key |
 | You need | A Pro, Max or Ultra plan and GitHub connected at claude.ai/code | Workspace admin setup and a shared environment | A Mac that stays awake and a Claude or ChatGPT account or a model API key |
 
@@ -1180,7 +992,7 @@ Sources: [Claude in Slack](https://code.claude.com/docs/en/slack) · [Claude Cod
 
 ### How SintBot works
 
-1. SintBot runs in the background on your Mac and keeps an outbound connection to Slack (Socket Mode), Feishu or WeCom, so it needs no public IP or open port.
+1. SintBot runs in the background on your Mac and keeps an outbound connection to Slack (Socket Mode) or Feishu, so it needs no public IP or open port.
 2. A message in a bound conversation becomes a task. Claude Code or Codex works in that conversation’s project folder, with the model, tools and permissions you set for it.
 3. Status and the answer come back to the same conversation. You can add to a running task, check its status or stop it.
 
@@ -1190,13 +1002,12 @@ Projects, sessions and logs stay on your Mac and never pass through a SintBot se
 
 - A Mac with Apple silicon or Intel, macOS 12 or later, that stays awake. A Windows 10 or 11 PC (x64) also works, in preview.
 - A Claude or ChatGPT account, or a model API key. Setup installs Claude Code and Codex if they are missing, and the desktop app includes Node.js.
-- Slack: a workspace where you can create an app. Feishu: Feishu China on your phone, signed in with a team identity. WeCom: WeCom on your phone, to scan and create a bot.
+- Slack: a workspace where you can create an app. Feishu: Feishu China on your phone, signed in with a team identity.
 
 ### Connect a platform
 
 - [Slack](https://sintbot.com/guide/slack/): create your own Slack app from a pre-filled link, paste two tokens and send the bot one message.
 - [Feishu](https://sintbot.com/guide/feishu/): scan with Feishu on your phone; SintBot creates the app and a project group.
-- [WeCom](https://sintbot.com/guide/wecom/): scan with WeCom to create a bot, then send it one message.
 - No chat account yet: start with a local conversation in the app; see the [installation guide](https://sintbot.com/guide/install/#desktop).
 
 ### Limits and safety
@@ -1222,7 +1033,7 @@ Yes, per conversation, on its card in the console. Switching the coding agent st
 
 ##### How many projects can one Mac serve?
 
-One conversation per project folder, up to 32 project conversations, across Slack, Feishu and WeCom.
+One conversation per project folder, up to 32 project conversations, across Slack and Feishu.
 
 ##### Is it free?
 
@@ -1239,14 +1050,14 @@ Source: https://sintbot.com/guide/claude-code-api-key/
 
 ## Claude Code with your own model API key, from chat
 
-Claude Code can use any Anthropic-compatible model service. The SintBot console has presets for DeepSeek, Zhipu GLM, Kimi and MiniMax: paste your API key, verify it once, and send tasks from Slack, Feishu or WeCom while Claude Code works on your Mac.
+Claude Code can use any Anthropic-compatible model service. The SintBot console has presets for DeepSeek, Zhipu GLM, Kimi and MiniMax: paste your API key, verify it once, and send tasks from Slack or Feishu while Claude Code works on your Mac.
 
 macOS · Claude Code · Updated December 2, 2026
 
 ### The short answer
 
 - Yes. Claude Code is the coding agent; where its model requests go is set by an endpoint and a key. DeepSeek, Zhipu GLM, Kimi and MiniMax each offer an Anthropic-compatible API.
-- In the SintBot console, under Models · Library, pick one and paste your own API key. Then send tasks from Slack, Feishu or WeCom, and Claude Code works on your Mac. No Claude or ChatGPT subscription, and no Claude sign-in.
+- In the SintBot console, under Models · Library, pick one and paste your own API key. Then send tasks from Slack or Feishu, and Claude Code works on your Mac. No Claude or ChatGPT subscription, and no Claude sign-in.
 - For any other Anthropic-compatible service, choose Custom and enter the endpoint, key and model yourself.
 - You pay the model provider on its own terms. SintBot is free and open source, with no SintBot account.
 
@@ -1266,7 +1077,7 @@ Sources: [DeepSeek models and pricing](https://api-docs.deepseek.com/quick_start
 ### From scratch
 
 1. Download the SintBot desktop app and open it; it starts the setup page on your Mac. If Claude Code is missing, setup installs it in the background, and falls back to a mainland mirror when the official npm registry is unreachable.
-2. Name the project and connect your chat: Slack with your own app, or Feishu and WeCom by scanning a QR code. See the [install guide](https://sintbot.com/guide/install/). With no model set up yet the conversation is still created, marked “waiting for a model”.
+2. Name the project and connect your chat: Slack with your own app, or Feishu by scanning a QR code. See the [install guide](https://sintbot.com/guide/install/). With no model set up yet the conversation is still created, marked “waiting for a model”.
 3. Open Models · Library in the console, click Add model, choose DeepSeek, Zhipu GLM, Kimi or MiniMax, paste the API key and click Verify key. Save once it shows “Works ✓”. The first model you add becomes the default, and conversations waiting for a model start using it.
 4. Under Groups · Projects, pick the model and thinking depth for the conversation, or send `/model` in the group at any time (a change made during a task applies from the next task).
 5. Start with a read-only task, for example “Read the README and say in three sentences what this project does.” Once the reply looks right, give it real changes.
@@ -1975,14 +1786,14 @@ To update, open Settings → Software updates in the console. This page is gener
 
 # 中文
 
-> SintBot 是跑在你本地电脑上的免费开源 AI 助理：在飞书、企业微信或 Slack 里交代一句，本机的 Claude Code / Codex 就开工。一个人用或进项目群都行，模型可选 GPT、Claude、GLM、DeepSeek、MiniMax、Kimi，项目文件与共享记忆留在本机。
+> SintBot 是跑在你本地电脑上的免费开源 AI 助理：在飞书或 Slack 里交代一句，本机的 Claude Code / Codex 就开工。一个人用或进项目群都行，模型可选 GPT、Claude、GLM、DeepSeek、MiniMax、Kimi，项目文件与共享记忆留在本机。
 
 ## 要点
 
 - 费用：免费开源，没有付费版，不用注册 SintBot 账号。费用只来自你自己选的模型套餐或 API Key。
 - 许可：PolyForm Shield 1.0.0（https://polyformproject.org/licenses/shield/1.0.0）。
 - 运行环境：macOS 12 及以上的 Mac（M 芯片或 Intel 芯片）；Windows 10（1809 及以上）和 Windows 11 的 x64 电脑可用预览版（下载安装程序，或在 PowerShell 里一行命令安装；没有桌面 App）；需要一个 Claude 或 ChatGPT 账号，或一个模型 API Key，Claude Code 和 Codex 由接入页自动安装。
-- 聊天平台：飞书群、企业微信的群和单聊、Slack 的频道和私聊；也可以不接聊天平台，在 App 里本机对话。
+- 聊天平台：飞书群、Slack 的频道和私聊；也可以不接聊天平台，在 App 里本机对话。
 - 模型：通过 Claude Code 用 Claude，通过 Codex 用 GPT；GLM、MiniMax、DeepSeek、Kimi 等通过兼容端点和自己的 API Key 接入。
 - 安装（推荐，桌面版 0.2.1）：下载 https://github.com/sint908/sintbot-desktop/releases/latest/download/SintBot_0.2.1_aarch64.dmg （Intel 芯片：https://github.com/sint908/sintbot-desktop/releases/latest/download/SintBot_0.2.1_x64.dmg），把 SintBot 拖进「应用程序」后打开。App 自带 SintBot 服务和 Node.js。
 - 安装（终端，需要 Node.js 22 及以上）：`curl -fsSL https://sintbot.com/install.sh | bash`，后续步骤见 https://sintbot.com/zh/guide/install/#terminal
@@ -2001,7 +1812,7 @@ To update, open Settings → Software updates in the console. This page is gener
 
 ### 可以接入哪些聊天平台？
 
-SintBot 可接入飞书群、企业微信的群和单聊、Slack 的频道和私聊。每个群绑定自己的项目，任务进度和结果回到原来的对话里。
+SintBot 可接入飞书群、Slack 的频道和私聊。每个群绑定自己的项目，任务进度和结果回到原来的对话里。
 
 ### 多个项目如何管理？
 
@@ -2079,7 +1890,7 @@ macOS · 自带 Node.js · Codex / Claude Code · 飞书可选
 
 ##### 这台 Mac 要经代理上网？
 
-服务 1.5.2 起，系统语言是中文的 Mac 上，飞书、企业微信、Slack 和本机对话的接入步骤里都有「网络代理」一行，预填终端或系统正在用的代理，可以改，也可以清空。它保存为整个服务的网络代理，模型工具也走它。
+服务 1.5.2 起，系统语言是中文的 Mac 上，飞书、Slack 和本机对话的接入步骤里都有「网络代理」一行，预填终端或系统正在用的代理，可以改，也可以清空。它保存为整个服务的网络代理，模型工具也走它。
 
 已经装好的安装：在控制台「设置 → 通用设置」里填代理，重启后生效。这台 Mac 开着系统代理而服务没用上时，概览页会提示，点「使用并重启」即可。没有代理时，每个任务可能先空等一两分钟才开始。
 
@@ -2142,70 +1953,6 @@ SintBot 会继续创建应用、检查权限、建立项目群并保存配置。
 
 在控制台「设置 → 飞书」检查连接状态，在「群 · 项目」检查目标群、目录和模型。再核对机器人是否已加入群、应用是否发布、消息权限与事件订阅是否完整。需要提及机器人的群，发任务时先 @ 它。
 
-### 把项目接进企业微信
-
-在 Mac 上选项目，用手机企业微信扫码创建机器人，再给它发一句话。SintBot 通过长连接接收任务，不需要公网回调地址，也不需要建群。
-
-1. **01**选项目
-2. **02**扫码建机器人
-3. **03**发一句话
-4. **04**发任务
-
-**扫码前，准备这两样**
-
-一个 Claude 或 ChatGPT 账号，或一个模型 API Key（Codex、Claude Code 由接入页自动安装，接入后在控制台「模型 · 库」登录或添加）；手机已安装企业微信，并加入或创建了一个企业。创建企业免费，无需认证；只有你一个人的企业也能用。
-
-#### 01 在 Mac 上选好项目
-
-首次打开 SintBot 会显示接入页。填写项目名称，在「聊天平台」里选「企业微信」，点击「扫码创建机器人」。默认新建项目文件夹，也可以展开「使用已有项目目录」选择已有项目。
-
-#### 02 用手机企业微信扫码
-
-保持 Mac 的接入页打开，用手机企业微信的「扫一扫」扫描你自己页面上的二维码。
-
-1. 检查手机上当前选择的企业。
-2. 按提示确认创建机器人，默认名为「<你的名字>的机器人」。
-3. Bot ID 和 Secret 自动保存在这台 Mac，不用复制，也不要发到聊天里。
-
-这里的图片展示界面状态，二维码仅用于图解。实际接入请扫描自己 Mac 上新生成的二维码；二维码过期后页面会自动换一张。
-
-#### 03 给机器人发一句话
-
-页面显示「等待你的消息…」后，10 分钟内在企业微信里给机器人发任意一句话：单聊直接发，或者把它拉进群并 @它。在企业微信顶部搜索机器人名字，或进「工作台 → 智能机器人」就能找到它。
-
-收到消息后，SintBot 把这个会话绑定到项目，机器人回复「已连接项目 …」，接入页随后进入控制台。
-
-#### 04 发第一条任务
-
-在同一个会话里先发一条只读请求：
-
-发给企业微信机器人（群里先 @它）
-
-读取这个项目 README.md 的第一行，只回复这一行。不要修改任何文件。
-
-收到回复后，与 Mac 上项目文件的第一行核对。任务完成时机器人回复结果，执行过程中不显示进度。接着按[企业微信使用说明](https://sintbot.com/zh/guide/usage/#wecom-workflow)开始工作。
-
-##### 已经在用飞书或本机对话，怎么加上企业微信？
-
-在控制台「设置」里展开企业微信卡片（平台卡片默认收起），选择项目目录和执行器，点击「扫码创建机器人」，之后同样给机器人发一句话。现有飞书、本机对话和项目都保留。
-
-接入后，卡片收起时也显示状态点、机器人名称和已绑定的会话数；展开卡片再展开「高级」，可以查看 Bot ID、刷新连接状态。
-
-##### 已有机器人？手动填写 Bot ID 和 Secret
-
-在接入页展开「已有机器人？手动填写 Bot ID 和 Secret」，或在控制台企业微信卡片展开「高级」，填写已有机器人的 Bot ID 和 Secret，之后同样给机器人发一句话完成接入。手动创建有两个入口，都选择 API 模式并「使用长连接」：
-
-- 企业微信电脑端：「工作台 → 智能机器人 → 创建机器人 → 手动创建」。
-- 管理后台 work.weixin.qq.com：「安全与管理 → 管理工具 → 智能机器人」。
-
-##### 想再绑一个项目？
-
-在企业微信建群，把机器人加进群并 @它一次，再到控制台「群 · 项目 → 添加群项目」选择这个群，指定项目目录和执行器。同一个机器人可以服务多个项目，但只由一台 SintBot 连接。
-
-##### 发了消息没有回复？
-
-在控制台「设置 → 企业微信」查看连接状态。显示「连接中断」时点「刷新连接状态」，检查网络，并确认这个机器人没有被另一台 SintBot 或其他工具占用：每个机器人同时只能保持一条连接。群里要 @机器人，「@所有人」不会触发。接入时超过 10 分钟没发消息，在接入页点「重试」重新开始。
-
 ### 把项目接入 Slack
 
 在 Mac 上选好项目，用已经填好的链接创建你自己的 Slack 应用，粘贴两枚令牌，再给机器人发一句话。SintBot 通过 Socket Mode 连接，不需要公网地址，免费工作区也能用。
@@ -2249,7 +1996,7 @@ SintBot 把这个会话绑定到项目，机器人回复「已连接项目 …�
 
 把回复和 Mac 上文件的第一行对照。任务进行中，线程或私聊里有一条进度消息，写着用了多久、正在做什么；答案送达后进度消息撤掉，答案末尾有一行灰色小字，写耗时、用量和型号。要停止任务，发 `!stop`（频道里要 @机器人）。接着看[在 Slack 里工作](https://sintbot.com/zh/guide/usage/#slack-workflow)。
 
-##### 已经在用飞书、企业微信或本机对话？添加 Slack
+##### 已经在用飞书或本机对话？添加 Slack
 
 在控制台「设置」里展开 Slack 卡片（平台卡片默认收起），选项目目录和执行器，按同样的三步操作，再给机器人发一句话。现有连接、本机对话和项目都保留。
 
@@ -2285,7 +2032,7 @@ SintBot 也能在 Windows 上运行：Windows 10 1809 及以上或 Windows 11，
 
 #### 03 在浏览器里接入
 
-大约一分钟后，浏览器会打开本机接入页 `http://127.0.0.1:4600`。之后和 macOS 一样，按上面的[飞书](https://sintbot.com/zh/guide/install/#feishu)、[企业微信](https://sintbot.com/zh/guide/install/#wecom)或 [Slack](https://sintbot.com/zh/guide/install/#slack) 接入图解操作。
+大约一分钟后，浏览器会打开本机接入页 `http://127.0.0.1:4600`。之后和 macOS 一样，按上面的[飞书](https://sintbot.com/zh/guide/install/#feishu)或 [Slack](https://sintbot.com/zh/guide/install/#slack) 接入图解操作。
 
 安装程序自带 Node.js，放在 SintBot 自己的文件夹里，不动电脑上已有的 Node.js 和 PATH。它把最新版 SintBot 装到 `%USERPROFILE%\.local\share\sintbot`，注册一个后台服务：现在就启动 SintBot，以后每次登录 Windows 也自动启动，不弹窗口；并在开始菜单加一项「SintBot」，用来打开控制台。缺的 Codex、Claude Code 和 macOS 上一样自动安装；建议再装 [Git for Windows](https://git-scm.com/download/win)，Claude Code 的 Bash 工具要用它。
 
@@ -2357,12 +2104,12 @@ PowerShell
 
 ### 准备项目所在的 Mac
 
-以下终端步骤对应 **SintBot 1.5.12**，需要 macOS 和 Node.js 22 及以上；缺的 Codex、Claude Code 由接入页自动安装，之后在控制台「模型 · 库」登录其中一个账号，或添加 API Key。可以先使用本机对话，也可连接共 1–32 个项目对话：中国区飞书群、企业微信单聊或群、Slack 私信或频道；桌面 App 已自带 Node.js。
+以下终端步骤对应 **SintBot 1.5.12**，需要 macOS 和 Node.js 22 及以上；缺的 Codex、Claude Code 由接入页自动安装，之后在控制台「模型 · 库」登录其中一个账号，或添加 API Key。可以先使用本机对话，也可连接共 1–32 个项目对话：中国区飞书群、Slack 私信或频道；桌面 App 已自带 Node.js。
 
 - 可以先用自动创建的项目目录，也可以选择这台 Mac 上已有的项目。
 - Node.js 版本为 22 或以上。
 - 有 Claude 或 ChatGPT 账号，或一个模型 API Key；Codex、Claude Code 没装时不用手动安装。
-- 接 Slack 需要能在工作区安装应用（自己新建的免费工作区也行）；接飞书需要手机飞书的企业或团队身份；接企业微信用手机企业微信扫码。
+- 接 Slack 需要能在工作区安装应用（自己新建的免费工作区也行）；接飞书需要手机飞书的企业或团队身份。
 
 ##### 如何检查环境？
 
@@ -2519,7 +2266,7 @@ SINTBOT="$HOME/.local/share/sintbot/bin/sintbot"
 
 [阅读使用说明](https://sintbot.com/zh/guide/usage/)
 
-平台接入专题：[Slack](https://sintbot.com/zh/guide/slack/) · [飞书](https://sintbot.com/zh/guide/feishu/) · [企业微信](https://sintbot.com/zh/guide/wecom/)
+平台接入专题：[Slack](https://sintbot.com/zh/guide/slack/) · [飞书](https://sintbot.com/zh/guide/feishu/)
 
 
 Source: https://sintbot.com/zh/guide/usage/
@@ -2538,9 +2285,9 @@ APP
 
 ### 桌面 App 的日常入口
 
-打开 SintBot 后，在「对话」里直接发任务；「群 · 项目」选择工作目录、型号和思考深度；「模型 · 库」管理账号与 API Key；「设置 → 通用设置」切换界面语言，「设置」也能查看飞书、企业微信、Slack 连接和软件更新。「群 · 项目」点「添加群项目」，「模型 · 库」点「添加模型」即可新增。先用只读任务核对项目，再按需要调整执行权限。
+打开 SintBot 后，在「对话」里直接发任务；「群 · 项目」选择工作目录、型号和思考深度；「模型 · 库」管理账号与 API Key；「设置 → 通用设置」切换界面语言，「设置」也能查看飞书、Slack 连接和软件更新。「群 · 项目」点「添加群项目」，「模型 · 库」点「添加模型」即可新增。先用只读任务核对项目，再按需要调整执行权限。
 
-本机对话无需 Slack、飞书或企业微信账号。Slack 使用应用令牌连接，飞书和企业微信可扫码接入；各平台与本机对话采用相同的模型和项目设置方式。
+本机对话无需 Slack 或飞书账号。Slack 使用应用令牌连接，飞书可扫码接入；各平台与本机对话采用相同的模型和项目设置方式。
 
 ### 在飞书群里开始工作
 
@@ -2567,15 +2314,6 @@ APP
 `/stop` 停止当前任务并取消排队；空闲时用 `/new` 开新对话。
 
 关掉桌面窗口后机器人仍在运行。要继续从飞书派活，让 Mac 保持开机、联网，并确保 SintBot 服务正在运行。
-
-### 在企业微信里开始工作
-
-先按[企业微信接入图解](https://sintbot.com/zh/guide/install/#wecom)完成扫码和第一句话。单聊里直接发任务，不用 @；群里每次任务或群命令都需要 @机器人，「@所有人」不会触发机器人。先发送一个小任务确认项目，再发送多步任务。任务完成时机器人回复结果，执行过程中不显示进度。
-
-- 文件和图片在单聊里可以直接发。群里机器人只收到文字和图文混排消息：图片要和文字一起发；文件请先放进项目目录，或改在单聊发。
-- 可要求助手把项目内文件和图片发回当前会话，大小以企业微信限制为准。
-- 用 /status 看状态、/stop 停止任务；撤回消息不等于停止。
-- 目前不提供群历史查询、消息编辑、撤回或表情回应。发送结果不明时不要自动重复发送。
 
 ### 在 Slack 里开始工作
 
@@ -2640,7 +2378,7 @@ APP
 
 ### 在原对话里核对交付
 
-最终答复回到发起任务的会话。飞书回复卡会显示过程；Slack 会在任务线程里发一条进度消息，列出做完的步骤；企业微信目前不显示实时文字进度。交付形式取决于执行器工具和聊天平台；在 Slack 里机器人可以把结果文件和图片发到线程里。
+最终答复回到发起任务的会话。飞书回复卡会显示过程；Slack 会在任务线程里发一条进度消息，列出做完的步骤。交付形式取决于执行器工具和聊天平台；在 Slack 里机器人可以把结果文件和图片发到线程里。
 
 1. **先看结果说明**核对改了什么、如何检查，以及哪些地方还需要你作决定。
 2. **再看实际产物**打开文件或预览。代码任务还可以检查项目里的改动，并运行适合这次修改的验证。
@@ -2753,7 +2491,7 @@ Claude Code 群在执行器自报支持压缩时，可在两轮之间整理当�
 
 #### 定时任务
 
-在控制台点群卡片，设置面板里有「定时任务」一节。到点可以把任务交给助手、只发一句提醒，或在项目目录里运行一条命令，一次性或周期执行都行。每次到点至多执行一次，服务没运行时错过的不补。企业微信会话暂不支持定时任务。
+在控制台点群卡片，设置面板里有「定时任务」一节。到点可以把任务交给助手、只发一句提醒，或在项目目录里运行一条命令，一次性或周期执行都行。每次到点至多执行一次，服务没运行时错过的不补。
 
 #### 模型服务
 
@@ -2777,7 +2515,7 @@ App 与后台服务分别更新。安装 App 更新不会替换已经运行的�
 
 [查看安装指南](https://sintbot.com/zh/guide/install/)
 
-平台接入专题：[Slack](https://sintbot.com/zh/guide/slack/) · [飞书](https://sintbot.com/zh/guide/feishu/) · [企业微信](https://sintbot.com/zh/guide/wecom/)
+平台接入专题：[Slack](https://sintbot.com/zh/guide/slack/) · [飞书](https://sintbot.com/zh/guide/feishu/)
 
 
 Source: https://sintbot.com/zh/guide/slack/
@@ -2837,7 +2575,7 @@ SintBot 把这个会话绑定到项目，机器人回复「已连接项目 …�
 
 把回复和 Mac 上文件的第一行对照。任务进行中，线程或私聊里有一条进度消息，写着用了多久、正在做什么；答案送达后进度消息撤掉，答案末尾有一行灰色小字，写耗时、用量和型号。要停止任务，发 `!stop`（频道里要 @机器人）。接着看[在 Slack 里工作](https://sintbot.com/zh/guide/usage/#slack-workflow)。
 
-##### 已经在用飞书、企业微信或本机对话？添加 Slack
+##### 已经在用飞书或本机对话？添加 Slack
 
 在控制台「设置」里展开 Slack 卡片（平台卡片默认收起），选项目目录和执行器，按同样的三步操作，再给机器人发一句话。现有连接、本机对话和项目都保留。
 
@@ -2885,7 +2623,7 @@ SintBot 把这个会话绑定到项目，机器人回复「已连接项目 …�
 
 ### 其他接入方式
 
-[飞书](https://sintbot.com/zh/guide/feishu/) · [企业微信](https://sintbot.com/zh/guide/wecom/)
+[飞书](https://sintbot.com/zh/guide/feishu/)
 
 [完整安装指南 →](https://sintbot.com/zh/guide/install/)
 
@@ -2993,122 +2731,7 @@ SintBot 会继续创建应用、检查权限、建立项目群并保存配置。
 
 ### 其他接入方式
 
-[Slack](https://sintbot.com/zh/guide/slack/) · [企业微信](https://sintbot.com/zh/guide/wecom/)
-
-[完整安装指南 →](https://sintbot.com/zh/guide/install/)
-
-[和云端方案有什么不同 →](https://sintbot.com/zh/guide/claude-code-codex-chat/)
-
-
-Source: https://sintbot.com/zh/guide/wecom/
-
-## 在企业微信里使用本机 AI 助理
-
-扫码创建企业微信机器人，用单聊或群内首条 @ 消息绑定项目。SintBot 在自己的 Mac 上调用 Claude Code 或 Codex，任务结果返回当前会话。
-
-macOS · Claude Code / Codex · 更新于 2026-11-22
-
-### 开始之前
-
-准备一台保持唤醒的 Mac，以及一个 Claude 或 ChatGPT 账号或一个模型 API Key。Claude Code、Codex 没装的话，接入页会自动装好；桌面 App 自带 Node.js。完整下载和首次启动步骤见[安装指南](https://sintbot.com/zh/guide/install/#desktop)。
-
-WECOM · 企业微信接入
-
-### 把项目接进企业微信
-
-在 Mac 上选项目，用手机企业微信扫码创建机器人，再给它发一句话。SintBot 通过长连接接收任务，不需要公网回调地址，也不需要建群。
-
-1. **01**选项目
-2. **02**扫码建机器人
-3. **03**发一句话
-4. **04**发任务
-
-**扫码前，准备这两样**
-
-一个 Claude 或 ChatGPT 账号，或一个模型 API Key（Codex、Claude Code 由接入页自动安装，接入后在控制台「模型 · 库」登录或添加）；手机已安装企业微信，并加入或创建了一个企业。创建企业免费，无需认证；只有你一个人的企业也能用。
-
-#### 01 在 Mac 上选好项目
-
-首次打开 SintBot 会显示接入页。填写项目名称，在「聊天平台」里选「企业微信」，点击「扫码创建机器人」。默认新建项目文件夹，也可以展开「使用已有项目目录」选择已有项目。
-
-#### 02 用手机企业微信扫码
-
-保持 Mac 的接入页打开，用手机企业微信的「扫一扫」扫描你自己页面上的二维码。
-
-1. 检查手机上当前选择的企业。
-2. 按提示确认创建机器人，默认名为「<你的名字>的机器人」。
-3. Bot ID 和 Secret 自动保存在这台 Mac，不用复制，也不要发到聊天里。
-
-这里的图片展示界面状态，二维码仅用于图解。实际接入请扫描自己 Mac 上新生成的二维码；二维码过期后页面会自动换一张。
-
-#### 03 给机器人发一句话
-
-页面显示「等待你的消息…」后，10 分钟内在企业微信里给机器人发任意一句话：单聊直接发，或者把它拉进群并 @它。在企业微信顶部搜索机器人名字，或进「工作台 → 智能机器人」就能找到它。
-
-收到消息后，SintBot 把这个会话绑定到项目，机器人回复「已连接项目 …」，接入页随后进入控制台。
-
-#### 04 发第一条任务
-
-在同一个会话里先发一条只读请求：
-
-发给企业微信机器人（群里先 @它）
-
-读取这个项目 README.md 的第一行，只回复这一行。不要修改任何文件。
-
-收到回复后，与 Mac 上项目文件的第一行核对。任务完成时机器人回复结果，执行过程中不显示进度。接着按[企业微信使用说明](https://sintbot.com/zh/guide/usage/#wecom-workflow)开始工作。
-
-##### 已经在用飞书或本机对话，怎么加上企业微信？
-
-在控制台「设置」里展开企业微信卡片（平台卡片默认收起），选择项目目录和执行器，点击「扫码创建机器人」，之后同样给机器人发一句话。现有飞书、本机对话和项目都保留。
-
-接入后，卡片收起时也显示状态点、机器人名称和已绑定的会话数；展开卡片再展开「高级」，可以查看 Bot ID、刷新连接状态。
-
-##### 已有机器人？手动填写 Bot ID 和 Secret
-
-在接入页展开「已有机器人？手动填写 Bot ID 和 Secret」，或在控制台企业微信卡片展开「高级」，填写已有机器人的 Bot ID 和 Secret，之后同样给机器人发一句话完成接入。手动创建有两个入口，都选择 API 模式并「使用长连接」：
-
-- 企业微信电脑端：「工作台 → 智能机器人 → 创建机器人 → 手动创建」。
-- 管理后台 work.weixin.qq.com：「安全与管理 → 管理工具 → 智能机器人」。
-
-##### 想再绑一个项目？
-
-在企业微信建群，把机器人加进群并 @它一次，再到控制台「群 · 项目 → 添加群项目」选择这个群，指定项目目录和执行器。同一个机器人可以服务多个项目，但只由一台 SintBot 连接。
-
-##### 发了消息没有回复？
-
-在控制台「设置 → 企业微信」查看连接状态。显示「连接中断」时点「刷新连接状态」，检查网络，并确认这个机器人没有被另一台 SintBot 或其他工具占用：每个机器人同时只能保持一条连接。群里要 @机器人，「@所有人」不会触发。接入时超过 10 分钟没发消息，在接入页点「重试」重新开始。
-
-### 验证第一条真实任务
-
-完成绑定后，再发一条独立任务：
-
-> 读取项目 README 的第一行，只回复这一行。
-
-把回复与本机文件核对，确认平台、项目目录和执行器都连通。接着可要求“查看 Git 状态并总结，不修改文件”，再尝试一次明确、可回退的小修改。
-
-#### 如何确认成功
-
-先在绑定目录准备一个不含敏感信息的 README.md，第一行写一句自己选的话。要求助手只读取这一行、原样回复，不修改文件；文件不存在时明确报错。等待任务结束，再与本机文件逐字核对。
-
-#### 失败时检查什么
-
-- 没有回复：检查 SintBot 是否运行、平台是否连接、会话是否绑定。
-- 文件不存在或内容不符：核对项目目录与文件名。
-- 模型或登录错误：在控制台「模型 · 库」检查账号登录或 API Key 与额度，再重试。
-
-先到的确认和进度更新不是结果，要等任务完成的回复。求助时只分享失败阶段与错误类别，不分享密钥、完整日志或项目内容。
-
-### 日常使用与当前范围
-
-先在单聊完成第一条任务，再按需绑定项目群。群任务通过 @ 机器人发起；同一机器人只能保留一条长连接，不要让两台 Mac 共用它。保持 Mac 唤醒并运行 SintBot。
-
-扫码不会预设机器人名称；按企业微信允许的方式自行修改。与飞书相比，消息显示和媒体能力有平台差异，完整范围以安装指南和当前版本为准。
-
-[查看完整使用说明 →](https://sintbot.com/zh/guide/usage/)
-
-### 其他接入方式
-
-[Slack](https://sintbot.com/zh/guide/slack/) · [飞书](https://sintbot.com/zh/guide/feishu/)
+[Slack](https://sintbot.com/zh/guide/slack/)
 
 [完整安装指南 →](https://sintbot.com/zh/guide/install/)
 
@@ -3119,13 +2742,13 @@ Source: https://sintbot.com/zh/guide/claude-code-codex-chat/
 
 ## 在群里派活，本机的 Claude Code、Codex 来做
 
-在飞书群、企业微信或 Slack 里发任务，SintBot 在你自己的 Mac 上调用 Claude Code 或 Codex，在这个群绑定的项目目录里工作，进度和结果回到群里。项目不用放到 GitHub，Mac 也不需要公网 IP。
+在飞书群或 Slack 里发任务，SintBot 在你自己的 Mac 上调用 Claude Code 或 Codex，在这个群绑定的项目目录里工作，进度和结果回到群里。项目不用放到 GitHub，Mac 也不需要公网 IP。
 
 macOS · Claude Code / Codex · 更新于 2026-12-02
 
 ### 简短回答
 
-- 在飞书群、企业微信或 Slack 里发消息，SintBot 在你的 Mac 上常驻、用长连接收消息，交给本机的 Claude Code 或 Codex 执行。飞书扫码后会自动建好应用和项目群。
+- 在飞书群或 Slack 里发消息，SintBot 在你的 Mac 上常驻、用长连接收消息，交给本机的 Claude Code 或 Codex 执行。飞书扫码后会自动建好应用和项目群。
 - 一个群绑定 Mac 上的一个项目目录，每个群单独选执行器和型号。
 - 模型可以用 Claude、GPT，也可以用 DeepSeek、GLM、Kimi、MiniMax 等，在控制台填自己的 API Key。
 - 免费开源，没有 SintBot 账号；费用只来自你选的模型套餐或 API Key。
@@ -3138,16 +2761,16 @@ Slack 里的 Claude 和 ChatGPT 是官方接入，工作都在云端。按 2026 
 | --- | --- | --- |
 | 在哪执行 | Claude Code 云端会话（claude.ai/code）或 Codex Cloud 任务 | 你自己的 Mac |
 | 项目文件 | GitHub 仓库，或工作区共享的云端环境 | Mac 上任意目录，不用放到 GitHub |
-| 在哪派活 | Slack 频道 | 飞书群，企业微信群聊和单聊，Slack 频道和私聊 |
+| 在哪派活 | Slack 频道 | 飞书群，Slack 频道和私聊 |
 | 模型 | Claude，或 Codex 里的 OpenAI 模型 | Claude、GPT，以及经兼容接口使用的国产模型 |
 
-Claude Code 另有 channels（研究预览），可以把 Telegram、Discord、iMessage 的消息转给你电脑上开着的 Claude Code 会话，不包括飞书、企业微信和 Slack。
+Claude Code 另有 channels（研究预览），可以把 Telegram、Discord、iMessage 的消息转给你电脑上开着的 Claude Code 会话，不包括飞书和 Slack。
 
 来源：[Claude in Slack](https://code.claude.com/docs/en/slack) · [Claude Code channels](https://code.claude.com/docs/en/channels) · [ChatGPT in Slack](https://learn.chatgpt.com/docs/third-party/slack)。这些产品会更新，以各自页面为准。
 
 ### 工作方式
 
-1. SintBot 在 Mac 后台运行，主动连到飞书、企业微信或 Slack（Socket Mode），不需要公网 IP，也不用开端口。
+1. SintBot 在 Mac 后台运行，主动连到飞书或 Slack（Socket Mode），不需要公网 IP，也不用开端口。
 2. 绑定群里的一条消息就是一个任务。Claude Code 或 Codex 在这个群的项目目录里工作，用你为它设好的型号、工具和权限。
 3. 进度和结果回到同一个群。任务进行中可以继续补充，也可以查状态或停止。
 
@@ -3157,12 +2780,11 @@ Claude Code 另有 channels（研究预览），可以把 Telegram、Discord、i
 
 - 一台 M 芯片或 Intel 芯片的 Mac，macOS 12 及以上，保持唤醒。Windows 10 / 11 的 x64 电脑也可以（预览）。
 - 一个 Claude 或 ChatGPT 账号，或一个模型 API Key（国产模型官方 Key，或兼容 Anthropic 接口的服务）。Claude Code、Codex 没装的话，接入页会自动装好；桌面 App 自带 Node.js。
-- 飞书：手机登录飞书中国版，用企业或团队身份扫码。企业微信：手机扫码创建机器人。Slack：能在工作区里创建应用。
+- 飞书：手机登录飞书中国版，用企业或团队身份扫码。Slack：能在工作区里创建应用。
 
 ### 接入方式
 
 - [飞书](https://sintbot.com/zh/guide/feishu/)：手机飞书扫码确认，SintBot 自动建应用和项目群。
-- [企业微信](https://sintbot.com/zh/guide/wecom/)：手机企业微信扫码创建机器人，再给它发一条消息。
 - [Slack](https://sintbot.com/zh/guide/slack/)：从预填好的链接创建自己的 Slack 应用，粘贴两个令牌，再给机器人发一条消息。
 - 还没有聊天平台账号：先在 App 里用本机对话，见[安装指南](https://sintbot.com/zh/guide/install/#desktop)。
 
@@ -3170,7 +2792,7 @@ Claude Code 另有 channels（研究预览），可以把 Telegram、Discord、i
 
 - 支持 macOS，Windows 为预览。任务在这台电脑上执行，要保持唤醒。
 - 能在绑定群里给机器人发消息的人，都能让编码助手在这个项目目录里干活。新接入的群默认完全访问；多人群建议在控制台「群 · 项目」改成只读或白名单。
-- 飞书只支持中国版，需要企业或团队身份。企业微信群里要 @机器人。
+- 飞书只支持中国版，需要企业或团队身份。
 
 ### 常见问题
 
@@ -3188,7 +2810,7 @@ Claude Code 另有 channels（研究预览），可以把 Telegram、Discord、i
 
 ##### 一台 Mac 能管几个项目？
 
-每个群一个项目目录，飞书、企业微信、Slack 合计最多 32 个项目会话。
+每个群一个项目目录，飞书、Slack 合计最多 32 个项目会话。
 
 ##### 收费吗？
 
@@ -3205,14 +2827,14 @@ Source: https://sintbot.com/zh/guide/claude-code-api-key/
 
 ## 没有 Claude 订阅，也能在群里让 Claude Code 改代码
 
-Claude Code 背后的模型可以换成兼容 Anthropic 接口的服务。SintBot 在控制台预设好了 DeepSeek、智谱 GLM、Kimi 和 MiniMax：粘贴自己的 API Key、验证一次，就能在飞书群、企业微信或 Slack 里派活，Claude Code 在你的 Mac 上改代码。
+Claude Code 背后的模型可以换成兼容 Anthropic 接口的服务。SintBot 在控制台预设好了 DeepSeek、智谱 GLM、Kimi 和 MiniMax：粘贴自己的 API Key、验证一次，就能在飞书群或 Slack 里派活，Claude Code 在你的 Mac 上改代码。
 
 macOS · Claude Code · 更新于 2026-12-02
 
 ### 简短回答
 
 - 能。Claude Code 是编码执行器，模型请求发到哪里，由接口地址和 Key 决定。DeepSeek、智谱 GLM、Kimi、MiniMax 都提供兼容 Anthropic 的接口。
-- 在 SintBot 控制台「模型 · 库」选一家、粘贴自己的 API Key，就能在飞书群、企业微信或 Slack 里派活，Claude Code 在你的 Mac 上改代码。不需要 Claude 或 ChatGPT 订阅，也不用登录 Claude 账号。
+- 在 SintBot 控制台「模型 · 库」选一家、粘贴自己的 API Key，就能在飞书群或 Slack 里派活，Claude Code 在你的 Mac 上改代码。不需要 Claude 或 ChatGPT 订阅，也不用登录 Claude 账号。
 - 其他兼容 Anthropic 接口的服务，选「自定义」，自己填地址、Key 和型号。
 - 模型费用由你选的服务按它的方式收取；SintBot 免费开源，没有 SintBot 账号。
 
@@ -3232,7 +2854,7 @@ macOS · Claude Code · 更新于 2026-12-02
 ### 从零开始
 
 1. 下载桌面版 SintBot，打开后进入本机接入页。没装 Claude Code 的话，接入页会在后台装好；npm 官方源连不上时，自动改用国内镜像。
-2. 在接入页填项目名，用手机飞书扫码确认，SintBot 会建好应用和项目群。还没配模型时群也照样建好，状态是「等模型」。接企业微信、Slack 或先用本机对话，见[安装指南](https://sintbot.com/zh/guide/install/)。
+2. 在接入页填项目名，用手机飞书扫码确认，SintBot 会建好应用和项目群。还没配模型时群也照样建好，状态是「等模型」。接 Slack 或先用本机对话，见[安装指南](https://sintbot.com/zh/guide/install/)。
 3. 打开控制台「模型 · 库」，点「添加模型」，选 DeepSeek、智谱 GLM、Kimi 或 MiniMax，粘贴 API Key，点「验证 Key」。看到「可用 ✓」再保存。添加的第一个模型自动成为默认，等模型的群就能用了。
 4. 到「群 · 项目」给这个群选型号和思考深度，也可以随时在群里发 `/model`（任务进行中改的下个任务起生效）。
 5. 先在群里发一个只读任务，例如「读一下 README，用三句话说明这个项目做什么」。回复正常，再派改代码的活。

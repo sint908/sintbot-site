@@ -5,7 +5,7 @@ import { readFileSync, writeFileSync, realpathSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import path from 'node:path';
 const root = new URL('../', import.meta.url);
-const files = ['guide/install/index.html', 'guide/usage/index.html', 'zh/guide/install/index.html', 'zh/guide/usage/index.html', ...['slack', 'feishu', 'wecom', 'claude-code-codex-chat', 'claude-code-api-key'].flatMap(p => [`guide/${p}/index.html`, `zh/guide/${p}/index.html`]), 'changelog/index.html', 'zh/changelog/index.html'];
+const files = ['guide/install/index.html', 'guide/usage/index.html', 'zh/guide/install/index.html', 'zh/guide/usage/index.html', ...['slack', 'feishu', 'claude-code-codex-chat', 'claude-code-api-key'].flatMap(p => [`guide/${p}/index.html`, `zh/guide/${p}/index.html`]), 'changelog/index.html', 'zh/changelog/index.html'];
 const escape = s => s.replaceAll('&', '&amp;').replaceAll('"', '&quot;').replaceAll('<', '&lt;');
 const decode = s => s.replaceAll('&amp;', '&').replaceAll('&quot;', '"').replaceAll('&lt;', '<');
 

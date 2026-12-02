@@ -30,7 +30,6 @@
   "features.1.p": {"en": "Work from your existing group chats through outbound long connections. Share files and images, and see task progress and results in the conversation.", "zh": "通过长连接接入现有群聊，免公网 IP。在对话里发图、传文件，查看任务进度与结果。"},
   "features.1.feishu": {"en": "Feishu", "zh": "飞书"},
   "features.1.slack": {"en": "Slack", "zh": "Slack"},
-  "features.1.wecom": {"en": "WeCom", "zh": "企业微信"},
   "features.2.h": {"en": "Design, annotate and preview", "zh": "生图、标注、原型预览"},
   "features.2.p": {"en": "Work from your project’s visual style, generate or edit images, revise from Feishu whiteboard annotations and share interactive prototypes with the team.", "zh": "沿用项目现有风格，生成或修改图片；在飞书画板上标注、按评论迭代，保留设计版本，并把交互原型分享给团队预览。"},
   "features.3.h": {"en": "One console for your projects", "zh": "一个控制台管理所有群"},
@@ -51,16 +50,16 @@
   "flow.ui.checked": {"en": "Mobile layout checked", "zh": "手机布局已核对"},
   "flow.ui.saved": {"en": "Project notes updated", "zh": "项目记录已更新"},
   "meta.title": {
-    "en": "SintBot | Slack, Feishu & WeCom × Claude Code / Codex",
-    "zh": "SintBot｜飞书、企业微信、Slack × Claude Code / Codex"
+    "en": "SintBot | Slack & Feishu × Claude Code / Codex",
+    "zh": "SintBot｜飞书、Slack × Claude Code / Codex"
   },
   "meta.description": {
-    "en": "SintBot is a free, open-source personal AI agent on your own computer. Message it in Slack, Feishu or WeCom and it works with Claude Code or Codex, alone or in a team channel.",
-    "zh": "SintBot 是跑在你本地电脑上的免费开源 AI 助理：在飞书、企业微信或 Slack 里交代一句，本机的 Claude Code / Codex 就开工。一个人用或进项目群都行，模型可选 GPT、Claude、GLM、DeepSeek、MiniMax、Kimi，项目文件与共享记忆留在本机。"
+    "en": "SintBot is a free, open-source personal AI agent on your own computer. Message it in Slack or Feishu and it works with Claude Code or Codex, alone or in a team channel.",
+    "zh": "SintBot 是跑在你本地电脑上的免费开源 AI 助理：在飞书或 Slack 里交代一句，本机的 Claude Code / Codex 就开工。一个人用或进项目群都行，模型可选 GPT、Claude、GLM、DeepSeek、MiniMax、Kimi，项目文件与共享记忆留在本机。"
   },
   "meta.ogAlt": {
     "en": "SintBot — project groups, Claude Code and Codex, local project files",
-    "zh": "SintBot｜飞书、企业微信、Slack × Claude Code / Codex，项目记忆延续"
+    "zh": "SintBot｜飞书、Slack × Claude Code / Codex，项目记忆延续"
   },
   "nav.platforms": {
     "en": "How it works",
@@ -83,8 +82,8 @@
     "zh": "<span class=\"zh-title-line hero__lead\">把你的</span><span class=\"zh-title-line hero__main\"><span class=\"zh-latin\">Agents</span><svg class=\"hero__spark\" aria-hidden=\"true\"><use href=\"#i-spark\"/></svg></span><span class=\"zh-title-line hero__tail\">接进项目群</span>"
   },
   "hero.lede": {
-    "en": "A free, open-source personal AI agent on your own computer. Message it in Slack, Feishu or WeCom and it puts Claude Code or Codex to work: your assistant when you are on your own, the team's teammate in a channel or project group. Choose GPT, Claude, GLM, DeepSeek, MiniMax or Kimi. Your files and project memory stay on your machine.",
-    "zh": "跑在你本地电脑上的免费开源 AI 助理。在飞书、企业微信或 Slack 里交代一句，它就让 Claude Code 或 Codex 开工：一个人用是助理，进了项目群是团队的同事。GPT、Claude、GLM、DeepSeek、MiniMax、Kimi，按任务选择。项目文件与写下的记忆，留在自己的机器上。"
+    "en": "A free, open-source personal AI agent on your own computer. Message it in Slack or Feishu and it puts Claude Code or Codex to work: your assistant when you are on your own, the team's teammate in a channel or project group. Choose GPT, Claude, GLM, DeepSeek, MiniMax or Kimi. Your files and project memory stay on your machine.",
+    "zh": "跑在你本地电脑上的免费开源 AI 助理。在飞书或 Slack 里交代一句，它就让 Claude Code 或 Codex 开工：一个人用是助理，进了项目群是团队的同事。GPT、Claude、GLM、DeepSeek、MiniMax、Kimi，按任务选择。项目文件与写下的记忆，留在自己的机器上。"
   },
   "hero.cta.primary": {
     "en": "See how it works",
@@ -117,7 +116,7 @@
     "en": "Your next project<br><em>in the group chat</em>",
     "zh": "<span class=\"zh-title-line\">把下一个项目</span><span class=\"zh-title-line\"><em>接进群里</em></span>"
   },
-  "plugin.lede": {"en": "Sign in to Claude Code or Codex on your computer, then open SintBot and choose a project folder. Send your first task locally or from Slack, Feishu or WeCom.", "zh": "先在自己的电脑上登录 Claude Code 或 Codex，再打开 SintBot，选择项目文件夹。你可以在本机发出第一条任务，也可以接入飞书、Slack 或企业微信。"},
+  "plugin.lede": {"en": "Sign in to Claude Code or Codex on your computer, then open SintBot and choose a project folder. Send your first task locally or from Slack or Feishu.", "zh": "先在自己的电脑上登录 Claude Code 或 Codex，再打开 SintBot，选择项目文件夹。你可以在本机发出第一条任务，也可以接入飞书或 Slack。"},
   "plugin.meta.free": {
     "en": "Free & open source",
     "zh": "免费开源"
@@ -207,8 +206,8 @@
     "zh": "可以接入哪些聊天平台？"
   },
   "faq.2.a": {
-    "en": "SintBot connects to Slack channels and direct messages, Feishu groups and WeCom chats. Each conversation binds to a project, with progress and results returned in the conversation.",
-    "zh": "SintBot 可接入飞书群、企业微信的群和单聊、Slack 的频道和私聊。每个群绑定自己的项目，任务进度和结果回到原来的对话里。"
+    "en": "SintBot connects to Slack channels and direct messages, and Feishu groups. Each conversation binds to a project, with progress and results returned in the conversation.",
+    "zh": "SintBot 可接入飞书群、Slack 的频道和私聊。每个群绑定自己的项目，任务进度和结果回到原来的对话里。"
   },
   "faq.3.q": {
     "en": "How do teams manage projects?",

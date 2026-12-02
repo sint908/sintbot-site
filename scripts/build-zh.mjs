@@ -198,7 +198,7 @@ function facts(lang) {
 - 费用：免费开源，没有付费版，不用注册 SintBot 账号。费用只来自你自己选的模型套餐或 API Key。
 - 许可：PolyForm Shield 1.0.0（https://polyformproject.org/licenses/shield/1.0.0）。
 - 运行环境：macOS 12 及以上的 Mac（M 芯片或 Intel 芯片）；Windows 10（1809 及以上）和 Windows 11 的 x64 电脑可用预览版（下载安装程序，或在 PowerShell 里一行命令安装；没有桌面 App）；需要一个 Claude 或 ChatGPT 账号，或一个模型 API Key，Claude Code 和 Codex 由接入页自动安装。
-- 聊天平台：飞书群、企业微信的群和单聊、Slack 的频道和私聊；也可以不接聊天平台，在 App 里本机对话。
+- 聊天平台：飞书群、Slack 的频道和私聊；也可以不接聊天平台，在 App 里本机对话。
 - 模型：通过 Claude Code 用 Claude，通过 Codex 用 GPT；GLM、MiniMax、DeepSeek、Kimi 等通过兼容端点和自己的 API Key 接入。
 - 安装（推荐，桌面版 ${DESKTOP}）：下载 ${DMG} （Intel 芯片：${DMG.replace('_aarch64.dmg', '_x64.dmg')}），把 SintBot 拖进「应用程序」后打开。App 自带 SintBot 服务和 Node.js。
 - 安装（终端，需要 Node.js 22 及以上）：\`curl -fsSL ${SITE}/install.sh | bash\`，后续步骤见 ${SITE}/zh/guide/install/#terminal
@@ -213,7 +213,7 @@ function facts(lang) {
 - Cost: free and open source, with no paid tier and no SintBot account. The only costs are the model plans or API keys you choose.
 - License: PolyForm Shield 1.0.0 (https://polyformproject.org/licenses/shield/1.0.0).
 - Runs on: Macs with Apple silicon or Intel, macOS 12 or later; in preview on x64 PCs with Windows 10 version 1809 or later or Windows 11 (an installer, or one PowerShell command; no desktop app); needs a Claude or ChatGPT account or a model API key, and setup installs Claude Code and Codex.
-- Chat platforms: Slack channels and direct messages, Feishu groups, WeCom groups and direct chats; or a local conversation in the app with no chat account.
+- Chat platforms: Slack channels and direct messages, and Feishu groups; or a local conversation in the app with no chat account.
 - Models: Claude through Claude Code, GPT through Codex; GLM, MiniMax, DeepSeek, Kimi and other services through compatible endpoints and your own API keys.
 - Install (recommended, desktop app ${DESKTOP}): download ${DMG} (Intel: ${DMG.replace('_aarch64.dmg', '_x64.dmg')}), move SintBot to Applications and open it. The app includes the SintBot service and Node.js.
 - Install (terminal, needs Node.js 22+): \`curl -fsSL ${SITE}/install.sh | bash\`, then follow ${SITE}/guide/install/#terminal
@@ -240,16 +240,16 @@ ${facts("en")}
 
 - [SintBot (English)](${SITE}/): product workflow, chat platforms, Claude Code and Codex, model choices, visual collaboration and project management
 - [SintBot（中文）](${SITE}/zh/): 同一页面的中文版
-- [Installation guide](${SITE}/guide/install/): desktop app download, connecting Slack, Feishu or WeCom, the terminal alternative and the first task
+- [Installation guide](${SITE}/guide/install/): desktop app download, connecting Slack or Feishu, the terminal alternative and the first task
 - [Usage guide](${SITE}/guide/usage/): task briefs, model selection, project notes and daily workflows
-- Platform walkthroughs: [Slack](${SITE}/guide/slack/), [Feishu](${SITE}/guide/feishu/), [WeCom](${SITE}/guide/wecom/)
+- Platform walkthroughs: [Slack](${SITE}/guide/slack/), [Feishu](${SITE}/guide/feishu/)
 - [Run Claude Code or Codex from chat on your own Mac](${SITE}/guide/claude-code-codex-chat/): how SintBot differs from cloud Slack integrations, what you need, limits and safety
 - [Use Claude Code with a DeepSeek, GLM, Kimi or MiniMax API key, from chat](${SITE}/guide/claude-code-api-key/): no subscription needed; presets, setup from scratch, verification failures, limits
 - [Changelog](${SITE}/changelog/): what changed in each release, generated from the release notes at the version's tag
-- [安装指南](${SITE}/zh/guide/install/): 桌面版下载，连接 Slack、飞书、企业微信，终端安装与第一条任务
+- [安装指南](${SITE}/zh/guide/install/): 桌面版下载，连接 Slack、飞书，终端安装与第一条任务
 - [使用说明](${SITE}/zh/guide/usage/): 派活、模型、记忆与协作
-- 平台专题：[Slack](${SITE}/zh/guide/slack/)、[飞书](${SITE}/zh/guide/feishu/)、[企业微信](${SITE}/zh/guide/wecom/)
-- [在飞书、企业微信或 Slack 里用本机的 Claude Code、Codex](${SITE}/zh/guide/claude-code-codex-chat/): 与云端方案的区别、准备事项、边界与安全
+- 平台专题：[Slack](${SITE}/zh/guide/slack/)、[飞书](${SITE}/zh/guide/feishu/)
+- [在飞书或 Slack 里用本机的 Claude Code、Codex](${SITE}/zh/guide/claude-code-codex-chat/): 与云端方案的区别、准备事项、边界与安全
 - [用国产模型 API Key 跑 Claude Code，在群里改代码](${SITE}/zh/guide/claude-code-api-key/): 不需要 Claude 订阅；四家预设、从零开始、验证失败的原因、边界
 - [更新记录](${SITE}/zh/changelog/): 每个版本改了什么，由该版标签里的更新说明生成
 - [Full documentation](${SITE}/llms-full.txt): these facts, the FAQ and all guide pages as Markdown, in English and Chinese
@@ -281,7 +281,7 @@ const GUIDES = [
   ["guide/usage/index.html", `${SITE}/guide/usage/`],
   ["zh/guide/install/index.html", `${SITE}/zh/guide/install/`],
   ["zh/guide/usage/index.html", `${SITE}/zh/guide/usage/`],
-  ...["slack", "feishu", "wecom", "claude-code-codex-chat", "claude-code-api-key"].flatMap(p => [[`guide/${p}/index.html`, `${SITE}/guide/${p}/`], [`zh/guide/${p}/index.html`, `${SITE}/zh/guide/${p}/`]]),
+  ...["slack", "feishu", "claude-code-codex-chat", "claude-code-api-key"].flatMap(p => [[`guide/${p}/index.html`, `${SITE}/guide/${p}/`], [`zh/guide/${p}/index.html`, `${SITE}/zh/guide/${p}/`]]),
 ];
 // Generated by scripts/changelog.mjs; listed last in each language.
 const CHANGELOGS = [["changelog/index.html", `${SITE}/changelog/`], ["zh/changelog/index.html", `${SITE}/zh/changelog/`]];
