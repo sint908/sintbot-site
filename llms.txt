@@ -15,7 +15,7 @@ Generated from https://sintbot.com/ by scripts/build-zh.mjs — the same facts a
 - Install (terminal, needs Node.js 22+): `curl -fsSL https://sintbot.com/install.sh | bash`, then follow https://sintbot.com/guide/install/#terminal
 - Install (Windows preview, installer): download https://github.com/sintlab/sintbot/releases/download/setup-win-1/SintBot-Setup-x64.exe and double-click it. The installer is not code-signed: when Windows says it protected your PC, choose More info, then Run anyway. It includes Node.js, needs no administrator rights, runs in the background and opens local setup, see https://sintbot.com/guide/install/#windows
 - Install (Windows preview, PowerShell, fetches Node.js 22 itself when there is none): `irm https://sintbot.com/install.ps1 | iex`; it runs in the background and opens local setup, see https://sintbot.com/guide/install/#windows-terminal
-- Current versions: service 1.5.12 (npm package `sintbot`), desktop app 0.2.1.
+- Current versions: service 1.5.13 (npm package `sintbot`), desktop app 0.2.1.
 - Updates: from the console, Settings → Software updates.
 - Data: projects, notes and settings are ordinary files on your own computer; chat platforms and model services need a network connection.
 - Author and publisher: SintLab.
@@ -39,7 +39,7 @@ Generated from https://sintbot.com/ by scripts/build-zh.mjs — the same facts a
 - [Full documentation](https://sintbot.com/llms-full.txt): these facts, the FAQ and all guide pages as Markdown, in English and Chinese
 - [SintBot on GitHub](https://github.com/sintlab/sintbot): code and documentation for SintBot
 - [SintBot for macOS on GitHub](https://github.com/sint908/sintbot-desktop): the desktop app; releases carry the signed and notarized disk image
-- [sintbot on npm](https://www.npmjs.com/package/sintbot): exact version 1.5.12; use the isolated installer and versioned guide on the website
+- [sintbot on npm](https://www.npmjs.com/package/sintbot): exact version 1.5.13; use the isolated installer and versioned guide on the website
 - [SintLab](https://sintlab.com/): the author and publisher of SintBot
 - [Terms of Service](https://sintbot.com/terms.html): licensing and acceptable use
 - [Privacy Policy](https://sintbot.com/privacy.html): what the site and the software do and do not send
@@ -93,7 +93,7 @@ Yes. SintBot is free and open source, with no paid tier and no SintBot account t
 - 安装（终端，需要 Node.js 22 及以上）：`curl -fsSL https://sintbot.com/install.sh | bash`，后续步骤见 https://sintbot.com/zh/guide/install/#terminal
 - 安装（Windows 预览，安装程序）：下载 https://github.com/sintlab/sintbot/releases/download/setup-win-1/SintBot-Setup-x64.exe 后双击运行。安装程序没有代码签名，Windows 提示时点「更多信息」→「仍要运行」。自带 Node.js，不需要管理员权限，装好后在后台运行并打开本机接入页，说明见 https://sintbot.com/zh/guide/install/#windows
 - 安装（Windows 预览，PowerShell，没有 Node.js 22 时自己取一份）：`irm https://sintbot.com/install.ps1 | iex`，装好后在后台运行并打开本机接入页，说明见 https://sintbot.com/zh/guide/install/#windows-terminal
-- 当前版本：服务 1.5.12（npm 包 `sintbot`），桌面版 0.2.1。
+- 当前版本：服务 1.5.13（npm 包 `sintbot`），桌面版 0.2.1。
 - 更新：在控制台「设置 → 软件更新」里完成。
 - 数据：项目、笔记和设置是你自己电脑上的普通文件；聊天平台和模型服务需要联网。
 - 作者和发布方：SintLab。

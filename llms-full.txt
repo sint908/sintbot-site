@@ -15,7 +15,7 @@ Generated from https://sintbot.com/ and its guide pages by scripts/build-zh.mjs,
 - Install (terminal, needs Node.js 22+): `curl -fsSL https://sintbot.com/install.sh | bash`, then follow https://sintbot.com/guide/install/#terminal
 - Install (Windows preview, installer): download https://github.com/sintlab/sintbot/releases/download/setup-win-1/SintBot-Setup-x64.exe and double-click it. The installer is not code-signed: when Windows says it protected your PC, choose More info, then Run anyway. It includes Node.js, needs no administrator rights, runs in the background and opens local setup, see https://sintbot.com/guide/install/#windows
 - Install (Windows preview, PowerShell, fetches Node.js 22 itself when there is none): `irm https://sintbot.com/install.ps1 | iex`; it runs in the background and opens local setup, see https://sintbot.com/guide/install/#windows-terminal
-- Current versions: service 1.5.12 (npm package `sintbot`), desktop app 0.2.1.
+- Current versions: service 1.5.13 (npm package `sintbot`), desktop app 0.2.1.
 - Updates: from the console, Settings → Software updates.
 - Data: projects, notes and settings are ordinary files on your own computer; chat platforms and model services need a network connection.
 - Author and publisher: SintLab.
@@ -159,9 +159,9 @@ Read the first line of this project’s README.md and reply with only that line.
 
 Check the reply against the first line of the file on your Mac. While the task runs, a progress message in the thread or direct message shows how long it has run and what it is doing; when the answer arrives the progress message goes away, and the answer ends with a grey line giving the time taken, usage and model. To stop a task, send `!stop` (@mention the bot in a channel). Then continue with [working in Slack](https://sintbot.com/guide/usage/#slack-workflow).
 
-##### Already using Feishu or local chat? Add Slack
+##### Started with a local conversation? Add Slack
 
-Open Settings in the console and expand the Slack card (platform cards start collapsed), choose the project folder and executor, then follow the same three steps and send the bot one message. Your existing connections, local chat and projects are kept.
+Open Settings in the console and expand the Slack card (platform cards start collapsed), choose the project folder and executor, then follow the same three steps and send the bot one message. Your local conversations and projects are kept.
 
 Once connected, the card shows a status dot, the workspace and the number of bound conversations even when collapsed. Expand it, then Advanced, to refresh the connection status or open the app’s settings in Slack.
 
@@ -324,7 +324,7 @@ PowerShell
 
 ### Prepare your project Mac
 
-The terminal steps below are for **SintBot 1.5.12** on macOS with Node.js 22 or later; setup installs a missing Codex or Claude Code, and you then sign in to one of them or add an API key under Models in the console. Start with local conversations, or connect 1–32 project conversations: Slack direct messages or channels, with Feishu China groups also supported. The desktop App includes Node.js.
+The terminal steps below are for **SintBot 1.5.13** on macOS with Node.js 22 or later; setup installs a missing Codex or Claude Code, and you then sign in to one of them or add an API key under Models in the console. Start with local conversations, or connect 1–32 project conversations: Slack direct messages or channels, with Feishu China groups also supported. The desktop App includes Node.js.
 
 - You can start with the automatically created project folder or choose an existing project on this Mac.
 - Node.js is version 22 or later.
@@ -359,7 +359,7 @@ curl -fsSL https://sintbot.com/install.sh | bash
 
 **Installation complete**
 
-When you see `Installed and verified SintBot 1.5.12`, installation is complete. Continue with the project and chat platform setup.
+When you see `Installed and verified SintBot 1.5.13`, installation is complete. Continue with the project and chat platform setup.
 
 ##### Optional: preview the installation plan
 
@@ -614,7 +614,7 @@ Make the active navigation item easier to see, using the existing accent color.
 Send an updated screenshot after checking the same two widths.
 ```
 
-**While a task is running in 1.5.12**
+**While a task is running in 1.5.13**
 
 Send additional instructions directly in the project group. Busy follow-ups are on by default for Claude Code and Codex; they queue when disabled or unavailable. “Joined” means the model has read the message, and long-running tools can delay that step.
 
@@ -719,7 +719,7 @@ Click a group’s card in the console; Scheduled tasks is a section of its setti
 
 Project files stay on the machine; chat messages and model requests use the configured external services. Account terms and usage limits apply.
 
-##### Starting and stopping the 1.5.12 foreground installation
+##### Starting and stopping the 1.5.13 foreground installation
 
 Keep the terminal running while you use the connected group. Press Ctrl-C and wait for shutdown to finish. For a normal restart, use the same start command from the installation guide; do not rerun initialization.
 
@@ -797,9 +797,9 @@ Read the first line of this project’s README.md and reply with only that line.
 
 Check the reply against the first line of the file on your Mac. While the task runs, a progress message in the thread or direct message shows how long it has run and what it is doing; when the answer arrives the progress message goes away, and the answer ends with a grey line giving the time taken, usage and model. To stop a task, send `!stop` (@mention the bot in a channel). Then continue with [working in Slack](https://sintbot.com/guide/usage/#slack-workflow).
 
-##### Already using Feishu or local chat? Add Slack
+##### Started with a local conversation? Add Slack
 
-Open Settings in the console and expand the Slack card (platform cards start collapsed), choose the project folder and executor, then follow the same three steps and send the bot one message. Your existing connections, local chat and projects are kept.
+Open Settings in the console and expand the Slack card (platform cards start collapsed), choose the project folder and executor, then follow the same three steps and send the bot one message. Your local conversations and projects are kept.
 
 Once connected, the card shows a status dot, the workspace and the number of bound conversations even when collapsed. Expand it, then Advanced, to refresh the connection status or open the app’s settings in Slack.
 
@@ -1147,9 +1147,17 @@ CHANGELOG
 
 ## What changed in each release
 
-Every SintBot release from 1.4.1 to 1.5.12, newest first, with the notes published for that version.
+Every SintBot release from 1.4.1 to 1.5.13, newest first, with the notes published for that version.
 
-[Latest release: 1.5.12](https://sintbot.com/changelog/#v1.5.12)
+[Latest release: 1.5.13](https://sintbot.com/changelog/#v1.5.13)
+
+2026-12-02
+
+### 1.5.13 · A tidier setup page and Settings
+
+- **A tidier setup page**: First-time setup offers Slack, Feishu and a local conversation.
+
+- **Settings shows the platform you connected**: Console Settings lists a card only for each chat platform that is connected; with none connected it lists Slack and Feishu. Administrators and console sign-in appears only together with the Feishu card.
 
 2026-12-02
 
@@ -1175,7 +1183,7 @@ Every SintBot release from 1.4.1 to 1.5.12, newest first, with the notes publish
 
 ### 1.5.10 · Windows preview; Slack shows a task the way Feishu does
 
-- **Windows (preview)**: Runs on Windows 10 version 1809 or later and Windows 11 (x64) with Node.js 22. One PowerShell command installs it without administrator rights, keeps it running in the background, starts it when you sign in and opens setup in the browser: scan with Feishu, or connect WeCom or Slack, as on macOS. SintBot installs Codex and Claude Code itself. The desktop app is still macOS only.
+- **Windows (preview)**: Runs on Windows 10 version 1809 or later and Windows 11 (x64) with Node.js 22. One PowerShell command installs it without administrator rights, keeps it running in the background, starts it when you sign in and opens setup in the browser: scan with Feishu, or connect Slack, as on macOS. SintBot installs Codex and Claude Code itself. The desktop app is still macOS only.
 
 - **Slack shows a task the way Feishu does**: No more reactions on your message. While a task runs, one progress message where the answer will appear lists the finished steps, with a grey line below saying how long it has run and what it is doing; it is removed when the answer arrives or the task is stopped, and the answer ends with a grey line with time, usage and model. A follow-up that joins a running task is noted under the answer. The Slack app no longer needs the reactions:write scope.
 
@@ -1279,7 +1287,7 @@ Every SintBot release from 1.4.1 to 1.5.12, newest first, with the notes publish
 
 ### 1.5.2 · A network proxy at setup; per-group plugin check marks for Claude Code
 
-- **A network proxy at setup**: On a Mac set to Chinese, the setup pages for Feishu, WeCom, Slack and local chat have a Network proxy line, prefilled with the proxy your terminal or the system is using. You can change it or clear it. Without a proxy, each Codex turn could wait a minute or two before it started.
+- **A network proxy at setup**: On a Mac set to Chinese, the setup pages for Feishu, Slack and local chat have a Network proxy line, prefilled with the proxy your terminal or the system is using. You can change it or clear it. Without a proxy, each Codex turn could wait a minute or two before it started.
 
 - **Add the proxy to an existing installation**: When this Mac has a system proxy that SintBot is not using, the overview says so; click "Use it and restart". The proxy under General settings can now be saved directly and takes effect after a restart. A service running in the background can be restarted from the console, once every task has finished.
 
@@ -1445,7 +1453,7 @@ Every SintBot release from 1.4.1 to 1.5.12, newest first, with the notes publish
 
 - **Sealing a held group is no longer blocked by its own task**: When you seal a held group from Needs attention in the console, that group's own stuck turn no longer counts as another group's task, so the seal goes ahead; it still waits while other groups are running or have messages queued. Before, a group stuck after its usage limit was reached could be refused because other groups still had tasks, and had to be sealed from the command line with the service stopped.
 
-- **A tidier console**: On the settings page, the Feishu, WeCom and Slack cards fold to one row by default (icon, name, status dot and a short summary); open one for the details, and its dot turns red when the connection fails. The interface language moves from the sidebar to a new Interface card at the top of the settings page. Version history is no longer kept in the console: Release notes → at the bottom of the Software updates card, the version badge next to the brand and the upgrade announcement in groups all link to that version's section of the release notes on the website. Chinese text left on the English interface is now in English.
+- **A tidier console**: On the settings page, the platform cards fold to one row by default (icon, name, status dot and a short summary); open one for the details, and its dot turns red when the connection fails. The interface language moves from the sidebar to a new Interface card at the top of the settings page. Version history is no longer kept in the console: Release notes → at the bottom of the Software updates card, the version badge next to the brand and the upgrade announcement in groups all link to that version's section of the release notes on the website. Chinese text left on the English interface is now in English.
 
 - **Models chosen per group; adding a model starts with the key**: Model cards that use an API key now work like subscription cards: each group picks its model on its card under Groups · Projects or with /model, and once the card has a key, the list shows the models the provider offers right now; a group that has not chosen runs the model stored on the card. Add model asks for the API key right after the preset, and Verify key runs a short trial on the spot and says why it failed (for example the key was refused, or the endpoint does not speak the Anthropic format); the endpoint, small model, default thinking depth and the rest move under Advanced. A custom endpoint still takes its endpoint and model on the card, shared by its groups.
 
@@ -1453,13 +1461,13 @@ Every SintBot release from 1.4.1 to 1.5.12, newest first, with the notes publish
 
 - **Check and upgrade Claude Code**: The Claude subscription model card shows the version of the Claude Code program on this Mac and, when a newer one exists, upgrades it after you confirm: a copy installed with npm is reinstalled with npm, one from the native installer uses its own updater, and any other install is left for a manual upgrade. It will not upgrade while a group is running or queuing a Claude Code task, and every attempt is recorded in the audit log; groups that use Claude Code run the new version from their next turn.
 
-- **The installer points to Slack first**: After the one-line install, the closing message links to connecting your project in Slack first, then notes that Feishu and WeCom are supported too, with their links.
+- **The installer points to Slack first**: After the one-line install, the closing message links to connecting your project in Slack first, then notes that Feishu is supported too, with its link.
 
 2026-11-19
 
 ### 1.4.29 · Scheduled tasks, and a clean exit on crashes
 
-- **Scheduled tasks**: Create, edit, pause and delete them on a conversation's console card under More settings → Scheduled tasks. There are three kinds: Model (at the time, a line marked [Scheduled] is posted and then handled like an ordinary message), Message (posts the text only) and Script (runs a command in the project folder without the model, and posts one line if it fails or times out). The time can be a cron expression, an alias such as @daily, a shorthand such as 每天 09:00, or one date and time; each task can have its own time zone. Each due time fires at most once; runs missed while the service was down, or reached more than two minutes late, are not made up; failed runs and runs with an unknown result are not retried. In this release tasks are created and changed only in the console, and WeCom conversations do not have them yet.
+- **Scheduled tasks**: Create, edit, pause and delete them on a conversation's console card under More settings → Scheduled tasks. There are three kinds: Model (at the time, a line marked [Scheduled] is posted and then handled like an ordinary message), Message (posts the text only) and Script (runs a command in the project folder without the model, and posts one line if it fails or times out). The time can be a cron expression, an alias such as @daily, a shorthand such as 每天 09:00, or one date and time; each task can have its own time zone. Each due time fires at most once; runs missed while the service was down, or reached more than two minutes late, are not made up; failed runs and runs with an unknown result are not retried. In this release tasks are created and changed only in the console.
 
 - **A clean exit on crashes**: When the service hits an error nothing caught, it logs the time and stack trace, stops scheduled tasks and running executors, releases its lock and removes temporary files, then exits with code 1 so the system starts it again; the cleanup waits at most 20 seconds. Before, it exited on the spot and Codex or Claude Code child processes could keep running in the background. The interrupted turn is still treated as having an unknown result after the restart.
 
@@ -1471,9 +1479,9 @@ Every SintBot release from 1.4.1 to 1.5.12, newest first, with the notes publish
 
 ### 1.4.28 · Slack speaks English, stopping inside a thread, a full queue no longer holds the group
 
-- **A full queue asks you to resend instead of holding the group**: When two messages are already waiting, a new one is not handled: the bot asks you to send it again after the current task, and the running task is not affected. Before, in Feishu, WeCom and direct messages this interrupted the current task and held the whole group. A message that arrives while the current task is wrapping up is also answered with a request to resend.
+- **A full queue asks you to resend instead of holding the group**: When two messages are already waiting, a new one is not handled: the bot asks you to send it again after the current task, and the running task is not affected. Before, in Feishu and direct messages this interrupted the current task and held the whole group. A message that arrives while the current task is wrapping up is also answered with a request to resend.
 
-- **Slack speaks English by default**: In Slack, the bot's notices, command replies, status and errors are in English, and the model is asked to answer in English (it still follows a member who writes in another language). Slack conversations that are already connected switch to English after the upgrade; for Chinese, change it on the conversation's console card under More settings → Notice language. Feishu, WeCom and local conversations are unchanged.
+- **Slack speaks English by default**: In Slack, the bot's notices, command replies, status and errors are in English, and the model is asked to answer in English (it still follows a member who writes in another language). Slack conversations that are already connected switch to English after the upgrade; for Chinese, change it on the conversation's console card under More settings → Notice language. Feishu and local conversations are unchanged.
 
 - **Threads in a Slack channel are handled separately**: A new @mention in the channel while a task is running no longer joins that task: it waits its turn, runs on its own and is answered in its own thread. Only a reply in the running task's thread is added to it. Replying !stop in a thread stops only that thread's task and the queue carries on; a new @bot !stop in the channel, or /sint stop, still stops the current task and clears the queue.
 
@@ -1481,7 +1489,7 @@ Every SintBot release from 1.4.1 to 1.5.12, newest first, with the notes publish
 
 - **Slack setup: proxy, Agent option and hints**: The Slack step of the setup page fills in a terminal proxy it detects (http only); it is saved as the network proxy of the whole service, so other platforms and the local model tools use it too. Declaring the app as a Slack Agent is optional and off by default. When the bot is not in a channel, it says to /invite it first; when another machine is connected to the same Slack app, the console warns about it.
 
-- **Wording for direct messages and one-to-one chats**: Help, status and notices name the kind of conversation: "this direct message" or "this channel" in Slack. In WeCom a one-to-one chat is no longer called a group, and its project note no longer tells you to mention the bot in a group.
+- **Wording for direct messages and one-to-one chats**: Help, status and notices name the kind of conversation: "this direct message" or "this channel" in Slack.
 
 - **Console fixes**: After a failed Codex upgrade the button comes back and the reason stays (local paths are masked); when a model card points to a Codex program other than the one on the PATH, the console asks for a manual upgrade instead. The number of tasks that run at once is checked against 1–32, and changing it while the service runs explains that the configuration file must be edited and the service restarted.
 
@@ -1529,23 +1537,15 @@ Every SintBot release from 1.4.1 to 1.5.12, newest first, with the notes publish
 
 2026-11-14
 
-### 1.4.23 · Smoother WeCom settings
+### 1.4.23 · Tidier settings
 
-- **WeCom card in Settings**: The WeCom card now sits below Feishu and matches its layout: connection status, bot name and bound projects up front, with the Bot ID, connection refresh and manual entry under Advanced.
-
-- **Choose the project folder**: When adding WeCom you can browse, pick or create the project folder. A missing folder or credential is flagged at once, and the form is locked while a scan runs.
-
-- **Consistent setup wording**: With WeCom selected, the setup steps, finished message and local-chat note describe scanning to create the bot and sending one message to bind the project.
+- **Settings and setup tidied**: Platform cards match the Feishu card's layout. When adding a platform you can browse, pick or create the project folder. Setup steps and the finished message use consistent wording.
 
 2026-11-14
 
-### 1.4.22 · Connect WeCom by scanning
+### 1.4.22 · Setup improvements
 
-- **Scan to create the WeCom bot**: Choose WeCom during setup, or add it from console Settings, and scan with WeCom on your phone. The bot is created and its credentials are saved on this Mac. You can still enter an existing Bot ID and Secret.
-
-- **Start from any message**: Message the bot directly, or @mention it in a group, to bind the project. A personal organization with only you in it works through direct chat. Existing Feishu projects are kept.
-
-- **Tasks and files in WeCom**: Use Codex or Claude Code, stop tasks, and have the assistant send project files and images back. The reply arrives when a task finishes; unknown send results are not retried automatically.
+- **Setup improvements**: Improved first-time setup and adding a connection from the console. Existing Feishu projects are kept.
 
 2026-11-13
 
@@ -1781,7 +1781,7 @@ Every SintBot release from 1.4.1 to 1.5.12, newest first, with the notes publish
 
 - **Incident seal command**: Restart first; for a group that is still paused, stop the service and run sintbot incident seal --group <group ID>. The old records are kept unchanged, the group reopens with new records, and messages left unfinished before the seal are not processed again.
 
-To update, open Settings → Software updates in the console. This page is generated from [CHANGELOG.en.json](https://github.com/sintlab/sintbot/blob/v1.5.12/CHANGELOG.en.json) at the v1.5.12 tag of the public repository.
+To update, open Settings → Software updates in the console. This page is generated from [CHANGELOG.en.json](https://github.com/sintlab/sintbot/blob/v1.5.13/CHANGELOG.en.json) at the v1.5.13 tag of the public repository.
 
 
 # 中文
@@ -1799,7 +1799,7 @@ To update, open Settings → Software updates in the console. This page is gener
 - 安装（终端，需要 Node.js 22 及以上）：`curl -fsSL https://sintbot.com/install.sh | bash`，后续步骤见 https://sintbot.com/zh/guide/install/#terminal
 - 安装（Windows 预览，安装程序）：下载 https://github.com/sintlab/sintbot/releases/download/setup-win-1/SintBot-Setup-x64.exe 后双击运行。安装程序没有代码签名，Windows 提示时点「更多信息」→「仍要运行」。自带 Node.js，不需要管理员权限，装好后在后台运行并打开本机接入页，说明见 https://sintbot.com/zh/guide/install/#windows
 - 安装（Windows 预览，PowerShell，没有 Node.js 22 时自己取一份）：`irm https://sintbot.com/install.ps1 | iex`，装好后在后台运行并打开本机接入页，说明见 https://sintbot.com/zh/guide/install/#windows-terminal
-- 当前版本：服务 1.5.12（npm 包 `sintbot`），桌面版 0.2.1。
+- 当前版本：服务 1.5.13（npm 包 `sintbot`），桌面版 0.2.1。
 - 更新：在控制台「设置 → 软件更新」里完成。
 - 数据：项目、笔记和设置是你自己电脑上的普通文件；聊天平台和模型服务需要联网。
 - 作者和发布方：SintLab。
@@ -1996,9 +1996,9 @@ SintBot 把这个会话绑定到项目，机器人回复「已连接项目 …�
 
 把回复和 Mac 上文件的第一行对照。任务进行中，线程或私聊里有一条进度消息，写着用了多久、正在做什么；答案送达后进度消息撤掉，答案末尾有一行灰色小字，写耗时、用量和型号。要停止任务，发 `!stop`（频道里要 @机器人）。接着看[在 Slack 里工作](https://sintbot.com/zh/guide/usage/#slack-workflow)。
 
-##### 已经在用飞书或本机对话？添加 Slack
+##### 先用了本机对话？添加 Slack
 
-在控制台「设置」里展开 Slack 卡片（平台卡片默认收起），选项目目录和执行器，按同样的三步操作，再给机器人发一句话。现有连接、本机对话和项目都保留。
+在控制台「设置」里展开 Slack 卡片（平台卡片默认收起），选项目目录和执行器，按同样的三步操作，再给机器人发一句话。本机对话和项目都保留。
 
 接入后，卡片收起时也显示状态点、工作区和已绑定的会话数。展开卡片再展开「高级」，可以刷新连接状态，或打开 Slack 里的应用设置。
 
@@ -2104,7 +2104,7 @@ PowerShell
 
 ### 准备项目所在的 Mac
 
-以下终端步骤对应 **SintBot 1.5.12**，需要 macOS 和 Node.js 22 及以上；缺的 Codex、Claude Code 由接入页自动安装，之后在控制台「模型 · 库」登录其中一个账号，或添加 API Key。可以先使用本机对话，也可连接共 1–32 个项目对话：中国区飞书群、Slack 私信或频道；桌面 App 已自带 Node.js。
+以下终端步骤对应 **SintBot 1.5.13**，需要 macOS 和 Node.js 22 及以上；缺的 Codex、Claude Code 由接入页自动安装，之后在控制台「模型 · 库」登录其中一个账号，或添加 API Key。可以先使用本机对话，也可连接共 1–32 个项目对话：中国区飞书群、Slack 私信或频道；桌面 App 已自带 Node.js。
 
 - 可以先用自动创建的项目目录，也可以选择这台 Mac 上已有的项目。
 - Node.js 版本为 22 或以上。
@@ -2139,7 +2139,7 @@ curl -fsSL https://sintbot.com/install.sh | bash
 
 **安装完成**
 
-看到 `Installed and verified SintBot 1.5.12` 即表示安装完成。接下来配置飞书和项目。
+看到 `Installed and verified SintBot 1.5.13` 即表示安装完成。接下来配置飞书和项目。
 
 ##### 可选：先预览安装计划
 
@@ -2392,7 +2392,7 @@ APP
 检查同样的两种宽度后，发更新截图。
 ```
 
-**1.5.12 任务进行中如何补充要求**
+**1.5.13 任务进行中如何补充要求**
 
 直接在项目群发送补充。Claude Code 与 Codex 默认开启忙时跟进，关闭或暂不支持时排队。“已加入”表示模型已读取，执行较长的工具步骤时可能需要等待。
 
@@ -2497,7 +2497,7 @@ Claude Code 群在执行器自报支持压缩时，可在两轮之间整理当�
 
 项目文件保存在本机；群消息和模型请求会使用配置的外部服务，并遵循对应账号的条款和用量限制。
 
-##### 1.5.12 前台安装的启动与停止
+##### 1.5.13 前台安装的启动与停止
 
 使用已接入的群时，保持启动终端运行。停止时按 Ctrl-C，等待进程退出。日常重启沿用安装指南里的启动命令，不要重复初始化。
 
@@ -2575,9 +2575,9 @@ SintBot 把这个会话绑定到项目，机器人回复「已连接项目 …�
 
 把回复和 Mac 上文件的第一行对照。任务进行中，线程或私聊里有一条进度消息，写着用了多久、正在做什么；答案送达后进度消息撤掉，答案末尾有一行灰色小字，写耗时、用量和型号。要停止任务，发 `!stop`（频道里要 @机器人）。接着看[在 Slack 里工作](https://sintbot.com/zh/guide/usage/#slack-workflow)。
 
-##### 已经在用飞书或本机对话？添加 Slack
+##### 先用了本机对话？添加 Slack
 
-在控制台「设置」里展开 Slack 卡片（平台卡片默认收起），选项目目录和执行器，按同样的三步操作，再给机器人发一句话。现有连接、本机对话和项目都保留。
+在控制台「设置」里展开 Slack 卡片（平台卡片默认收起），选项目目录和执行器，按同样的三步操作，再给机器人发一句话。本机对话和项目都保留。
 
 接入后，卡片收起时也显示状态点、工作区和已绑定的会话数。展开卡片再展开「高级」，可以刷新连接状态，或打开 Slack 里的应用设置。
 
@@ -2924,9 +2924,17 @@ Source: https://sintbot.com/zh/changelog/
 
 ## 每个版本改了什么
 
-SintBot 从 1.4.1 到 1.5.12 的每个版本，新版在前，内容与该版发布的更新说明一致。
+SintBot 从 1.4.1 到 1.5.13 的每个版本，新版在前，内容与该版发布的更新说明一致。
 
-[最新版本 1.5.12](https://sintbot.com/zh/changelog/#v1.5.12)
+[最新版本 1.5.13](https://sintbot.com/zh/changelog/#v1.5.13)
+
+2026-12-02
+
+### 1.5.13 · 接入页和设置页整理
+
+- **接入页整理**: 首次接入页的聊天平台是飞书、Slack 和本机对话。
+
+- **设置页只显示已接入的平台**: 控制台「设置」里只出已经接入的聊天平台的卡片；还没接任何平台时出飞书和 Slack。「管理员与控制台登录」只和飞书卡一起出现。
 
 2026-12-02
 
@@ -2952,7 +2960,7 @@ SintBot 从 1.4.1 到 1.5.12 的每个版本，新版在前，内容与该版发
 
 ### 1.5.10 · Windows 预览版；Slack 的任务显示和飞书一样
 
-- **Windows（预览）**: 支持 Windows 10 1809 及以上、Windows 11（x64），需要 Node.js 22。在 PowerShell 里运行一行安装命令，不用管理员权限：装好后自动在后台运行、登录时自动启动，并打开浏览器里的接入页，扫码接飞书，或接企业微信、Slack，和 macOS 一样。Codex、Claude Code 由服务自己装好。桌面 App 仍只有 macOS 版。
+- **Windows（预览）**: 支持 Windows 10 1809 及以上、Windows 11（x64），需要 Node.js 22。在 PowerShell 里运行一行安装命令，不用管理员权限：装好后自动在后台运行、登录时自动启动，并打开浏览器里的接入页，扫码接飞书，或接 Slack，和 macOS 一样。Codex、Claude Code 由服务自己装好。桌面 App 仍只有 macOS 版。
 
 - **Slack 的任务显示和飞书统一**: 不再在你的消息上加表情。任务进行中，答案将要出现的地方有一条进度消息，列出做完的步骤，下面一行灰色小字写用了多久、正在做什么；答案送达或任务停止后进度消息撤掉，答案末尾一行灰色小字写耗时、用量和型号；补发的消息并进任务时，答案下面注明加入了谁的补充。Slack 应用不再需要 reactions:write 权限。
 
@@ -3056,7 +3064,7 @@ SintBot 从 1.4.1 到 1.5.12 的每个版本，新版在前，内容与该版发
 
 ### 1.5.2 · 接入时带上网络代理；Claude Code 群的插件可以按群勾选
 
-- **接入时带上网络代理**: 系统语言是中文的 Mac 上，飞书、企业微信、Slack 和本机对话的接入页都多了「网络代理」一行，预填终端或系统正在用的代理，可以改，也可以清空。以前没配代理时，Codex 每一轮可能先空等一两分钟。
+- **接入时带上网络代理**: 系统语言是中文的 Mac 上，飞书、Slack 和本机对话的接入页都多了「网络代理」一行，预填终端或系统正在用的代理，可以改，也可以清空。以前没配代理时，Codex 每一轮可能先空等一两分钟。
 
 - **已经装好的也能补上代理**: 检测到这台 Mac 开着系统代理而 SintBot 没用上时，概览页会提示，点「使用并重启」即可。「通用设置」里的代理现在可以直接保存，重启后生效。后台运行的服务可以在控制台重启，会等所有任务结束。
 
@@ -3222,7 +3230,7 @@ SintBot 从 1.4.1 到 1.5.12 的每个版本，新版在前，内容与该版发
 
 - **封存挂起的群，不再被它自己拦住**: 在控制台「需要你处理」里封存一个挂起的群时，这个群自己卡住的那一轮不再算作「其他群还有任务」，可以直接封存；其他群正在处理或有排队时仍要等它们结束。此前额度用完卡住的群可能因此被拒，只能停服务后用命令行封存。
 
-- **控制台整理**: 设置页的飞书、企业微信、Slack 三张平台卡默认收起成一行（图标、名字、状态点和摘要），点开看详情，连接出错时状态点变红。界面语言从侧栏移到设置页顶部新的「界面」卡。控制台不再内置版本历史：软件更新卡底部的「更新记录 →」、品牌旁的版本号和群里的升级公告，都链到官网更新记录里对应版本那一节。英文界面里残留的中文改成了英文。
+- **控制台整理**: 设置页的平台卡默认收起成一行（图标、名字、状态点和摘要），点开看详情，连接出错时状态点变红。界面语言从侧栏移到设置页顶部新的「界面」卡。控制台不再内置版本历史：软件更新卡底部的「更新记录 →」、品牌旁的版本号和群里的升级公告，都链到官网更新记录里对应版本那一节。英文界面里残留的中文改成了英文。
 
 - **型号按群选，添加模型先填 Key**: 用 API Key 接入的模型卡也和订阅卡一样，在「群 · 项目」的群卡上或用 /model 按群选型号；卡填了 Key 后，下拉里列出这家当前可用的型号，没选过的群用卡上存的型号。「添加模型」改为选好预设后先填 API Key，可点「验证 Key」当场试跑一轮，没通过会说明原因（如 Key 被拒、端点不是 Anthropic 格式）；端点、小模型、默认思考深度等收进「高级」。自定义端点仍在卡上填端点和型号，各群共用。
 
@@ -3230,13 +3238,13 @@ SintBot 从 1.4.1 到 1.5.12 的每个版本，新版在前，内容与该版发
 
 - **Claude Code 版本检测与升级**: 控制台的 Claude 订阅模型卡显示本机 Claude Code 程序的版本，有新版时确认后可一键升级：用 npm 装的用 npm 重装，用官方安装器装的走它自带的更新，其他方式装的提示到机器上手动升级。有群正在用 Claude Code 处理任务或排队时不会升级，每次尝试都记入审计日志；用 Claude Code 的群从下一轮起用新版。
 
-- **安装完成提示改为 Slack 优先**: 一行安装命令装完后，提示先给出在 Slack 里接入项目的指南链接，再说明飞书和企业微信同样支持，并附各自的链接。
+- **安装完成提示改为 Slack 优先**: 一行安装命令装完后，提示先给出在 Slack 里接入项目的指南链接，再说明飞书同样支持，并附链接。
 
 2026-11-19
 
 ### 1.4.29 · 定时任务、崩溃时先收尾再退出
 
-- **定时任务**: 在控制台群卡「更多设置 → 定时任务」里新建、编辑、暂停和删除。任务有三种：交给模型（到点先在会话里发一行「【定时】」消息，随后按一条普通消息处理）、只发一句话、在项目目录里运行一条命令（不经模型，失败或超时时发一行提示）。时间可写 cron、@daily 这类别名、「每天 09:00」或一次性的日期时间，可按任务指定时区。每次到点至多触发一次；服务没在运行或晚了两分钟以上的不补；失败和结果不明的都不重试。这一版任务只能在控制台建和改，企业微信会话暂不支持。
+- **定时任务**: 在控制台群卡「更多设置 → 定时任务」里新建、编辑、暂停和删除。任务有三种：交给模型（到点先在会话里发一行「【定时】」消息，随后按一条普通消息处理）、只发一句话、在项目目录里运行一条命令（不经模型，失败或超时时发一行提示）。时间可写 cron、@daily 这类别名、「每天 09:00」或一次性的日期时间，可按任务指定时区。每次到点至多触发一次；服务没在运行或晚了两分钟以上的不补；失败和结果不明的都不重试。这一版任务只能在控制台建和改。
 
 - **崩溃时先收尾再退出**: 服务遇到没接住的错误时，先在日志里记下时间和调用栈，停掉定时任务和正在运行的执行器、释放锁、清理临时文件，再以退出码 1 退出，由系统重新拉起；收尾最多等 20 秒。此前会当场退出，Codex 或 Claude Code 子进程可能留在后台继续运行。被打断的那一轮在重启后仍按结果不明处理。
 
@@ -3248,9 +3256,9 @@ SintBot 从 1.4.1 到 1.5.12 的每个版本，新版在前，内容与该版发
 
 ### 1.4.28 · Slack 说英文、线程里停止，排满不再挂群
 
-- **排满时提示重发，不再挂起群**: 排队已满（已有 2 条在等）时，再来的消息不处理，机器人提示等当前任务结束后重发，正在运行的任务不受影响。此前在飞书、企业微信和私聊里，这种情况会中断当前任务并挂起整个群。当前任务正在收尾时到达的消息，也改为提示稍后重发。
+- **排满时提示重发，不再挂起群**: 排队已满（已有 2 条在等）时，再来的消息不处理，机器人提示等当前任务结束后重发，正在运行的任务不受影响。此前在飞书和私聊里，这种情况会中断当前任务并挂起整个群。当前任务正在收尾时到达的消息，也改为提示稍后重发。
 
-- **Slack 里默认说英文**: 机器人在 Slack 里的提示、命令回复、状态和报错改为英文，并请模型用英文回答（成员用别的语言提问时仍跟随提问的人）。已接入的 Slack 会话升级后同样变为英文；要中文，在控制台 Slack 群卡「更多设置 → 群内提示语言」里改。飞书、企业微信和本机对话不变。
+- **Slack 里默认说英文**: 机器人在 Slack 里的提示、命令回复、状态和报错改为英文，并请模型用英文回答（成员用别的语言提问时仍跟随提问的人）。已接入的 Slack 会话升级后同样变为英文；要中文，在控制台 Slack 群卡「更多设置 → 群内提示语言」里改。飞书和本机对话不变。
 
 - **Slack 频道里各线程分开处理**: 任务进行中在频道里另起的 @ 不再并进当前任务，而是单独排队、单独处理，答案回到各自的线程；只有同一线程里的补充才会并进正在运行的任务。在线程里回复 !stop 只停这个线程的任务，排队的照常处理；在频道里另起一条 @机器人 !stop 或用 /sint stop，仍停止当前任务并清空排队。
 
@@ -3258,7 +3266,7 @@ SintBot 从 1.4.1 到 1.5.12 的每个版本，新版在前，内容与该版发
 
 - **Slack 接入：代理、Agent 选项与提示**: 接入页的 Slack 步骤会预填检测到的终端代理（只支持 http），它作为整个服务的网络代理保存，其他平台和本机的模型工具也会走它。「声明为 Slack Agent」改为可选，默认不勾。机器人不在频道里时提示先用 /invite 请它进来；同一个 Slack 应用被另一台机器连着时，控制台会提示。
 
-- **私聊、单聊的说法**: Slack 私聊里称「这个私聊」、频道里称「本频道」，企业微信单聊里称「这个单聊」，帮助、状态和提示都按会话类型说；企业微信单聊的项目说明不再写「在群里 @ 机器人」。
+- **私聊、单聊的说法**: Slack 私聊里称「这个私聊」、频道里称「本频道」，帮助、状态和提示都按会话类型说。
 
 - **控制台小修**: 升级 Codex 失败后按钮会恢复，并保留失败原因（本机路径打码）；模型卡另外指定了 Codex 程序、与系统里的不是同一个时，改为提示手动升级。同时运行的任务数按 1–32 校验，服务运行中修改会说明要改配置文件并重启。
 
@@ -3306,23 +3314,15 @@ SintBot 从 1.4.1 到 1.5.12 的每个版本，新版在前，内容与该版发
 
 2026-11-14
 
-### 1.4.23 · 企业微信设置更顺手
+### 1.4.23 · 设置页整理
 
-- **设置页企业微信卡片**: 企业微信卡片移到飞书下方，样式与飞书一致：显示连接状态、机器人名称和已绑定项目数；Bot ID、刷新连接和手动填写收进「高级」。
-
-- **直接选择项目目录**: 添加企业微信时可以浏览、选择或新建项目文件夹；没选目录或没填凭据会当场提示，扫码进行中不能误改。
-
-- **接入页说法统一**: 选企业微信时，步骤说明、完成提示和本机对话提示都改为扫码创建机器人、发一句话绑定项目。
+- **设置页与接入页整理**: 平台卡片的样式与飞书卡一致；添加平台时可以浏览、选择或新建项目文件夹；接入页的步骤说明和完成提示统一了说法。
 
 2026-11-14
 
-### 1.4.22 · 扫码接入企业微信
+### 1.4.22 · 接入流程改进
 
-- **扫码创建企业微信机器人**: 首次接入页选择企业微信，或在控制台设置里添加，用手机企业微信扫码即可创建机器人，凭据自动保存在这台 Mac；已有机器人也可以手动填写 Bot ID 和 Secret。
-
-- **发一句话完成接入**: 给机器人单聊发消息，或在群里 @它，即可绑定项目；只有自己一个人的个人组织也能直接单聊使用。保留已有飞书项目。
-
-- **在企业微信里处理任务和文件**: 支持 Codex 与 Claude Code、停止任务，助手可以把项目文件和图片发回会话。任务完成时回复结果；发送结果不明时不会自动重发。
+- **接入流程改进**: 改进了首次接入和在控制台添加连接的流程，已有的飞书项目保持不变。
 
 2026-11-13
 
@@ -3558,4 +3558,4 @@ SintBot 从 1.4.1 到 1.5.12 的每个版本，新版在前，内容与该版发
 
 - **新增封存命令**: 先重启服务；仍然暂停的群，在服务停止后运行 sintbot incident seal --group 群 ID。原记录原样封存，这个群换一份新记录重新开放，封存前未完成的消息不会再处理。
 
-在控制台「设置 → 软件更新」里升级。本页由公开仓 v1.5.12 标签里的 [CHANGELOG.json](https://github.com/sintlab/sintbot/blob/v1.5.12/CHANGELOG.json) 生成。
+在控制台「设置 → 软件更新」里升级。本页由公开仓 v1.5.13 标签里的 [CHANGELOG.json](https://github.com/sintlab/sintbot/blob/v1.5.13/CHANGELOG.json) 生成。
