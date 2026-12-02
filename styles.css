@@ -250,6 +250,12 @@ html:lang(zh) .gc-code__line code{font-family:var(--f-ui);font-size:13px}
 @media(prefers-reduced-motion:reduce){.gc-spin,.gc-tick,.gc-caret,.gc-card__state--run::after{animation:none!important}}
 /* Feature card minis: one small looping picture per capability, CSS only; the browser hand-over card stays a static list. */
 .capability-grid .card{display:flex;flex-direction:column}.capability-grid .card>p:has(+.fx){margin-bottom:22px}.card--channels .channel-platforms{margin-top:auto}
+/* The platforms sit in a read-out window the size of the other cards' demos: two cells split by one engraved line. */
+.capability-grid .card>p:has(+.channel-platforms){margin-bottom:22px}
+.card--channels .channel-platforms{position:relative;grid-template-columns:repeat(2,minmax(0,1fr));gap:0;height:136px;padding:0;overflow:hidden;border-top:0;border-radius:4px;background:var(--sb-window);box-shadow:var(--sb-recess)}
+.card--channels .channel-platforms::before{content:"";position:absolute;left:50%;top:20px;bottom:20px;width:1px;background:#ffffff14}
+.card--channels .channel-platform{gap:10px;border-radius:0;color:#b2b2b2}.card--channels .channel-platform .brand{width:32px;height:32px}
+@media(hover:hover) and (pointer:fine){.card--channels .channel-platform[href]:hover{color:#f2f2f2}}.card--channels .channel-platform[href]:focus-visible{outline-color:#f2f2f2;outline-offset:-6px}
 .fx{--fx-line:#ffffff14;--fx-dim:#9e9e9e;--fx-run:#b2b2b2;--fx-ok:#a7a7a7;position:relative;display:flex;flex-direction:column;justify-content:center;gap:9px;height:136px;margin-top:auto;padding:14px 16px;overflow:hidden;border-radius:8px;background:#1c1c1c;box-shadow:inset 0 0 0 1px #ffffff0d;color:#e5e5e5;font-size:12px;line-height:1.35}
 .fx::after{content:"";position:absolute;inset:auto 0 0;height:50px;background:radial-gradient(60% 100% at 50% 100%,#b2b2b21c,transparent);pointer-events:none}
 .capability-grid .fx p{margin:0;font-size:inherit;line-height:inherit;color:inherit}.fx .fx-row{display:flex;align-items:center;gap:8px;min-width:0;white-space:nowrap}.fx-row>b,.fx-row>span:not(.fx-end){min-width:0;overflow:hidden;font-weight:500;text-overflow:ellipsis}.fx-row>b{font-weight:500}
