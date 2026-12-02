@@ -123,15 +123,15 @@ function jsonLd(lang) {
       name: "SintBot",
       url: page,
       applicationCategory: "DeveloperApplication",
-      operatingSystem: "macOS",
+      operatingSystem: "macOS, Windows",
       softwareVersion: VERSION,
       license: "https://polyformproject.org/licenses/shield/1.0.0",
       isAccessibleForFree: true,
       downloadUrl: DMG,
       installUrl: lang === "zh" ? `${SITE}/zh/guide/install/` : `${SITE}/guide/install/`,
       softwareRequirements: lang === "zh"
-        ? "macOS 12 及以上的 Mac（M 芯片或 Intel 芯片）；Claude 或 ChatGPT 账号，或模型 API Key（Claude Code、Codex 由接入页自动安装）"
-        : "Mac with Apple silicon or Intel, macOS 12 or later; a Claude or ChatGPT account or a model API key (setup installs Claude Code and Codex)",
+        ? "macOS 12 及以上的 Mac（M 芯片或 Intel 芯片），或 Windows 10（1809 及以上）、Windows 11 的 x64 电脑（预览，需要 Node.js 22 及以上）；Claude 或 ChatGPT 账号，或模型 API Key（Claude Code、Codex 由接入页自动安装）"
+        : "Mac with Apple silicon or Intel, macOS 12 or later, or (preview) an x64 PC with Windows 10 version 1809 or later or Windows 11 and Node.js 22 or newer; a Claude or ChatGPT account or a model API key (setup installs Claude Code and Codex)",
       author: { "@id": publisherId },
       creator: { "@id": publisherId },
       // Same entity elsewhere: only public pages that are SintBot itself (cc-bot is a separate project).
@@ -193,27 +193,29 @@ function facts(lang) {
 
 - 费用：免费开源，没有付费版，不用注册 SintBot 账号。费用只来自你自己选的模型套餐或 API Key。
 - 许可：PolyForm Shield 1.0.0（https://polyformproject.org/licenses/shield/1.0.0）。
-- 运行环境：macOS 12 及以上的 Mac（M 芯片或 Intel 芯片）；需要一个 Claude 或 ChatGPT 账号，或一个模型 API Key，Claude Code 和 Codex 由接入页自动安装。
+- 运行环境：macOS 12 及以上的 Mac（M 芯片或 Intel 芯片）；Windows 10（1809 及以上）和 Windows 11 的 x64 电脑可用预览版（PowerShell 一行安装，需要 Node.js 22 及以上，没有桌面 App）；需要一个 Claude 或 ChatGPT 账号，或一个模型 API Key，Claude Code 和 Codex 由接入页自动安装。
 - 聊天平台：飞书群、企业微信的群和单聊、Slack 的频道和私聊；也可以不接聊天平台，在 App 里本机对话。
 - 模型：通过 Claude Code 用 Claude，通过 Codex 用 GPT；GLM、MiniMax、DeepSeek、Kimi 等通过兼容端点和自己的 API Key 接入。
 - 安装（推荐，桌面版 ${DESKTOP}）：下载 ${DMG} （Intel 芯片：${DMG.replace('_aarch64.dmg', '_x64.dmg')}），把 SintBot 拖进「应用程序」后打开。App 自带 SintBot 服务和 Node.js。
 - 安装（终端，需要 Node.js 22 及以上）：\`curl -fsSL ${SITE}/install.sh | bash\`，后续步骤见 ${SITE}/zh/guide/install/#terminal
+- 安装（Windows 预览，PowerShell，需要 Node.js 22 及以上）：\`irm ${SITE}/install.ps1 | iex\`，装好后在后台运行并打开本机接入页，说明见 ${SITE}/zh/guide/install/#windows
 - 当前版本：服务 ${VERSION}（npm 包 \`sintbot\`），桌面版 ${DESKTOP}。
 - 更新：在控制台「设置 → 软件更新」里完成。
-- 数据：项目、笔记和设置是你 Mac 上的普通文件；聊天平台和模型服务需要联网。
+- 数据：项目、笔记和设置是你自己电脑上的普通文件；聊天平台和模型服务需要联网。
 - 作者和发布方：SintLab。`;
   return `## Key facts
 
 - Cost: free and open source, with no paid tier and no SintBot account. The only costs are the model plans or API keys you choose.
 - License: PolyForm Shield 1.0.0 (https://polyformproject.org/licenses/shield/1.0.0).
-- Runs on: Macs with Apple silicon or Intel, macOS 12 or later; needs a Claude or ChatGPT account or a model API key, and setup installs Claude Code and Codex.
+- Runs on: Macs with Apple silicon or Intel, macOS 12 or later; in preview on x64 PCs with Windows 10 version 1809 or later or Windows 11 (one PowerShell command, Node.js 22 or newer, no desktop app); needs a Claude or ChatGPT account or a model API key, and setup installs Claude Code and Codex.
 - Chat platforms: Slack channels and direct messages, Feishu groups, WeCom groups and direct chats; or a local conversation in the app with no chat account.
 - Models: Claude through Claude Code, GPT through Codex; GLM, MiniMax, DeepSeek, Kimi and other services through compatible endpoints and your own API keys.
 - Install (recommended, desktop app ${DESKTOP}): download ${DMG} (Intel: ${DMG.replace('_aarch64.dmg', '_x64.dmg')}), move SintBot to Applications and open it. The app includes the SintBot service and Node.js.
 - Install (terminal, needs Node.js 22+): \`curl -fsSL ${SITE}/install.sh | bash\`, then follow ${SITE}/guide/install/#terminal
+- Install (Windows preview, PowerShell, needs Node.js 22+): \`irm ${SITE}/install.ps1 | iex\`; it runs in the background and opens local setup, see ${SITE}/guide/install/#windows
 - Current versions: service ${VERSION} (npm package \`sintbot\`), desktop app ${DESKTOP}.
 - Updates: from the console, Settings → Software updates.
-- Data: projects, notes and settings are ordinary files on your Mac; chat platforms and model services need a network connection.
+- Data: projects, notes and settings are ordinary files on your own computer; chat platforms and model services need a network connection.
 - Author and publisher: SintLab.`;
 }
 

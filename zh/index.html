@@ -74,13 +74,13 @@
             "name": "SintBot",
             "url": "https://sintbot.com/zh/",
             "applicationCategory": "DeveloperApplication",
-            "operatingSystem": "macOS",
+            "operatingSystem": "macOS, Windows",
             "softwareVersion": "1.5.10",
             "license": "https://polyformproject.org/licenses/shield/1.0.0",
             "isAccessibleForFree": true,
             "downloadUrl": "https://github.com/sint908/sintbot-desktop/releases/latest/download/SintBot_0.2.1_aarch64.dmg",
             "installUrl": "https://sintbot.com/zh/guide/install/",
-            "softwareRequirements": "macOS 12 及以上的 Mac（M 芯片或 Intel 芯片）；Claude 或 ChatGPT 账号，或模型 API Key（Claude Code、Codex 由接入页自动安装）",
+            "softwareRequirements": "macOS 12 及以上的 Mac（M 芯片或 Intel 芯片），或 Windows 10（1809 及以上）、Windows 11 的 x64 电脑（预览，需要 Node.js 22 及以上）；Claude 或 ChatGPT 账号，或模型 API Key（Claude Code、Codex 由接入页自动安装）",
             "author": {
               "@id": "https://sintbot.com/#publisher"
             },
@@ -143,7 +143,7 @@
                 "name": "安装需要准备什么？",
                 "acceptedAnswer": {
                   "@type": "Answer",
-                  "text": "桌面版需要 macOS 12 及以上的 Mac（M 芯片或 Intel 芯片均可），以及一个 Claude 或 ChatGPT 账号，或一个模型 API Key。App 自带 Node.js，Claude Code 和 Codex 由接入页自动安装。本机对话无需飞书身份；连接飞书时才需要中国版的企业或团队身份和手机扫码确认。终端安装需要 Node.js 22 及以上。"
+                  "text": "桌面版需要 macOS 12 及以上的 Mac（M 芯片或 Intel 芯片均可），以及一个 Claude 或 ChatGPT 账号，或一个模型 API Key。App 自带 Node.js，Claude Code 和 Codex 由接入页自动安装。本机对话无需飞书身份；连接飞书时才需要中国版的企业或团队身份和手机扫码确认。终端安装需要 Node.js 22 及以上。Windows 10（1809 及以上）和 Windows 11 的 x64 电脑可以用预览版：在 PowerShell 里一行命令安装，需要 Node.js 22 及以上；桌面 App 只有 macOS 版。"
                 }
               },
               {
@@ -175,7 +175,7 @@
         ]
       }
     </script>
-    <link rel="stylesheet" href="/styles.css?v=20261201d" />
+    <link rel="stylesheet" href="/styles.css?v=20261202a" />
     <!-- Self-hosted Latin fonts; Chinese uses the system sans-serif. -->
     <link rel="preload" href="/assets/fonts/aspekta-vf.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg" />
@@ -275,6 +275,7 @@
           <span class="chip" data-i18n="plugin.meta.free">免费开源</span>
           <span class="chip">PolyForm Shield</span>
           <span class="chip" data-i18n="plat.trio">M 芯片与 Intel 芯片 · macOS 12 或更高版本</span>
+          <span class="chip" data-i18n="plat.win">Windows 10 / 11 · 预览</span>
           <a class="chip chip--link" href="https://github.com/sintlab/sintbot" target="_blank" rel="noopener"><svg class="brand" width="14" height="14" aria-hidden="true"><use href="#b-github"/></svg>github.com/sintlab/sintbot <svg class="ico ico--sm" width="14" height="14" aria-hidden="true"><use href="#i-arrow-up-right"/></svg></a>
         </div>
         <div class="guide-entry"><span class="dl" data-dl><a class="btn btn--primary dl__btn" href="https://github.com/sint908/sintbot-desktop/releases/latest/download/SintBot_0.2.1_aarch64.dmg" target="_blank" rel="noopener" data-dl-link><span data-i18n="desktop.download">下载 Mac 桌面版</span> <span class="dl__chip" data-dl-chip>M 芯片</span></a><span class="dl__meta"><span class="dl__note" data-dl-note hidden></span><a class="dl__switch" href="https://github.com/sint908/sintbot-desktop/releases/latest/download/SintBot_0.2.1_x64.dmg" data-dl-switch>Intel 芯片的 Mac？下载 Intel 版</a></span></span><a class="btn btn--ghost" href="/zh/guide/install/" data-guide="install" data-i18n="install.guide">安装指南</a><a class="btn btn--ghost" href="/zh/guide/usage/" data-guide="usage" data-i18n="install.usage">阅读使用说明</a></div>
@@ -282,12 +283,14 @@
         <p class="plugin__steps-lede" data-reveal data-i18n-html="install.lede">完整配置和准确的启动步骤见 <a class="install-guide" href="/zh/guide/install/">1.5.10 安装指南</a>。</p>
         <p class="plugin__steps-lede plugin__quick" data-reveal data-i18n-html="install.quick">复制一条命令即可安装。安装器自动检查环境、安装程序并验证结果。</p>
         <pre class="code plugin__quick-code" data-reveal><code>curl -fsSL https://sintbot.com/install.sh | bash</code><button type="button" class="copy" data-copy="curl -fsSL https://sintbot.com/install.sh | bash" aria-label="复制命令" data-i18n-aria="aria.copy" data-i18n="copy">复制</button></pre><p class="copy-status" role="status" aria-live="polite"></p>
+        <p class="plugin__steps-lede plugin__quick" data-reveal data-i18n-html="install.win">Windows（预览）改在 PowerShell 里运行下面这条。它装好 SintBot、让它在后台运行，并在浏览器打开接入页。详见<a class="install-guide" href="/zh/guide/install/#windows">在 Windows 上安装</a>。</p>
+        <pre class="code plugin__quick-code" data-reveal><code>irm https://sintbot.com/install.ps1 | iex</code><button type="button" class="copy" data-copy="irm https://sintbot.com/install.ps1 | iex" aria-label="复制命令" data-i18n-aria="aria.copy" data-i18n="copy">复制</button></pre>
         <ol class="steps" id="install">
           <li class="step" data-reveal>
             <p class="step__no">01</p>
             <h3 data-i18n="install.1.title">准备运行环境</h3>
 
-            <p class="step__after" data-i18n-html="install.1.after">确认 Node.js 22 及以上，并安装、登录 Claude Code 或 Codex，保留原有账号数据。</p>
+            <p class="step__after" data-i18n-html="install.1.after">确认 Node.js 22 及以上。Claude Code、Codex 不用先装：接入页会装好缺的那个，已有的登录保留。</p>
           </li>
           <li class="step" data-reveal data-reveal-delay="80">
             <p class="step__no">02</p>
@@ -307,7 +310,7 @@
             <p class="step__after" data-i18n-html="install.4.after">接入完成后服务启动，页面切到控制台。保持终端开启，在新群验证一条只读答复。</p>
           </li>
         </ol>
-      </section><section id="faq" class="section section--faq"><div class="section__intro"><div><p class="section__kicker"><span data-i18n="faq.kicker">你可能想知道</span><svg class="kicker__spark" aria-hidden="true"><use href="#i-spark"/></svg></p><h2 class="section__h" data-i18n-html="faq.h"><span class="zh-title-line">开始之前</span><span class="zh-title-line"><em>把这些说清楚</em></span></h2></div></div><div class="faq"><details class="faq__item" open><summary><span data-i18n="faq.7.q">SintBot 可以使用哪些模型？</span><span class="faq__plus" aria-hidden="true">+</span></summary><div class="faq__answer" data-i18n-html="faq.7.a">通过 Claude Code 使用 Claude，通过 Codex 使用 GPT；也可在 Claude Code 中用自己的 API Key 接入 DeepSeek、GLM、Kimi、MiniMax：选好预设、填入 Key，再按群选型号。其他兼容服务可使用自定义端点。</div></details><details class="faq__item"><summary><span data-i18n="faq.8.q">换模型之后，什么会保留？</span><span class="faq__plus" aria-hidden="true">+</span></summary><div class="faq__answer" data-i18n-html="faq.8.a">项目文件和已保存的共享笔记保留。切换会开启新对话；把决定和待办写进项目，下一位助手即可读取记录，接着推进。</div></details><details class="faq__item"><summary><span data-i18n="faq.1.q">SintBot 是什么？</span><span class="faq__plus" aria-hidden="true">+</span></summary><div class="faq__answer" data-i18n-html="faq.1.a">把项目群连接到自己机器上的 Claude Code 或 Codex 的编码助手。在群里派活，按任务选择执行器与模型，让代码、素材和已保存的项目记忆留在同一个项目里。</div></details><details class="faq__item"><summary><span data-i18n="faq.9.q">SintBot 收费吗？</span><span class="faq__plus" aria-hidden="true">+</span></summary><div class="faq__answer" data-i18n-html="faq.9.a">不收费。SintBot 免费开源，没有付费版，也不用注册 SintBot 账号。它通过你已经在用的 Claude Code 或 Codex 工作，费用只来自你自己选的模型套餐或 API Key。项目、笔记和设置都是你 Mac 上的普通文件，更新在控制台里完成。</div></details><details class="faq__item"><summary><span data-i18n="faq.2.q">可以接入哪些聊天平台？</span><span class="faq__plus" aria-hidden="true">+</span></summary><div class="faq__answer" data-i18n-html="faq.2.a">SintBot 可接入飞书群、企业微信的群和单聊、Slack 的频道和私聊。每个群绑定自己的项目，任务进度和结果回到原来的对话里。</div></details><details class="faq__item"><summary><span data-i18n="faq.3.q">多个项目如何管理？</span><span class="faq__plus" aria-hidden="true">+</span></summary><div class="faq__answer" data-i18n-html="faq.3.a">每个群绑定独立的项目目录，配置自己的执行器、模型和权限。在控制台查看各群状态、正在执行的任务、消息队列和定时安排。</div></details><details class="faq__item"><summary><span data-i18n="faq.4.q">全部处理都在离线环境完成吗？</span><span class="faq__plus" aria-hidden="true">+</span></summary><div class="faq__answer" data-i18n-html="faq.4.a">不是。SintBot 和项目在本机运行，聊天平台及配置的模型服务仍需联网。模型请求遵循所选执行器的配置及服务商的数据政策。</div></details><details class="faq__item"><summary><span data-i18n="faq.5.q">安装需要准备什么？</span><span class="faq__plus" aria-hidden="true">+</span></summary><div class="faq__answer" data-i18n-html="faq.5.a">桌面版需要 macOS 12 及以上的 Mac（M 芯片或 Intel 芯片均可），以及一个 Claude 或 ChatGPT 账号，或一个模型 API Key。App 自带 Node.js，Claude Code 和 Codex 由接入页自动安装。本机对话无需飞书身份；连接飞书时才需要中国版的企业或团队身份和手机扫码确认。终端安装需要 Node.js 22 及以上。</div></details></div></section><section class="section section--cta"><div class="cta"><h2 data-i18n-html="cta.h"><span class="zh-title-line">让项目回到</span><span class="zh-title-line">团队的对话里</span></h2><p data-i18n="cta.p">免费开源。选好编码助手，带着项目一起往前走。</p><a class="btn btn--primary" href="#plugin"><span data-i18n="hero.cta.install">安装 SintBot</span><svg class="ico btn__arrow" width="20" height="20" aria-hidden="true"><use href="#i-arrow-right"/></svg></a></div></section></main>
+      </section><section id="faq" class="section section--faq"><div class="section__intro"><div><p class="section__kicker"><span data-i18n="faq.kicker">你可能想知道</span><svg class="kicker__spark" aria-hidden="true"><use href="#i-spark"/></svg></p><h2 class="section__h" data-i18n-html="faq.h"><span class="zh-title-line">开始之前</span><span class="zh-title-line"><em>把这些说清楚</em></span></h2></div></div><div class="faq"><details class="faq__item" open><summary><span data-i18n="faq.7.q">SintBot 可以使用哪些模型？</span><span class="faq__plus" aria-hidden="true">+</span></summary><div class="faq__answer" data-i18n-html="faq.7.a">通过 Claude Code 使用 Claude，通过 Codex 使用 GPT；也可在 Claude Code 中用自己的 API Key 接入 DeepSeek、GLM、Kimi、MiniMax：选好预设、填入 Key，再按群选型号。其他兼容服务可使用自定义端点。</div></details><details class="faq__item"><summary><span data-i18n="faq.8.q">换模型之后，什么会保留？</span><span class="faq__plus" aria-hidden="true">+</span></summary><div class="faq__answer" data-i18n-html="faq.8.a">项目文件和已保存的共享笔记保留。切换会开启新对话；把决定和待办写进项目，下一位助手即可读取记录，接着推进。</div></details><details class="faq__item"><summary><span data-i18n="faq.1.q">SintBot 是什么？</span><span class="faq__plus" aria-hidden="true">+</span></summary><div class="faq__answer" data-i18n-html="faq.1.a">把项目群连接到自己机器上的 Claude Code 或 Codex 的编码助手。在群里派活，按任务选择执行器与模型，让代码、素材和已保存的项目记忆留在同一个项目里。</div></details><details class="faq__item"><summary><span data-i18n="faq.9.q">SintBot 收费吗？</span><span class="faq__plus" aria-hidden="true">+</span></summary><div class="faq__answer" data-i18n-html="faq.9.a">不收费。SintBot 免费开源，没有付费版，也不用注册 SintBot 账号。它通过你已经在用的 Claude Code 或 Codex 工作，费用只来自你自己选的模型套餐或 API Key。项目、笔记和设置都是你 Mac 上的普通文件，更新在控制台里完成。</div></details><details class="faq__item"><summary><span data-i18n="faq.2.q">可以接入哪些聊天平台？</span><span class="faq__plus" aria-hidden="true">+</span></summary><div class="faq__answer" data-i18n-html="faq.2.a">SintBot 可接入飞书群、企业微信的群和单聊、Slack 的频道和私聊。每个群绑定自己的项目，任务进度和结果回到原来的对话里。</div></details><details class="faq__item"><summary><span data-i18n="faq.3.q">多个项目如何管理？</span><span class="faq__plus" aria-hidden="true">+</span></summary><div class="faq__answer" data-i18n-html="faq.3.a">每个群绑定独立的项目目录，配置自己的执行器、模型和权限。在控制台查看各群状态、正在执行的任务、消息队列和定时安排。</div></details><details class="faq__item"><summary><span data-i18n="faq.4.q">全部处理都在离线环境完成吗？</span><span class="faq__plus" aria-hidden="true">+</span></summary><div class="faq__answer" data-i18n-html="faq.4.a">不是。SintBot 和项目在本机运行，聊天平台及配置的模型服务仍需联网。模型请求遵循所选执行器的配置及服务商的数据政策。</div></details><details class="faq__item"><summary><span data-i18n="faq.5.q">安装需要准备什么？</span><span class="faq__plus" aria-hidden="true">+</span></summary><div class="faq__answer" data-i18n-html="faq.5.a">桌面版需要 macOS 12 及以上的 Mac（M 芯片或 Intel 芯片均可），以及一个 Claude 或 ChatGPT 账号，或一个模型 API Key。App 自带 Node.js，Claude Code 和 Codex 由接入页自动安装。本机对话无需飞书身份；连接飞书时才需要中国版的企业或团队身份和手机扫码确认。终端安装需要 Node.js 22 及以上。Windows 10（1809 及以上）和 Windows 11 的 x64 电脑可以用预览版：在 PowerShell 里一行命令安装，需要 Node.js 22 及以上；桌面 App 只有 macOS 版。</div></details></div></section><section class="section section--cta"><div class="cta"><h2 data-i18n-html="cta.h"><span class="zh-title-line">让项目回到</span><span class="zh-title-line">团队的对话里</span></h2><p data-i18n="cta.p">免费开源。选好编码助手，带着项目一起往前走。</p><a class="btn btn--primary" href="#plugin"><span data-i18n="hero.cta.install">安装 SintBot</span><svg class="ico btn__arrow" width="20" height="20" aria-hidden="true"><use href="#i-arrow-right"/></svg></a></div></section></main>
     <footer class="foot">
       <div class="foot__row">
         <div class="foot__brand">
@@ -343,8 +346,8 @@
       <p class="foot__meta" data-i18n="foot.meta">与飞书、Anthropic、OpenAI 或其他提及的服务商无隶属关系，产品名称及标志归其各自所有者。</p>
     </footer>
 <a href="#top" class="to-top"><span class="visually-hidden" data-i18n="totop.label">返回顶部</span><span aria-hidden="true">↑</span></a>
-<script src="/app.js?v=20261129c" defer></script>
-<script src="/download.js?v=20261128d" defer></script>
+<script src="/app.js?v=20261202a" defer></script>
+<script src="/download.js?v=20261202a" defer></script>
 <script src="/assets/vendor/gsap-3.15.0.min.js" defer></script>
 <script src="/assets/vendor/ScrollTrigger-3.15.0.min.js" defer></script>
 <script src="/flow.js?v=20261130a" defer></script>

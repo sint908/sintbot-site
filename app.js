@@ -124,6 +124,14 @@
     "en": "npm · sintbot v1.5.10",
     "zh": "npm · sintbot v1.5.10"
   },
+  "plat.win": {
+    "en": "Windows 10 & 11 · preview",
+    "zh": "Windows 10 / 11 · 预览"
+  },
+  "install.win": {
+    "en": "On Windows (preview), run this in PowerShell instead. It installs SintBot, keeps it running in the background and opens setup in your browser. See <a class=\"install-guide\" href=\"/guide/install/#windows\">Install on Windows</a>.",
+    "zh": "Windows（预览）改在 PowerShell 里运行下面这条。它装好 SintBot、让它在后台运行，并在浏览器打开接入页。详见<a class=\"install-guide\" href=\"/zh/guide/install/#windows\">在 Windows 上安装</a>。"
+  },
   "install.h": {
     "en": "Terminal installation (optional)",
     "zh": "终端安装（备选）"
@@ -141,8 +149,8 @@
     "zh": "准备运行环境"
   },
   "install.1.after": {
-    "en": "Confirm Node.js 22+ and a working, signed-in Claude Code or Codex. Keep your current account data.",
-    "zh": "确认 Node.js 22 及以上，并安装、登录 Claude Code 或 Codex，保留原有账号数据。"
+    "en": "Confirm Node.js 22+. Claude Code and Codex need not be installed first: setup installs whichever is missing, and an existing sign-in is kept.",
+    "zh": "确认 Node.js 22 及以上。Claude Code、Codex 不用先装：接入页会装好缺的那个，已有的登录保留。"
   },
   "install.2.title": {
     "en": "Install SintBot",
@@ -220,7 +228,7 @@
     "en": "What do I need to install it?",
     "zh": "安装需要准备什么？"
   },
-  "faq.5.a": {"en": "A Mac with Apple silicon or Intel running macOS 12 or later, and a Claude or ChatGPT account or a model API key. The desktop app includes Node.js, and setup installs Claude Code and Codex for you. Local conversations need no chat account. Slack needs a workspace where you can install an app (a free one works); connecting Feishu needs a China team identity and phone confirmation. Terminal installation requires Node.js 22+.", "zh": "桌面版需要 macOS 12 及以上的 Mac（M 芯片或 Intel 芯片均可），以及一个 Claude 或 ChatGPT 账号，或一个模型 API Key。App 自带 Node.js，Claude Code 和 Codex 由接入页自动安装。本机对话无需飞书身份；连接飞书时才需要中国版的企业或团队身份和手机扫码确认。终端安装需要 Node.js 22 及以上。"},
+  "faq.5.a": {"en": "A Mac with Apple silicon or Intel running macOS 12 or later, and a Claude or ChatGPT account or a model API key. The desktop app includes Node.js, and setup installs Claude Code and Codex for you. Local conversations need no chat account. Slack needs a workspace where you can install an app (a free one works); connecting Feishu needs a China team identity and phone confirmation. Terminal installation requires Node.js 22+. On Windows 10 (version 1809 or later) or Windows 11, x64, a preview installs from PowerShell with one command and needs Node.js 22+; the desktop app is macOS only.", "zh": "桌面版需要 macOS 12 及以上的 Mac（M 芯片或 Intel 芯片均可），以及一个 Claude 或 ChatGPT 账号，或一个模型 API Key。App 自带 Node.js，Claude Code 和 Codex 由接入页自动安装。本机对话无需飞书身份；连接飞书时才需要中国版的企业或团队身份和手机扫码确认。终端安装需要 Node.js 22 及以上。Windows 10（1809 及以上）和 Windows 11 的 x64 电脑可以用预览版：在 PowerShell 里一行命令安装，需要 Node.js 22 及以上；桌面 App 只有 macOS 版。"},
   "cta.h": {
     "en": "Bring your project<br><em>into the group chat</em>",
     "zh": "<span class=\"zh-title-line\">让项目回到</span><span class=\"zh-title-line\">团队的对话里</span>"
