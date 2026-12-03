@@ -16,10 +16,9 @@
     .3762, .0444, .0292, -.027, -.1947,
     -.2133, .5355, -.0763, .0657, .3928,
     -.1254, .0838, -.4296, -.1711, .0448];
-  // The table drifts (user 11-29 18:26: a simple noise on the parameters, so the flow keeps changing over time): each entry moves off its
+  // The table drifts, so the flow keeps changing over time: each entry moves off its
   // value by a smooth value noise of the simulated time, two octaves, by at most about DRIFT, so the sheets keep re-forming instead of
-  // settling. One noise unit is 120 steps of the simulation (two seconds at the reference's own pace, about nine here at the calm pace).
-  // The reference can animate its table the same way (its matrix noise, off in the mondrianflow preset), there replacing the table.
+  // settling. One noise unit is 120 steps of the simulation (about nine seconds at the calm pace).
   const DRIFT = .35, NOISE = Array.from({ length: 256 }, () => Math.random() * 2 - 1);
   const noise = x => { const i = Math.floor(x), f = x - i, u = f * f * (3 - 2 * f); return NOISE[i & 255] + (NOISE[(i + 1) & 255] - NOISE[i & 255]) * u; };
   const K = { friction: .61, maxForce: 2.945, maxVelocity: 1.238, near: 8.155, far: 16.937, push: .863, pull: .2743, attack: 2.0918, decay: .8008, gain: 1.1775, dt: 1 / 3 };
@@ -88,14 +87,14 @@ o=vec4(l-r,d-t,0.,1.);}`,
     // the velocity closes in on the speed the force would settle at. Scrolling blows on the points, the nearer layers more,
     // so the sheets slide over one another while the page moves. stir and hold are given as places on the screen (world units from its
     // middle) and placed in each point's own layer. A moving pointer carries the points near it along and parts them to both sides of
-    // its path, a wake that reads as the pointer passes (user 11-29 18:04: the pointer should show more, above all while it moves).
-    // While a button or a finger is held down the points within reach are drawn in towards it, as the reference does with its left button
-    // (ulucode's particle toy: towards the pointer by (1 - distance / range)^1.25, the same for every point; user 11-29 18:17). Let go and
+    // its path, a wake that reads as the pointer passes.
+    // While a button or a finger is held down the points within reach are drawn in towards it
+    // (by (1 - distance / range)^1.25, the same for every point). Let go and
     // they come apart again by their own push. They settle into the spark of the mark (two rhombi, sides 1:2, as the sparks are drawn;
-    // the same size on screen in every layer; user 11-29 18:27, first it faded within 4 units, which made a ring): each point is drawn to
-    // an outline of its own between 5.5 and 7.5 units out (tips about 54px on a desktop; 19:14: half as thick as the first 3.5 to 7.5), pushed out if it is inside it, so the spark is
+    // the same size on screen in every layer): each point is drawn to
+    // an outline of its own between 5.5 and 7.5 units out (tips about 54px on a desktop), pushed out if it is inside it, so the spark is
     // a thick stroke, and in that band the points are slowed, so the flow's own push does not carry them round the outline and empty
-    // an arm (user 11-29 18:34: a thicker edge, a smaller spark, a stronger pull; the pull stopped at one outline about 10 units out).
+    // an arm.
     // hold: x, y, strength (already eased in and scaled by the pace), range.
     step: HEAD + SPACE + `uniform sampler2D state,f0,f1,f2,grad;uniform vec2 world;uniform float pace;uniform vec4 stir;uniform vec4 hold;uniform float wind;out vec4 o;
 void main(){ivec2 t=ivec2(gl_FragCoord.xy);vec4 p=texelFetch(state,t,0);int id=t.y*textureSize(state,0).x+t.x,kind=id%5;vec2 uv=p.xy/world+.5;
@@ -113,24 +112,23 @@ v.y+=wind*mix(.7,1.3,z);
 vec2 x=p.xy+v*(${FLOAT(K.dt)}*pace);x=mod(x+world*.5,world)-world*.5;o=vec4(x,v);}`,
     half: HEAD + "uniform sampler2D state;out vec4 o;void main(){o=texelFetch(state,ivec2(gl_FragCoord.xy)*2,0);}",
     // Dust: each point a short stroke along its heading, in five weights of the ink; a few are the spark of the mark, turned to the way
-    // it is heading (user 11-29), small when far and large when near. No glow, and no cloud of dust
-    // gathered and lit around it: both were tried and taken out again (user 11-29).
+    // it is heading, small when far and large when near. No glow, and no cloud of dust
+    // gathered and lit around it.
     // The canvas is fixed behind the page and looks into the field through an eye that scrolling and the pointer move. At the top of the
     // page the dust is faint behind the text and full beside it; further down (deep) it is an even, quiet ground.
     dustV: HEAD + SPACE + `uniform sampler2D state;uniform int side;uniform vec2 fit;uniform float ratio;uniform vec3 show;uniform float edge;uniform vec2 world;uniform float deep;uniform float clock;uniform float sparkSize;
 out vec2 dir;flat out vec4 look;const float TONE[5]=float[5](.08,.065,.15,.24,.1);
 void main(){int id=gl_VertexID;vec4 p=texelFetch(state,ivec2(id%side,id/side),0);bool spark=id%every==0;float z=depthOf(id),g=near(z);
 // Past the plane in focus a point goes soft: it is drawn larger and fainter, and only some are drawn, each standing for its neighbours.
-// The plane in focus is a little nearer than it was and the near layers soften less, so more of the dust reads as fine strokes (user 11-29 18:35:
-// clearer points; there were more soft blots).
+// The plane in focus is near and the near layers soften only a little, so most of the dust reads as fine strokes.
 uint h=uint(id)*2246822519u;float blur=max(0.,z+(float((h>>4)&255u)/255.-.5)*.12-.66)*9.,keep=1./(1.+blur*blur*.9);
 if(!spark&&float(h>>8)/16777216.>keep){gl_Position=vec4(2.,2.,2.,1.);gl_PointSize=1.;look=vec4(0.);dir=vec2(1.,0.);return;}
 vec2 c=(mod(p.xy-gaze(z)+world*.5,world)-world*.5)*fit*g;gl_Position=vec4(c,0.,1.);
 float sp=length(p.zw);dir=sp>1e-4?p.zw/sp:vec2(1.,0.);vec2 uv=c*.5+.5;
 float fade=mix(smoothstep(1.,.86,uv.y)*mix(.1,1.,smoothstep(edge-.06,edge+.22,uv.x)),.3,deep),grow=mix(1.,eye.w,.5);
 // A spark drifts nearer and further in its own slow time: larger and softer as it comes, smaller and crisp as it goes. It does not
-// breathe or flash (user 11-29, after trying both). sparkSize scales the whole spark, outline and softness alike (phones: smaller, user 11-29).
-// About 5 to 10px across on a desktop, the near ones cut most (user 11-29 18:03 and 18:20: the large ones smaller still; they were 6 to 20px).
+// breathe or flash. sparkSize scales the whole spark, outline and softness alike (smaller on phones).
+// About 5 to 10px across on a desktop, the near ones cut most.
 if(spark){float zs=clamp(z+.24*sin(clock*.3+float(id%89)*.71),0.,1.);blur=max(0.,zs-.62)*7.*sparkSize;float size=(mix(2.2,4.,zs)*2.4*sparkSize+2.*blur)*grow;
 look=vec4(fade*show.y*mix(.55,1.,1.-abs(zs-.5)*2.),1.,blur,size);gl_PointSize=size*ratio;}
 else{float size=(4.+2.*blur)*mix(.78,1.3,z)*grow;look=vec4(fade*TONE[id%5]*show.x*show.z/(keep*(1.25+blur)*(.5+blur)/.625),0.,blur,size);gl_PointSize=size*ratio;}}`,
@@ -163,7 +161,7 @@ vec3 tone=mix(vec3(.1725,.1725,.1843),vec3(.8,.8,.81),light)*(1.-.7*shade/max(ho
 o=vec4(tone*hole+vec3(.11*lip),hole+.11*lip);}`
   };
 
-  // opt: mode "dust" | "grille", side (points = side²), calm (speed once settled, 1 = the reference), sites (dust only: where the still
+  // opt: mode "dust" | "grille", side (points = side²), calm (speed once settled, 1 = the simulation's own pace), sites (dust only: where the still
   // sparks are, CSS pixels from the canvas corner, nearest the middle of the field first), even (dust only: the same quiet level everywhere
   // from the start, for screens where the text fills the width), spark (dust only: the sparks' size, 1 = as on a desktop), sparks (dust only: how many, 300), onFail (called once if it has to give up).
   function create(canvas, opt) {
@@ -221,7 +219,7 @@ o=vec4(tone*hole+vec3(.11*lip),hole+.11*lip);}`
     // Points. Dust starts gathered on the sites of the still sparks (one spark exactly on each of the nearest sites), so the picture opens as
     // the matrix it replaces and then comes apart; the grille starts anywhere and is run ahead before it is shown.
     let side = opt.side, every = 1, states = [], current = 0;
-    // One point in so many is a spark: opt.sparks of them (300; user 11-29 18:03 asked for more than the 150 there were), whether or not the
+    // One point in so many is a spark: opt.sparks of them (300), whether or not the
     // page opened at its top, and never a multiple of five apart, or they would all be one species and travel as a flock.
     const sparse = () => { const gap = Math.max(1, Math.floor(side * side / Math.max(1, opt.sparks || 300))); return gap % SPECIES ? gap : gap + 1; };
     const seed = () => {
@@ -264,7 +262,7 @@ o=vec4(tone*hole+vec3(.11*lip),hole+.11*lip);}`
     const advance = pace => {
       drifted += pace; const when = drifted / 120;
       for (let k = 0; k < table.length; k += 1) table[k] = TABLE[k] + DRIFT * (noise(when + k * 9.73) * .67 + noise(when * 2 + k * 5.31 + 101) * .33);
-      const weight = world[0] * world[1] / (side * side);   // one point's share of the density; the reference has one point per square unit
+      const weight = world[0] * world[1] / (side * side);   // one point's share of the density; the constants assume one point per square unit
       let set = use("count", counted); gl.clearColor(0, 0, 0, 0); gl.clear(gl.COLOR_BUFFER_BIT); gl.enable(gl.BLEND); gl.blendFunc(gl.ONE, gl.ONE);
       bind(set, "state", 0, states[current].textures[0]); gl.uniform1i(set("side"), side); gl.uniform2f(set("world"), world[0], world[1]);
       gl.bindVertexArray(none); gl.drawArrays(gl.POINTS, 0, side * side);
@@ -305,8 +303,7 @@ o=vec4(tone*hole+vec3(.11*lip),hole+.11*lip);}`
         gl.uniform2f(set("fit"), scale * 2 / width, scale * 2 / height); gl.uniform1f(set("ratio"), ratio); gl.uniform3fv(set("ink"), ink); gl.uniform1f(set("edge"), edge);
         gl.uniform2f(set("world"), world[0], world[1]); gl.uniform4fv(set("eye"), eye); gl.uniform1f(set("layered"), depth); gl.uniform1f(set("deep"), deep); gl.uniform1f(set("clock"), age / 1000); gl.uniform1f(set("sparkSize"), opt.spark || 1);
         gl.uniform1i(set("every"), every);
-        // Dust comes up after the sparks; with more points each one is fainter, but not below its weight at 512² (user 11-29 18:35: clearer;
-        // at 768² each was at two thirds, and the strokes were narrower and the far layer fainter).
+        // Dust comes up after the sparks; with more points each one is fainter, but not below its weight at 512².
         const rise = Math.min(1, Math.max(0, (age - 350) / 1600));
         gl.uniform3f(set("show"), rise * rise * (3 - 2 * rise), .8 * Math.min(1, age / 500), Math.min(1.25, Math.max(1, 512 / side)));
         gl.bindVertexArray(none); gl.drawArrays(gl.POINTS, 0, side * side); gl.disable(gl.BLEND);
