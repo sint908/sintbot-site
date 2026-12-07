@@ -101,6 +101,7 @@
     : /\/changelog\//.test(path) ? "changelog"
     : /\/terms(\.html)?$/.test(path) ? "terms"
     : /\/privacy(\.html)?$/.test(path) ? "privacy"
+    : /\/keyword-research(\.html)?$/.test(path) ? "keyword-research"
     : "other";
 
   // script.js loads in parallel (defer); hold early events until window.umami exists.

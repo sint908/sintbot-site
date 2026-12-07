@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>SintBot Keyword Research — Google Ads API use</title>
+    <meta name="description" content="SintBot Keyword Research: the internal tool SintLab uses to read keyword statistics from SintBot’s own Google Ads account through the Google Ads API, and what it does not do." />
+    <meta name="theme-color" content="#e8e8e8" />
+<script>try{var th=localStorage.getItem("sintbot-theme");if(th!=="dark"&&th!=="light")th=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";document.documentElement.dataset.theme=th;if(th==="dark")document.querySelector('meta[name="theme-color"]').content="#0c0c0d"}catch(e){}</script>
+    <link rel="canonical" href="https://sintbot.com/keyword-research.html" />
+    <link rel="stylesheet" href="./styles.css?v=20261202c" />
+    <link rel="preload" href="/assets/fonts/aspekta-vf.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="icon" type="image/svg+xml" href="./assets/favicon.svg" />
+    <style>
+      .doc {
+        max-width: 720px;
+        margin: 0 auto;
+        padding: clamp(36px, 7vw, 80px) var(--gut) clamp(60px, 9vw, 110px);
+      }
+      .doc__back {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        font-family: var(--f-mono);
+        font-size: 13px;
+        letter-spacing: 0.04em;
+        color: var(--bone-2);
+        margin-bottom: clamp(28px, 5vw, 48px);
+        transition: color 220ms var(--ease-out);
+      }
+      .doc__back:hover { color: var(--signal); }
+      .doc h1 {
+        font-family: var(--f-display);
+        font-weight: 500;
+        font-size: clamp(34px, 6vw, 58px);
+        line-height: 1.04;
+        letter-spacing: -0.03em;
+        margin: 0 0 10px;
+        color: var(--bone);
+      }
+      .doc__updated {
+        font-family: var(--f-mono);
+        font-size: 12px;
+        color: var(--muted);
+        margin: 0 0 clamp(28px, 5vw, 44px);
+      }
+      .doc h2 {
+        font-family: var(--f-display);
+        font-weight: 500;
+        font-size: clamp(20px, 2.6vw, 26px);
+        letter-spacing: -0.02em;
+        margin: clamp(30px, 5vw, 44px) 0 12px;
+        color: var(--signal);
+      }
+      .doc p, .doc li {
+        font-size: 15.5px;
+        line-height: 1.7;
+        color: var(--bone-2);
+      }
+      .doc ul { padding-left: 22px; margin: 0 0 14px; }
+      .doc li { margin-bottom: 8px; }
+      .doc a:not(.doc__back) {
+        color: var(--ink);
+        border-bottom: 1px solid currentColor;
+      }
+
+      /* 点击目标 ≥24px(守护进程的布局体检 1280/1000/430 三档都在报)。
+         ⚠ 用 padding-block 而不是 inline-block:行内元素的纵向 padding 撑大点击区却**不撑行高**
+         (正文行距 26.3px,撑到 25px 仍不与相邻行相交);inline-block 会让长链接整段不能折行,
+         窄屏必横向溢出 —— 正文里的链接和页脚里的不是一回事,不能照抄首页那条。 */
+      .doc a:not(.doc__back), .doc a.inline { padding-block: 2.5px; }
+      .doc__back { min-height: 24px; }
+      /* 行内代码是标识符,不许断在词中间(privacy 页上 cc-bot 曾被折成「cc-」+「bot」两行) */
+      .doc code { white-space: nowrap; }
+      /* 地址例外:install.sh 的完整地址连同后面的全角逗号比 320 宽的屏还宽,地址可以在任意处折行 */
+      .doc code.url { white-space: normal; overflow-wrap: anywhere; }
+      .doc code {
+        background: color-mix(in srgb, currentColor 7%, transparent);
+        padding: 1px 3px;
+        border-radius: 2px;
+        font-size: 13px;
+      }
+      .doc__lang {
+        border-top: 1px solid var(--hair);
+        margin-top: clamp(40px, 7vw, 70px);
+        padding-top: clamp(36px, 6vw, 60px);
+      }
+      .doc__lang[lang="zh"] { line-height: 1.8; }
+      .doc__lang[lang="zh"] h2 { font-family: var(--f-display); font-weight: 500; }
+    </style>
+      <!-- Analytics: Umami (privacy-first, no cookies) + /track.js intent events; ?notrack=1 marks this browser as ours, ?notrack=0 undoes it -->
+    <script>try{var nt=new URLSearchParams(location.search).get("notrack");if(nt==="1")localStorage.setItem("umami.disabled","1");else if(nt==="0")localStorage.removeItem("umami.disabled")}catch(e){}</script>
+    <script defer src="https://cloud.umami.is/script.js" data-website-id="9ea8a003-6b41-41b9-9b1f-af5c0a22d845" data-domains="sintbot.com"></script>
+    <script defer src="/track.js"></script>
+<script defer src="/theme.js?v=20261201a"></script>
+  </head>
+  <body>
+    <div class="grain" aria-hidden="true"></div>
+    <main class="doc">
+      <a class="doc__back" href="./index.html"><img src="/assets/favicon.svg" alt="" width="26" height="26" />← SintBot · sintbot.com</a>
+
+      <!-- English -->
+      <section lang="en">
+        <h1>SintBot Keyword Research</h1>
+        <p class="doc__updated">Last updated: December 7, 2026</p>
+
+        <p>SintBot Keyword Research is an internal tool that SintLab, the publisher of SintBot, uses to plan the content and promotion of <a href="https://sintbot.com">sintbot.com</a>. It calls the Google Ads API with SintBot’s own Google Ads account. It is not a product: it has no sign-in, and it is not offered to anyone else.</p>
+
+        <h2>What it does</h2>
+        <ul>
+          <li>Looks up keyword ideas, average monthly searches, monthly trends, competition and top-of-page bid ranges through the keyword planning methods of the Google Ads API.</li>
+          <li>Uses the results to choose the topics, titles and guide pages of sintbot.com, and to decide whether to test search ads for SintBot.</li>
+        </ul>
+
+        <h2>What it does not do</h2>
+        <ul>
+          <li>It does not access any Google Ads account other than SintBot’s own, and it does not ask anyone else to sign in or grant access.</li>
+          <li>It does not create, change or remove campaigns, ads or billing settings.</li>
+          <li>It does not collect information about visitors to this site or users of the SintBot software, and it does not combine keyword data with such information.</li>
+          <li>It does not sell or republish raw Keyword Planner data, and it does not provide it to third parties as a service or an API.</li>
+        </ul>
+
+        <h2>Data</h2>
+        <p>Results (keywords and their statistics) are kept only in SintLab’s private research notes. The credentials the tool uses stay on SintLab’s own machines. Its use of the Google Ads API follows the Google Ads API Terms and Conditions and policies, and its use of information received from Google APIs adheres to the <a href="https://developers.google.com/terms/api-services-user-data-policy" target="_blank" rel="noopener">Google API Services User Data Policy</a>, including the Limited Use requirements. See also our <a href="./privacy.html">Privacy Policy</a>.</p>
+
+        <h2>Contact</h2>
+        <p>Questions? Email <a href="mailto:support@sintbot.com">support@sintbot.com</a>.</p>
+      </section>
+
+      <!-- 中文 -->
+      <section class="doc__lang" lang="zh">
+        <h1>SintBot 关键词调研</h1>
+        <p class="doc__updated">最后更新：2026 年 12 月 7 日</p>
+
+        <p>「SintBot 关键词调研」（SintBot Keyword Research）是 SintBot 的发布方 SintLab 内部使用的工具，用来规划 <a href="https://sintbot.com">sintbot.com</a> 的内容和推广。它用 SintBot 自己的 Google Ads 账号调用 Google Ads API。它不是对外产品：没有登录入口，也不向任何人提供。</p>
+
+        <h2>它做什么</h2>
+        <ul>
+          <li>通过 Google Ads API 的关键词规划功能，查询关键词建议、月均搜索量、逐月趋势、竞争程度和首页出价区间。</li>
+          <li>用这些结果决定 sintbot.com 写哪些主题、标题和指南页，以及要不要为 SintBot 试投搜索广告。</li>
+        </ul>
+
+        <h2>它不做什么</h2>
+        <ul>
+          <li>不访问 SintBot 自己以外的任何 Google Ads 账号，也不请别人登录或授权。</li>
+          <li>不创建、修改或删除广告系列、广告和结算设置。</li>
+          <li>不收集本站访客或 SintBot 软件用户的信息，也不把关键词数据和这类信息结合。</li>
+          <li>不出售、不转载原始的关键词规划数据，也不把它作为服务或接口提供给第三方。</li>
+        </ul>
+
+        <h2>数据</h2>
+        <p>查询结果（关键词及其统计数据）只保存在 SintLab 内部的调研笔记里；工具用到的凭据只留在 SintLab 自己的机器上。它使用 Google Ads API 遵守 Google Ads API 的条款和政策，使用从 Google API 获得的信息遵守 <a href="https://developers.google.com/terms/api-services-user-data-policy" target="_blank" rel="noopener">Google API 服务用户数据政策</a>，包括其中的「有限使用」要求。另见本站的<a href="./privacy.html">隐私政策</a>。</p>
+
+        <h2>联系</h2>
+        <p>有问题？请写信至 <a href="mailto:support@sintbot.com">support@sintbot.com</a>。</p>
+      </section>
+    </main>
+  </body>
+</html>
