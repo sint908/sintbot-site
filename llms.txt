@@ -40,7 +40,7 @@ Generated from https://sintbot.com/ by scripts/build-zh.mjs — the same facts a
 - [SintBot on GitHub](https://github.com/sintlab/sintbot): code and documentation for SintBot
 - [SintBot for macOS on GitHub](https://github.com/sint908/sintbot-desktop): the desktop app; releases carry the signed and notarized disk image
 - [sintbot on npm](https://www.npmjs.com/package/sintbot): exact version 1.5.14; use the isolated installer and versioned guide on the website
-- [SintLab](https://sintlab.com/): the author and publisher of SintBot
+- SintLab: the author and publisher of SintBot
 - [Terms of Service](https://sintbot.com/terms.html): licensing and acceptable use
 - [Privacy Policy](https://sintbot.com/privacy.html): what the site and the software do and do not send
 

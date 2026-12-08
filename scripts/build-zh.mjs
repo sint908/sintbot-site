@@ -112,7 +112,7 @@ function jsonLd(lang) {
   const graph = [
     {
       "@type": "Organization", "@id": publisherId,
-      name: "SintLab", url: "https://sintlab.com/",
+      name: "SintLab",
       sameAs: ["https://github.com/sintlab"],
     },
     {
@@ -256,7 +256,7 @@ ${facts("en")}
 - [SintBot on GitHub](https://github.com/sintlab/sintbot): code and documentation for SintBot
 - [SintBot for macOS on GitHub](https://github.com/sint908/sintbot-desktop): the desktop app; releases carry the signed and notarized disk image
 - [sintbot on npm](https://www.npmjs.com/package/sintbot): exact version ${VERSION}; use the isolated installer and versioned guide on the website
-- [SintLab](https://sintlab.com/): the author and publisher of SintBot
+- SintLab: the author and publisher of SintBot
 - [Terms of Service](${SITE}/terms.html): licensing and acceptable use
 - [Privacy Policy](${SITE}/privacy.html): what the site and the software do and do not send
 

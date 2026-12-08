@@ -20,8 +20,8 @@ export function guideSeo(original, file) {
     '@context': 'https://schema.org', '@graph': [
       { '@type': 'TechArticle', '@id': `${url}#article`, headline: title, description, url,
         mainEntityOfPage: url, inLanguage: zh ? 'zh-CN' : 'en', image,
-        author: { '@type': 'Organization', name: 'SintLab', url: 'https://sintlab.com/' },
-        publisher: { '@type': 'Organization', name: 'SintLab', url: 'https://sintlab.com/' } },
+        author: { '@type': 'Organization', name: 'SintLab' },
+        publisher: { '@type': 'Organization', name: 'SintLab' } },
       { '@type': 'BreadcrumbList', '@id': `${url}#breadcrumb`, itemListElement: [
         { '@type': 'ListItem', position: 1, name: 'SintBot', item: `https://sintbot.com/${zh ? 'zh/' : ''}` },
         { '@type': 'ListItem', position: 2, name: title, item: url },
