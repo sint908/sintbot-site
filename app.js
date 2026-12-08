@@ -190,8 +190,8 @@
     "zh": "SintBot 是什么？"
   },
   "faq.1.a": {
-    "en": "A coding assistant that connects a project group to Claude Code or Codex on your own machine. Give it tasks in the group, choose the agent and model, and keep project files and saved notes together.",
-    "zh": "把项目群连接到自己机器上的 Claude Code 或 Codex 的编码助手。在群里派活，按任务选择执行器与模型，让代码、素材和已保存的项目记忆留在同一个项目里。"
+    "en": "A coding assistant that connects a project group to Claude Code or Codex on your own machine. Give it tasks in the group, choose the agent and model, and keep project files and saved notes together. How it differs from Claude Code in Slack and Codex Cloud: <a href=\"/guide/claude-code-codex-chat/\">the comparison</a>.",
+    "zh": "把项目群连接到自己机器上的 Claude Code 或 Codex 的编码助手。在群里派活，按任务选择执行器与模型，让代码、素材和已保存的项目记忆留在同一个项目里。和官方的 Slack、云端方案有什么不同，见<a href=\"/zh/guide/claude-code-codex-chat/\">这篇对比</a>。"
   },
   "faq.9.q": {
     "en": "Is SintBot free?",
@@ -338,8 +338,8 @@
     "zh": "按项目配置，按任务选择"
   },
   "models.2.body": {
-    "en": "Each group has its own coding agent and model. Claude Code connects to Claude or compatible services such as GLM, MiniMax and DeepSeek; Codex uses its own account and model configuration.",
-    "zh": "每个群有自己的执行器和模型。Claude Code 可连接 Claude、GLM、MiniMax、DeepSeek 等兼容服务；Codex 使用自己的账号和模型配置。"
+    "en": "Each group has its own coding agent and model. Claude Code connects to Claude or compatible services such as GLM, MiniMax and DeepSeek; Codex uses its own account and model configuration. <a href=\"/guide/claude-code-api-key/\">Set up a model API key</a>",
+    "zh": "每个群有自己的执行器和模型。Claude Code 可连接 Claude、GLM、MiniMax、DeepSeek 等兼容服务；Codex 使用自己的账号和模型配置。<a href=\"/zh/guide/claude-code-api-key/\">国产模型 Key 怎么接</a>"
   },
   "models.3.title": {
     "en": "Keep shared project notes",
@@ -354,8 +354,8 @@
     "zh": "SintBot 可以使用哪些模型？"
   },
   "faq.7.a": {
-    "en": "Use Claude through Claude Code, GPT through Codex, or add DeepSeek, GLM, Kimi or MiniMax to Claude Code with your own API key: pick the preset, paste the key, then choose the model for each group. Other compatible services can use custom endpoints.",
-    "zh": "通过 Claude Code 使用 Claude，通过 Codex 使用 GPT；也可在 Claude Code 中用自己的 API Key 接入 DeepSeek、GLM、Kimi、MiniMax：选好预设、填入 Key，再按群选型号。其他兼容服务可使用自定义端点。"
+    "en": "Use Claude through Claude Code, GPT through Codex, or add DeepSeek, GLM, Kimi or MiniMax to Claude Code with your own API key: pick the preset, paste the key, then choose the model for each group. Other compatible services can use custom endpoints. Step by step: <a href=\"/guide/claude-code-api-key/\">Claude Code with a DeepSeek, GLM, Kimi or MiniMax key</a>.",
+    "zh": "通过 Claude Code 使用 Claude，通过 Codex 使用 GPT；也可在 Claude Code 中用自己的 API Key 接入 DeepSeek、GLM、Kimi、MiniMax：选好预设、填入 Key，再按群选型号。其他兼容服务可使用自定义端点。具体步骤见<a href=\"/zh/guide/claude-code-api-key/\">用国产模型 API Key 跑 Claude Code</a>。"
   },
   "faq.8.q": {
     "en": "What stays when I switch models?",

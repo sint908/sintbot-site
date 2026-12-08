@@ -24,7 +24,7 @@ Generated from https://sintbot.com/ and its guide pages by scripts/build-zh.mjs,
 
 ### What is SintBot?
 
-A coding assistant that connects a project group to Claude Code or Codex on your own machine. Give it tasks in the group, choose the agent and model, and keep project files and saved notes together.
+A coding assistant that connects a project group to Claude Code or Codex on your own machine. Give it tasks in the group, choose the agent and model, and keep project files and saved notes together. How it differs from Claude Code in Slack and Codex Cloud: the comparison.
 
 ### Which chat platforms can I use?
 
@@ -44,7 +44,7 @@ A Mac with Apple silicon or Intel running macOS 12 or later, and a Claude or Cha
 
 ### Which models can SintBot use?
 
-Use Claude through Claude Code, GPT through Codex, or add DeepSeek, GLM, Kimi or MiniMax to Claude Code with your own API key: pick the preset, paste the key, then choose the model for each group. Other compatible services can use custom endpoints.
+Use Claude through Claude Code, GPT through Codex, or add DeepSeek, GLM, Kimi or MiniMax to Claude Code with your own API key: pick the preset, paste the key, then choose the model for each group. Other compatible services can use custom endpoints. Step by step: Claude Code with a DeepSeek, GLM, Kimi or MiniMax key.
 
 ### What stays when I switch models?
 
@@ -56,15 +56,17 @@ Yes. SintBot is free and open source, with no paid tier and no SintBot account t
 
 Source: https://sintbot.com/guide/install/
 
-## Install SintBot on your Mac
+## Install SintBot on Mac or Windows
 
 Download the desktop app, move it to Applications and open it. Connect Slack or Feishu, or start with a local conversation.
 
-macOS · Node.js included · Codex / Claude Code · Slack · Feishu
+macOS · Windows · Node.js included · Codex / Claude Code · Slack · Feishu
 
 [Install the desktop app](https://sintbot.com/guide/install/#desktop) [Connect Slack](https://sintbot.com/guide/install/#slack)
 
 Also supported: [Feishu](https://sintbot.com/guide/install/#feishu)
+
+No Claude or ChatGPT plan? [Use a DeepSeek, GLM, Kimi or MiniMax key](https://sintbot.com/guide/claude-code-api-key/). Comparing with Claude Code in Slack or Codex Cloud? [See how SintBot differs](https://sintbot.com/guide/claude-code-codex-chat/).
 
 ### Three steps to your first task
 
@@ -118,7 +120,7 @@ Updating the App and updating its service are separate actions. Installing an Ap
 
 ### Connect your project to Slack
 
-Choose a project on your Mac, create your own Slack app from a link that is already filled in, paste two tokens, then send the bot one message. SintBot connects over Socket Mode, so you need no public address, and a free workspace works.
+Choose a project on your computer, create your own Slack app from a link that is already filled in, paste two tokens, then send the bot one message. SintBot connects over Socket Mode, so you need no public address, and a free workspace works.
 
 1. **01**Create app
 2. **02**Two tokens
@@ -157,7 +159,7 @@ Send to the bot in Slack (@mention it in a channel)
 
 Read the first line of this project’s README.md and reply with only that line. Do not change any files.
 
-Check the reply against the first line of the file on your Mac. While the task runs, a progress message in the thread or direct message shows how long it has run and what it is doing; when the answer arrives the progress message goes away, and the answer ends with a grey line giving the time taken, usage and model. To stop a task, send `!stop` (@mention the bot in a channel). Then continue with [working in Slack](https://sintbot.com/guide/usage/#slack-workflow).
+Check the reply against the first line of the file on your computer. While the task runs, a progress message in the thread or direct message shows how long it has run and what it is doing; when the answer arrives the progress message goes away, and the answer ends with a grey line giving the time taken, usage and model. To stop a task, send `!stop` (@mention the bot in a channel). Then continue with [working in Slack](https://sintbot.com/guide/usage/#slack-workflow).
 
 ##### Started with a local conversation? Add Slack
 
@@ -179,7 +181,7 @@ In a channel, @mention the bot and check it was invited; when SintBot says the b
 
 ### Connect your project to Feishu
 
-Choose a project on your Mac, confirm on your phone, then send a task in the new group. Desktop and terminal installations share this setup flow.
+Choose a project on your computer, confirm on your phone, then send a task in the new group. Desktop and terminal installations share this setup flow.
 
 1. **01**Project
 2. **02**Confirm
@@ -198,13 +200,13 @@ If you are not an organization administrator, expand “Organization options” 
 
 #### 02 Confirm with Feishu on your phone
 
-Keep setup open on your Mac. Use the scanner in the Feishu mobile app to scan the code on your own setup page.
+Keep setup open on your computer. Use the scanner in the Feishu mobile app to scan the code on your own setup page.
 
 1. Check the enterprise or team selected on your phone.
 2. Review the app’s team and requested permissions.
 3. Confirm on your phone, then return to your Mac.
 
-These images show setup states. The pictured code is for this walkthrough; use the fresh code on your own Mac to connect.
+These images show setup states. The pictured code is for this walkthrough; use the fresh code on your own computer to connect.
 
 #### 03 Wait for the app and group
 
@@ -218,7 +220,7 @@ Send to your new Feishu project group
 
 Read the first line of this project’s README.md and reply with that line only. Do not change any files.
 
-Compare the reply with the file on your Mac. A correct reply verifies the group, executor and project path together. Continue with the [Feishu group workflow](https://sintbot.com/guide/usage/#feishu-workflow).
+Compare the reply with the file on your computer. A correct reply verifies the group, executor and project path together. Continue with the [Feishu group workflow](https://sintbot.com/guide/usage/#feishu-workflow).
 
 ##### Confirmed on your phone, but no new group?
 
@@ -495,7 +497,7 @@ Source: https://sintbot.com/guide/usage/
 
 USAGE GUIDE
 
-## Your first task on your Mac
+## Your first task on your computer
 
 Open the desktop App and give a task locally, in Slack or in a Feishu group. Choose a project and model, review the result and continue.
 
@@ -521,7 +523,7 @@ Finish the [Slack setup walkthrough](https://sintbot.com/guide/install/#slack) f
 - To stop a task, say stop where the task is. In the task’s thread, @mention the bot with `!stop`: only that thread’s task stops, and queued tasks still run. To stop the whole channel, the current task and everything queued, @mention the bot with `!stop` as a new message in the channel, or use `/sint stop` there. In a direct message, just send `!stop`. Apps declared as a Slack Agent also show Slack’s own Stop button in channel threads; it does the same as `!stop` typed in that thread.
 - If a task could not finish, for example because the service was stopped mid-way, its thread says it did not finish. SintBot never runs it again by itself; send it again if you still need it.
 - In a channel, each thread is its own task. While a task runs, a message in its thread (@mention the bot there) joins that task once the model reads it; the answer arrives in that thread and notes whose follow-ups joined. A new @mention outside that thread waits as a task of its own: its thread says it is queued, and the answer arrives in its own thread. At most two messages wait; beyond that the bot asks you to send again once the current task is done. In a direct message, a message sent while a task runs joins it. To make every message wait instead of joining, turn off busy follow-ups for that project in the console. `!skip` drops the current task and continues with the queue.
-- Send images and files together with the task; they are saved on your Mac for the task to read. Files over 30 MB are not downloaded.
+- Send images and files together with the task; they are saved on your computer for the task to read. Files over 30 MB are not downloaded.
 - Deleting your message cancels it: a waiting message is dropped and a running task stops.
 - The bot can post files and images from the project to the current thread or direct message, and can read earlier messages in the conversation or thread when it needs to. Long answers arrive as several consecutive messages.
 
@@ -691,7 +693,7 @@ Attach an annotated screenshot to the group and keep revisions in the project. R
 
 ##### Continue after browser sign-in
 
-If a browser task needs your sign-in or verification, complete it yourself in the browser on your Mac, then tell SintBot to continue. A browser takeover link in the group is not available in this release. Do not send passwords or verification codes in the conversation.
+If a browser task needs your sign-in or verification, complete it yourself in the browser on your computer, then tell SintBot to continue. A browser takeover link in the group is not available in this release. Do not send passwords or verification codes in the conversation.
 
 07
 
@@ -744,7 +746,7 @@ Source: https://sintbot.com/guide/slack/
 
 ## Slack messages. Local project work.
 
-Send a task in a Slack DM or @mention the bot in a channel. SintBot runs Claude Code or Codex in the project folder on your Mac and sends the answer back. A channel reply stays in the task’s thread.
+Send a task in a Slack DM or @mention the bot in a channel. SintBot runs Claude Code or Codex in the project folder on your computer and sends the answer back. A channel reply stays in the task’s thread.
 
 macOS · Claude Code / Codex · Updated November 22, 2026
 
@@ -756,7 +758,7 @@ SLACK · DIRECT MESSAGES AND CHANNELS
 
 ### Connect your project to Slack
 
-Choose a project on your Mac, create your own Slack app from a link that is already filled in, paste two tokens, then send the bot one message. SintBot connects over Socket Mode, so you need no public address, and a free workspace works.
+Choose a project on your computer, create your own Slack app from a link that is already filled in, paste two tokens, then send the bot one message. SintBot connects over Socket Mode, so you need no public address, and a free workspace works.
 
 1. **01**Create app
 2. **02**Two tokens
@@ -795,7 +797,7 @@ Send to the bot in Slack (@mention it in a channel)
 
 Read the first line of this project’s README.md and reply with only that line. Do not change any files.
 
-Check the reply against the first line of the file on your Mac. While the task runs, a progress message in the thread or direct message shows how long it has run and what it is doing; when the answer arrives the progress message goes away, and the answer ends with a grey line giving the time taken, usage and model. To stop a task, send `!stop` (@mention the bot in a channel). Then continue with [working in Slack](https://sintbot.com/guide/usage/#slack-workflow).
+Check the reply against the first line of the file on your computer. While the task runs, a progress message in the thread or direct message shows how long it has run and what it is doing; when the answer arrives the progress message goes away, and the answer ends with a grey line giving the time taken, usage and model. To stop a task, send `!stop` (@mention the bot in a channel). Then continue with [working in Slack](https://sintbot.com/guide/usage/#slack-workflow).
 
 ##### Started with a local conversation? Add Slack
 
@@ -821,7 +823,7 @@ After the connection is bound, send a separate task:
 
 > Read the first line of the project README and reply with only that line.
 
-Compare the answer with the file on your Mac. Then try “Summarize the Git status without changing any files” before requesting a small, reversible edit. This verifies the platform, project folder and coding agent together.
+Compare the answer with the file on your computer. Then try “Summarize the Git status without changing any files” before requesting a small, reversible edit. This verifies the platform, project folder and coding agent together.
 
 #### Confirm success
 
@@ -856,7 +858,7 @@ Source: https://sintbot.com/guide/feishu/
 
 ## A Feishu group for your project
 
-Send a task in a Feishu project group, and SintBot runs Claude Code or Codex on your own Mac in the folder bound to that group, then posts progress and results back. To set up, choose a project on your Mac and confirm with a scan in the Feishu mobile app; the app and the project group are created for you, and your organization may require an admin to approve. Keep the Mac awake and SintBot running; Feishu and your model service still need the internet.
+Send a task in a Feishu project group, and SintBot runs Claude Code or Codex on your own computer in the folder bound to that group, then posts progress and results back. To set up, choose a project on your computer and confirm with a scan in the Feishu mobile app; the app and the project group are created for you, and your organization may require an admin to approve. Keep the Mac awake and SintBot running; Feishu and your model service still need the internet.
 
 macOS · Claude Code / Codex · Updated November 26, 2026
 
@@ -868,7 +870,7 @@ FEISHU · PROJECT GROUPS
 
 ### Connect your project to Feishu
 
-Choose a project on your Mac, confirm on your phone, then send a task in the new group. Desktop and terminal installations share this setup flow.
+Choose a project on your computer, confirm on your phone, then send a task in the new group. Desktop and terminal installations share this setup flow.
 
 1. **01**Project
 2. **02**Confirm
@@ -887,13 +889,13 @@ If you are not an organization administrator, expand “Organization options” 
 
 #### 02 Confirm with Feishu on your phone
 
-Keep setup open on your Mac. Use the scanner in the Feishu mobile app to scan the code on your own setup page.
+Keep setup open on your computer. Use the scanner in the Feishu mobile app to scan the code on your own setup page.
 
 1. Check the enterprise or team selected on your phone.
 2. Review the app’s team and requested permissions.
 3. Confirm on your phone, then return to your Mac.
 
-These images show setup states. The pictured code is for this walkthrough; use the fresh code on your own Mac to connect.
+These images show setup states. The pictured code is for this walkthrough; use the fresh code on your own computer to connect.
 
 #### 03 Wait for the app and group
 
@@ -907,7 +909,7 @@ Send to your new Feishu project group
 
 Read the first line of this project’s README.md and reply with that line only. Do not change any files.
 
-Compare the reply with the file on your Mac. A correct reply verifies the group, executor and project path together. Continue with the [Feishu group workflow](https://sintbot.com/guide/usage/#feishu-workflow).
+Compare the reply with the file on your computer. A correct reply verifies the group, executor and project path together. Continue with the [Feishu group workflow](https://sintbot.com/guide/usage/#feishu-workflow).
 
 ##### Confirmed on your phone, but no new group?
 
@@ -929,7 +931,7 @@ After the connection is bound, send a separate task:
 
 > Read the first line of the project README and reply with only that line.
 
-Compare the answer with the file on your Mac. Then try “Summarize the Git status without changing any files” before requesting a small, reversible edit. This verifies the platform, project folder and coding agent together.
+Compare the answer with the file on your computer. Then try “Summarize the Git status without changing any files” before requesting a small, reversible edit. This verifies the platform, project folder and coding agent together.
 
 #### Confirm success
 
@@ -962,17 +964,17 @@ Model availability depends on your installed coding agent and configured service
 
 Source: https://sintbot.com/guide/claude-code-codex-chat/
 
-## Run Claude Code or Codex from chat, on your own Mac
+## Run Claude Code or Codex from chat, on your own computer
 
-Send a task in a Slack channel or DM, or a Feishu group. SintBot runs Claude Code or Codex on your Mac, in the project folder bound to that conversation, and replies in the same place. The project does not need to be on GitHub, and the Mac needs no public IP.
+Send a task in a Slack channel or DM, or a Feishu group. SintBot runs Claude Code or Codex on your computer, in the project folder bound to that conversation, and replies in the same place. The project does not need to be on GitHub, and the Mac needs no public IP.
 
 macOS · Claude Code / Codex · Updated December 2, 2026
 
 ### The short answer
 
 - The official Slack integrations work in the cloud. Claude in Slack starts a Claude Code session on claude.ai/code from a GitHub repository; ChatGPT in Slack, which replaced `@Codex`, sends repository work to a Codex Cloud task.
-- To keep the work on your own computer, run an agent on your Mac that listens to the chat. SintBot is a free, open-source app that does this for Slack and Feishu, with Claude Code or Codex.
-- Each conversation is bound to one project folder on your Mac, and each one has its own coding agent and model.
+- To keep the work on your own computer, run an agent on your computer that listens to the chat. SintBot is a free, open-source app that does this for Slack and Feishu, with Claude Code or Codex.
+- Each conversation is bound to one project folder on your computer, and each one has its own coding agent and model.
 
 ### Cloud or your own Mac
 
@@ -980,8 +982,8 @@ Compared from each product’s documentation in November 2026:
 
 |  | Claude in Slack | ChatGPT in Slack | SintBot |
 | --- | --- | --- | --- |
-| Where the work runs | A Claude Code cloud session on claude.ai/code | A Codex Cloud task | Claude Code or Codex on your Mac |
-| Project files | GitHub repositories only | A published, workspace-shared Codex Cloud environment | Any folder on your Mac; GitHub is not needed |
+| Where the work runs | A Claude Code cloud session on claude.ai/code | A Codex Cloud task | Claude Code or Codex on your computer |
+| Project files | GitHub repositories only | A published, workspace-shared Codex Cloud environment | Any folder on your computer; GitHub is not needed |
 | Where you ask | Slack channels it was invited to; not DMs | Enabled Slack channels | Slack channels and DMs, Feishu groups |
 | Models | Claude | OpenAI models in Codex | Claude through Claude Code, GPT through Codex, and other models through compatible endpoints with your own API key |
 | You need | A Pro, Max or Ultra plan and GitHub connected at claude.ai/code | Workspace admin setup and a shared environment | A Mac that stays awake and a Claude or ChatGPT account or a model API key |
@@ -992,11 +994,11 @@ Sources: [Claude in Slack](https://code.claude.com/docs/en/slack) · [Claude Cod
 
 ### How SintBot works
 
-1. SintBot runs in the background on your Mac and keeps an outbound connection to Slack (Socket Mode) or Feishu, so it needs no public IP or open port.
+1. SintBot runs in the background on your computer and keeps an outbound connection to Slack (Socket Mode) or Feishu, so it needs no public IP or open port.
 2. A message in a bound conversation becomes a task. Claude Code or Codex works in that conversation’s project folder, with the model, tools and permissions you set for it.
 3. Status and the answer come back to the same conversation. You can add to a running task, check its status or stop it.
 
-Projects, sessions and logs stay on your Mac and never pass through a SintBot server. Prompts and the code the model reads still go to the model provider you chose.
+Projects, sessions and logs stay on your computer and never pass through a SintBot server. Prompts and the code the model reads still go to the model provider you chose.
 
 ### What you need
 
@@ -1021,7 +1023,7 @@ Projects, sessions and logs stay on your Mac and never pass through a SintBot se
 
 ##### Do my projects need to be on GitHub?
 
-No. Bind any folder on your Mac. A new Feishu group can also start in a new folder named after the group.
+No. Bind any folder on your computer. A new Feishu group can also start in a new folder named after the group.
 
 ##### Can I use DeepSeek, GLM, Kimi or MiniMax?
 
@@ -1039,7 +1041,7 @@ One conversation per project folder, up to 32 project conversations, across Slac
 
 Yes. SintBot is free and open source under the PolyForm Shield 1.0.0 license, with no SintBot account. You pay only for the model plans or API keys you choose.
 
-### Try it on your Mac
+### Try it on your computer
 
 [Download the desktop app and connect a chat →](https://sintbot.com/guide/install/#desktop)
 
@@ -1050,14 +1052,14 @@ Source: https://sintbot.com/guide/claude-code-api-key/
 
 ## Claude Code with your own model API key, from chat
 
-Claude Code can use any Anthropic-compatible model service. The SintBot console has presets for DeepSeek, Zhipu GLM, Kimi and MiniMax: paste your API key, verify it once, and send tasks from Slack or Feishu while Claude Code works on your Mac.
+Claude Code can use any Anthropic-compatible model service. The SintBot console has presets for DeepSeek, Zhipu GLM, Kimi and MiniMax: paste your API key, verify it once, and send tasks from Slack or Feishu while Claude Code works on your computer.
 
 macOS · Claude Code · Updated December 2, 2026
 
 ### The short answer
 
 - Yes. Claude Code is the coding agent; where its model requests go is set by an endpoint and a key. DeepSeek, Zhipu GLM, Kimi and MiniMax each offer an Anthropic-compatible API.
-- In the SintBot console, under Models · Library, pick one and paste your own API key. Then send tasks from Slack or Feishu, and Claude Code works on your Mac. No Claude or ChatGPT subscription, and no Claude sign-in.
+- In the SintBot console, under Models · Library, pick one and paste your own API key. Then send tasks from Slack or Feishu, and Claude Code works on your computer. No Claude or ChatGPT subscription, and no Claude sign-in.
 - For any other Anthropic-compatible service, choose Custom and enter the endpoint, key and model yourself.
 - You pay the model provider on its own terms. SintBot is free and open source, with no SintBot account.
 
@@ -1076,7 +1078,7 @@ Sources: [DeepSeek models and pricing](https://api-docs.deepseek.com/quick_start
 
 ### From scratch
 
-1. Download the SintBot desktop app and open it; it starts the setup page on your Mac. If Claude Code is missing, setup installs it in the background, and falls back to a mainland mirror when the official npm registry is unreachable.
+1. Download the SintBot desktop app and open it; it starts the setup page on your computer. If Claude Code is missing, setup installs it in the background, and falls back to a mainland mirror when the official npm registry is unreachable.
 2. Name the project and connect your chat: Slack with your own app, or Feishu by scanning a QR code. See the [install guide](https://sintbot.com/guide/install/). With no model set up yet the conversation is still created, marked “waiting for a model”.
 3. Open Models · Library in the console, click Add model, choose DeepSeek, Zhipu GLM, Kimi or MiniMax, paste the API key and click Verify key. Save once it shows “Works ✓”. The first model you add becomes the default, and conversations waiting for a model start using it.
 4. Under Groups · Projects, pick the model and thinking depth for the conversation, or send `/model` in the group at any time (a change made during a task applies from the next task).
@@ -1132,7 +1134,7 @@ Send `/hud` in the conversation for the current model’s quota and this convers
 
 Yes. SintBot is free and open source under the PolyForm Shield 1.0.0 license, with no SintBot account. You pay only the model provider you choose.
 
-### Try it on your Mac
+### Try it on your computer
 
 [Download the desktop app and connect a chat →](https://sintbot.com/guide/install/#desktop)
 
@@ -1836,7 +1838,7 @@ To update, open Settings → Software updates in the console. This page is gener
 
 ### SintBot 是什么？
 
-把项目群连接到自己机器上的 Claude Code 或 Codex 的编码助手。在群里派活，按任务选择执行器与模型，让代码、素材和已保存的项目记忆留在同一个项目里。
+把项目群连接到自己机器上的 Claude Code 或 Codex 的编码助手。在群里派活，按任务选择执行器与模型，让代码、素材和已保存的项目记忆留在同一个项目里。和官方的 Slack、云端方案有什么不同，见这篇对比。
 
 ### 可以接入哪些聊天平台？
 
@@ -1856,7 +1858,7 @@ SintBot 可接入飞书群、Slack 的频道和私聊。每个群绑定自己的
 
 ### SintBot 可以使用哪些模型？
 
-通过 Claude Code 使用 Claude，通过 Codex 使用 GPT；也可在 Claude Code 中用自己的 API Key 接入 DeepSeek、GLM、Kimi、MiniMax：选好预设、填入 Key，再按群选型号。其他兼容服务可使用自定义端点。
+通过 Claude Code 使用 Claude，通过 Codex 使用 GPT；也可在 Claude Code 中用自己的 API Key 接入 DeepSeek、GLM、Kimi、MiniMax：选好预设、填入 Key，再按群选型号。其他兼容服务可使用自定义端点。具体步骤见用国产模型 API Key 跑 Claude Code。
 
 ### 换模型之后，什么会保留？
 
@@ -1868,13 +1870,15 @@ SintBot 可接入飞书群、Slack 的频道和私聊。每个群绑定自己的
 
 Source: https://sintbot.com/zh/guide/install/
 
-## 在 Mac 上安装 SintBot
+## 在 Mac 或 Windows 上安装 SintBot
 
 下载桌面 App，拖入应用程序，打开即可开始接入。先在本机对话，也可以用手机扫码连接飞书。
 
-macOS · 自带 Node.js · Codex / Claude Code · 飞书可选
+macOS · Windows · 自带 Node.js · Codex / Claude Code · 飞书可选
 
 [安装桌面 App](https://sintbot.com/zh/guide/install/#desktop) [查看飞书接入图解](https://sintbot.com/zh/guide/install/#feishu)
+
+没有 Claude 或 ChatGPT 订阅？[用国产模型 API Key](https://sintbot.com/zh/guide/claude-code-api-key/)。在比较官方的 Slack 或云端方案？[看看有什么不同](https://sintbot.com/zh/guide/claude-code-codex-chat/)。
 
 ### 三个步骤，开始使用
 
@@ -2301,7 +2305,7 @@ Source: https://sintbot.com/zh/guide/usage/
 
 使用说明
 
-## 在 Mac 上开始第一项工作
+## 在自己的电脑上开始第一项工作
 
 打开桌面 App，在本机对话或飞书项目群里交代任务。选择项目与模型，核对结果，再继续下一步。
 

@@ -40,7 +40,7 @@ Full coverage (user 2026-11-30: monitor every page, button and main interaction)
 
 ## Google Ads API page (user decision, 2026-12-07)
 
-`keyword-research.html` (English and Chinese on one page, styled like the legal pages) is the application home page for the Google Ads API brand verification: an internal tool, SintBot Keyword Research, that reads keyword statistics from SintBot's own Google Ads account. `privacy.html` has a matching section in both languages. Keep both true to what the tool actually does (read-only keyword planning, own account only, nothing shared); if it ever changes campaigns or touches other accounts, update both pages first. `track.js` names the page `keyword-research`. It is linked only from the privacy page.
+`keyword-research.html` (English and Chinese on one page, styled like the legal pages) is the application home page for the Google Ads API brand verification: an internal tool, SintBot Keyword Research, that reads keyword statistics from SintBot's own Google Ads account. `privacy.html` has a matching section in both languages. Keep both true to what the tool actually does (read-only keyword planning, own account only, nothing shared); if it ever changes campaigns or touches other accounts, update both pages first. `track.js` names the page `keyword-research`. It is linked only from the privacy page. Since 2026-12-09 it carries `noindex` and is left out of the sitemap (listed in `NOT_PAGES` of `check-lastmod.mjs`); the address stays live for the API record.
 
 ## Changes and validation
 
