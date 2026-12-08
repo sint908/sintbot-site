@@ -1,22 +1,22 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://sintbot.com/</loc><lastmod>2026-12-05</lastmod></url>
-  <url><loc>https://sintbot.com/zh/</loc><lastmod>2026-12-05</lastmod></url>
+  <url><loc>https://sintbot.com/</loc><lastmod>2026-12-08</lastmod></url>
+  <url><loc>https://sintbot.com/zh/</loc><lastmod>2026-12-08</lastmod></url>
   <url><loc>https://sintbot.com/terms.html</loc><lastmod>2026-11-28</lastmod></url>
   <url><loc>https://sintbot.com/privacy.html</loc><lastmod>2026-12-07</lastmod></url>
   <url><loc>https://sintbot.com/keyword-research.html</loc><lastmod>2026-12-07</lastmod></url>
-  <url><loc>https://sintbot.com/guide/install/</loc><lastmod>2026-12-05</lastmod></url>
+  <url><loc>https://sintbot.com/guide/install/</loc><lastmod>2026-12-08</lastmod></url>
   <url><loc>https://sintbot.com/guide/usage/</loc><lastmod>2026-12-05</lastmod></url>
-  <url><loc>https://sintbot.com/zh/guide/install/</loc><lastmod>2026-12-05</lastmod></url>
+  <url><loc>https://sintbot.com/zh/guide/install/</loc><lastmod>2026-12-08</lastmod></url>
   <url><loc>https://sintbot.com/zh/guide/usage/</loc><lastmod>2026-12-05</lastmod></url>
   <url><loc>https://sintbot.com/guide/slack/</loc><lastmod>2026-12-02</lastmod></url>
   <url><loc>https://sintbot.com/guide/feishu/</loc><lastmod>2026-12-02</lastmod></url>
   <url><loc>https://sintbot.com/zh/guide/slack/</loc><lastmod>2026-12-02</lastmod></url>
   <url><loc>https://sintbot.com/zh/guide/feishu/</loc><lastmod>2026-12-02</lastmod></url>
-  <url><loc>https://sintbot.com/guide/claude-code-codex-chat/</loc><lastmod>2026-12-02</lastmod></url>
-  <url><loc>https://sintbot.com/zh/guide/claude-code-codex-chat/</loc><lastmod>2026-12-02</lastmod></url>
-  <url><loc>https://sintbot.com/guide/claude-code-api-key/</loc><lastmod>2026-12-02</lastmod></url>
-  <url><loc>https://sintbot.com/zh/guide/claude-code-api-key/</loc><lastmod>2026-12-02</lastmod></url>
+  <url><loc>https://sintbot.com/guide/claude-code-codex-chat/</loc><lastmod>2026-12-08</lastmod></url>
+  <url><loc>https://sintbot.com/zh/guide/claude-code-codex-chat/</loc><lastmod>2026-12-08</lastmod></url>
+  <url><loc>https://sintbot.com/guide/claude-code-api-key/</loc><lastmod>2026-12-08</lastmod></url>
+  <url><loc>https://sintbot.com/zh/guide/claude-code-api-key/</loc><lastmod>2026-12-08</lastmod></url>
   <url><loc>https://sintbot.com/changelog/</loc><lastmod>2026-12-05</lastmod></url>
   <url><loc>https://sintbot.com/zh/changelog/</loc><lastmod>2026-12-05</lastmod></url>
 </urlset>

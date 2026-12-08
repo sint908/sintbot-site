@@ -134,8 +134,8 @@ function jsonLd(lang) {
       downloadUrl: DMG,
       installUrl: lang === "zh" ? `${SITE}/zh/guide/install/` : `${SITE}/guide/install/`,
       softwareRequirements: lang === "zh"
-        ? "macOS 12 及以上的 Mac（M 芯片或 Intel 芯片），或 Windows 10（1809 及以上）、Windows 11 的 x64 电脑（预览）；Claude 或 ChatGPT 账号，或模型 API Key（Claude Code、Codex 由接入页自动安装）"
-        : "Mac with Apple silicon or Intel, macOS 12 or later, or (preview) an x64 PC with Windows 10 version 1809 or later or Windows 11; a Claude or ChatGPT account or a model API key (setup installs Claude Code and Codex)",
+        ? "macOS 12 及以上的 Mac（M 芯片或 Intel 芯片），或 Windows 10（1809 及以上）、Windows 11 的 x64 电脑；Claude 或 ChatGPT 账号，或模型 API Key（Claude Code、Codex 由接入页自动安装）"
+        : "Mac with Apple silicon or Intel, macOS 12 or later, or an x64 PC with Windows 10 version 1809 or later or Windows 11; a Claude or ChatGPT account or a model API key (setup installs Claude Code and Codex)",
       author: { "@id": publisherId },
       creator: { "@id": publisherId },
       // Same entity elsewhere: only public pages that are SintBot itself (cc-bot is a separate project).
@@ -197,13 +197,13 @@ function facts(lang) {
 
 - 费用：免费开源，没有付费版，不用注册 SintBot 账号。费用只来自你自己选的模型套餐或 API Key。
 - 许可：PolyForm Shield 1.0.0（https://polyformproject.org/licenses/shield/1.0.0）。
-- 运行环境：macOS 12 及以上的 Mac（M 芯片或 Intel 芯片）；Windows 10（1809 及以上）和 Windows 11 的 x64 电脑可用预览版（下载安装程序，或在 PowerShell 里一行命令安装；没有桌面 App）；需要一个 Claude 或 ChatGPT 账号，或一个模型 API Key，Claude Code 和 Codex 由接入页自动安装。
+- 运行环境：macOS 12 及以上的 Mac（M 芯片或 Intel 芯片）；Windows 10（1809 及以上）和 Windows 11 的 x64 电脑（下载安装程序，或在 PowerShell 里一行命令安装；没有桌面 App）；需要一个 Claude 或 ChatGPT 账号，或一个模型 API Key，Claude Code 和 Codex 由接入页自动安装。
 - 聊天平台：飞书群、Slack 的频道和私聊；也可以不接聊天平台，在 App 里本机对话。
 - 模型：通过 Claude Code 用 Claude，通过 Codex 用 GPT；GLM、MiniMax、DeepSeek、Kimi 等通过兼容端点和自己的 API Key 接入。
 - 安装（推荐，桌面版 ${DESKTOP}）：下载 ${DMG} （Intel 芯片：${DMG.replace('_aarch64.dmg', '_x64.dmg')}），把 SintBot 拖进「应用程序」后打开。App 自带 SintBot 服务和 Node.js。
 - 安装（终端，需要 Node.js 22 及以上）：\`curl -fsSL ${SITE}/install.sh | bash\`，后续步骤见 ${SITE}/zh/guide/install/#terminal
-- 安装（Windows 预览，安装程序）：下载 ${EXE} 后双击运行。安装程序没有代码签名，Windows 提示时点「更多信息」→「仍要运行」。自带 Node.js，不需要管理员权限，装好后在后台运行并打开本机接入页，说明见 ${SITE}/zh/guide/install/#windows
-- 安装（Windows 预览，PowerShell，没有 Node.js 22 时自己取一份）：\`irm ${SITE}/install.ps1 | iex\`，装好后在后台运行并打开本机接入页，说明见 ${SITE}/zh/guide/install/#windows-terminal
+- 安装（Windows，安装程序）：下载 ${EXE} 后双击运行。安装程序没有代码签名，Windows 提示时点「更多信息」→「仍要运行」。自带 Node.js，不需要管理员权限，装好后在后台运行并打开本机接入页，说明见 ${SITE}/zh/guide/install/#windows
+- 安装（Windows，PowerShell，没有 Node.js 22 时自己取一份）：\`irm ${SITE}/install.ps1 | iex\`，装好后在后台运行并打开本机接入页，说明见 ${SITE}/zh/guide/install/#windows-terminal
 - 当前版本：服务 ${VERSION}（npm 包 \`sintbot\`），桌面版 ${DESKTOP}。
 - 更新：在控制台「设置 → 软件更新」里完成。
 - 数据：项目、笔记和设置是你自己电脑上的普通文件；聊天平台和模型服务需要联网。
@@ -212,13 +212,13 @@ function facts(lang) {
 
 - Cost: free and open source, with no paid tier and no SintBot account. The only costs are the model plans or API keys you choose.
 - License: PolyForm Shield 1.0.0 (https://polyformproject.org/licenses/shield/1.0.0).
-- Runs on: Macs with Apple silicon or Intel, macOS 12 or later; in preview on x64 PCs with Windows 10 version 1809 or later or Windows 11 (an installer, or one PowerShell command; no desktop app); needs a Claude or ChatGPT account or a model API key, and setup installs Claude Code and Codex.
+- Runs on: Macs with Apple silicon or Intel, macOS 12 or later; x64 PCs with Windows 10 version 1809 or later or Windows 11 (an installer, or one PowerShell command; no desktop app); needs a Claude or ChatGPT account or a model API key, and setup installs Claude Code and Codex.
 - Chat platforms: Slack channels and direct messages, and Feishu groups; or a local conversation in the app with no chat account.
 - Models: Claude through Claude Code, GPT through Codex; GLM, MiniMax, DeepSeek, Kimi and other services through compatible endpoints and your own API keys.
 - Install (recommended, desktop app ${DESKTOP}): download ${DMG} (Intel: ${DMG.replace('_aarch64.dmg', '_x64.dmg')}), move SintBot to Applications and open it. The app includes the SintBot service and Node.js.
 - Install (terminal, needs Node.js 22+): \`curl -fsSL ${SITE}/install.sh | bash\`, then follow ${SITE}/guide/install/#terminal
-- Install (Windows preview, installer): download ${EXE} and double-click it. The installer is not code-signed: when Windows says it protected your PC, choose More info, then Run anyway. It includes Node.js, needs no administrator rights, runs in the background and opens local setup, see ${SITE}/guide/install/#windows
-- Install (Windows preview, PowerShell, fetches Node.js 22 itself when there is none): \`irm ${SITE}/install.ps1 | iex\`; it runs in the background and opens local setup, see ${SITE}/guide/install/#windows-terminal
+- Install (Windows, installer): download ${EXE} and double-click it. The installer is not code-signed: when Windows says it protected your PC, choose More info, then Run anyway. It includes Node.js, needs no administrator rights, runs in the background and opens local setup, see ${SITE}/guide/install/#windows
+- Install (Windows, PowerShell, fetches Node.js 22 itself when there is none): \`irm ${SITE}/install.ps1 | iex\`; it runs in the background and opens local setup, see ${SITE}/guide/install/#windows-terminal
 - Current versions: service ${VERSION} (npm package \`sintbot\`), desktop app ${DESKTOP}.
 - Updates: from the console, Settings → Software updates.
 - Data: projects, notes and settings are ordinary files on your own computer; chat platforms and model services need a network connection.
