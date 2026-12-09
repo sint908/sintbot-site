@@ -11,11 +11,11 @@ Generated from https://sintbot.com/ and its guide pages by scripts/build-zh.mjs,
 - Runs on: Macs with Apple silicon or Intel, macOS 12 or later; x64 PCs with Windows 10 version 1809 or later or Windows 11 (an installer, or one PowerShell command; no desktop app); needs a Claude or ChatGPT account or a model API key, and setup installs Claude Code and Codex.
 - Chat platforms: Slack channels and direct messages, and Feishu groups; or a local conversation in the app with no chat account.
 - Models: Claude through Claude Code, GPT through Codex; GLM, MiniMax, DeepSeek, Kimi and other services through compatible endpoints and your own API keys.
-- Install (recommended, desktop app 0.2.2): download https://github.com/sint908/sintbot-desktop/releases/latest/download/SintBot_0.2.2_aarch64.dmg (Intel: https://github.com/sint908/sintbot-desktop/releases/latest/download/SintBot_0.2.2_x64.dmg), move SintBot to Applications and open it. The app includes the SintBot service and Node.js.
+- Install (recommended, desktop app 0.2.3): download https://github.com/sint908/sintbot-desktop/releases/latest/download/SintBot_0.2.3_aarch64.dmg (Intel: https://github.com/sint908/sintbot-desktop/releases/latest/download/SintBot_0.2.3_x64.dmg), move SintBot to Applications and open it. The app includes the SintBot service and Node.js.
 - Install (terminal, needs Node.js 22+): `curl -fsSL https://sintbot.com/install.sh | bash`, then follow https://sintbot.com/guide/install/#terminal
 - Install (Windows, installer): download https://github.com/sintlab/sintbot/releases/download/setup-win-1/SintBot-Setup-x64.exe and double-click it. The installer is not code-signed: when Windows says it protected your PC, choose More info, then Run anyway. It includes Node.js, needs no administrator rights, runs in the background and opens local setup, see https://sintbot.com/guide/install/#windows
 - Install (Windows, PowerShell, fetches Node.js 22 itself when there is none): `irm https://sintbot.com/install.ps1 | iex`; it runs in the background and opens local setup, see https://sintbot.com/guide/install/#windows-terminal
-- Current versions: service 1.5.16 (npm package `sintbot`), desktop app 0.2.2.
+- Current versions: service 1.5.16 (npm package `sintbot`), desktop app 0.2.3.
 - Updates: from the console, Settings → Software updates.
 - Data: projects, notes and settings are ordinary files on your own computer; chat platforms and model services need a network connection.
 - Author and publisher: SintLab.
@@ -70,9 +70,9 @@ No Claude or ChatGPT plan? [Use a DeepSeek, GLM, Kimi or MiniMax key](https://si
 
 ### Three steps to your first task
 
-For Macs with Apple silicon or Intel running macOS 12 or later. App 0.2.2 includes SintBot and Node.js; no separate Node.js or npm installation is needed. There is no need to install Codex or Claude Code first: setup installs whichever is missing in the background. After setup, sign in with a Claude or ChatGPT account, or add an API key, under Models in the console.
+For Macs with Apple silicon or Intel running macOS 12 or later. App 0.2.3 includes SintBot and Node.js; no separate Node.js or npm installation is needed. There is no need to install Codex or Claude Code first: setup installs whichever is missing in the background. After setup, sign in with a Claude or ChatGPT account, or add an API key, under Models in the console.
 
-[Download for Mac Apple silicon](https://github.com/sint908/sintbot-desktop/releases/latest/download/SintBot_0.2.2_aarch64.dmg) [Intel Mac? Get the Intel version](https://github.com/sint908/sintbot-desktop/releases/latest/download/SintBot_0.2.2_x64.dmg)
+[Download for Mac Apple silicon](https://github.com/sint908/sintbot-desktop/releases/latest/download/SintBot_0.2.3_aarch64.dmg) [Intel Mac? Get the Intel version](https://github.com/sint908/sintbot-desktop/releases/latest/download/SintBot_0.2.3_x64.dmg)
 
 #### 01 Move SintBot to Applications
 
@@ -1835,11 +1835,11 @@ To update, open Settings → Software updates in the console. This page is gener
 - 运行环境：macOS 12 及以上的 Mac（M 芯片或 Intel 芯片）；Windows 10（1809 及以上）和 Windows 11 的 x64 电脑（下载安装程序，或在 PowerShell 里一行命令安装；没有桌面 App）；需要一个 Claude 或 ChatGPT 账号，或一个模型 API Key，Claude Code 和 Codex 由接入页自动安装。
 - 聊天平台：飞书群、Slack 的频道和私聊；也可以不接聊天平台，在 App 里本机对话。
 - 模型：通过 Claude Code 用 Claude，通过 Codex 用 GPT；GLM、MiniMax、DeepSeek、Kimi 等通过兼容端点和自己的 API Key 接入。
-- 安装（推荐，桌面版 0.2.2）：下载 https://github.com/sint908/sintbot-desktop/releases/latest/download/SintBot_0.2.2_aarch64.dmg （Intel 芯片：https://github.com/sint908/sintbot-desktop/releases/latest/download/SintBot_0.2.2_x64.dmg），把 SintBot 拖进「应用程序」后打开。App 自带 SintBot 服务和 Node.js。
+- 安装（推荐，桌面版 0.2.3）：下载 https://github.com/sint908/sintbot-desktop/releases/latest/download/SintBot_0.2.3_aarch64.dmg （Intel 芯片：https://github.com/sint908/sintbot-desktop/releases/latest/download/SintBot_0.2.3_x64.dmg），把 SintBot 拖进「应用程序」后打开。App 自带 SintBot 服务和 Node.js。
 - 安装（终端，需要 Node.js 22 及以上）：`curl -fsSL https://sintbot.com/install.sh | bash`，后续步骤见 https://sintbot.com/zh/guide/install/#terminal
 - 安装（Windows，安装程序）：下载 https://github.com/sintlab/sintbot/releases/download/setup-win-1/SintBot-Setup-x64.exe 后双击运行。安装程序没有代码签名，Windows 提示时点「更多信息」→「仍要运行」。自带 Node.js，不需要管理员权限，装好后在后台运行并打开本机接入页，说明见 https://sintbot.com/zh/guide/install/#windows
 - 安装（Windows，PowerShell，没有 Node.js 22 时自己取一份）：`irm https://sintbot.com/install.ps1 | iex`，装好后在后台运行并打开本机接入页，说明见 https://sintbot.com/zh/guide/install/#windows-terminal
-- 当前版本：服务 1.5.16（npm 包 `sintbot`），桌面版 0.2.2。
+- 当前版本：服务 1.5.16（npm 包 `sintbot`），桌面版 0.2.3。
 - 更新：在控制台「设置 → 软件更新」里完成。
 - 数据：项目、笔记和设置是你自己电脑上的普通文件；聊天平台和模型服务需要联网。
 - 作者和发布方：SintLab。
@@ -1892,9 +1892,9 @@ macOS · Windows · 自带 Node.js · Codex / Claude Code · 飞书可选
 
 ### 三个步骤，开始使用
 
-支持 macOS 12 及以上的 Mac，M 芯片和 Intel 芯片均可。App 0.2.2 内置 SintBot 和 Node.js，无需另装 Node.js 或运行 npm。Codex、Claude Code 不用先装：接入页会在后台装好缺的那个；接入后在控制台「模型 · 库」登录 Claude 或 ChatGPT 账号，或添加 API Key。
+支持 macOS 12 及以上的 Mac，M 芯片和 Intel 芯片均可。App 0.2.3 内置 SintBot 和 Node.js，无需另装 Node.js 或运行 npm。Codex、Claude Code 不用先装：接入页会在后台装好缺的那个；接入后在控制台「模型 · 库」登录 Claude 或 ChatGPT 账号，或添加 API Key。
 
-[下载 Mac 桌面版 M 芯片](https://github.com/sint908/sintbot-desktop/releases/latest/download/SintBot_0.2.2_aarch64.dmg) [Intel 芯片的 Mac？下载 Intel 版](https://github.com/sint908/sintbot-desktop/releases/latest/download/SintBot_0.2.2_x64.dmg)
+[下载 Mac 桌面版 M 芯片](https://github.com/sint908/sintbot-desktop/releases/latest/download/SintBot_0.2.3_aarch64.dmg) [Intel 芯片的 Mac？下载 Intel 版](https://github.com/sint908/sintbot-desktop/releases/latest/download/SintBot_0.2.3_x64.dmg)
 
 #### 01 把 SintBot 拖入应用程序
 
