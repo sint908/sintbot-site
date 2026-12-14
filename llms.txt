@@ -48,7 +48,7 @@ Generated from https://sintbot.com/ by scripts/build-zh.mjs — the same facts a
 
 ### What is SintBot?
 
-A coding assistant that connects a project group to Claude Code or Codex on your own machine. Give it tasks in the group, choose the agent and model, and keep project files and saved notes together. How it differs from Claude Code in Slack and Codex Cloud: the comparison.
+A coding assistant that connects a project group to Claude Code or Codex on your own machine. Give it tasks in the group, choose the agent and model, and keep project files and saved notes together. How it differs from Claude Tag (which replaced Claude Code in Slack) and Codex Cloud: the comparison.
 
 ### Which chat platforms can I use?
 

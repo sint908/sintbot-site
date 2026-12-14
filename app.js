@@ -190,7 +190,7 @@
     "zh": "SintBot 是什么？"
   },
   "faq.1.a": {
-    "en": "A coding assistant that connects a project group to Claude Code or Codex on your own machine. Give it tasks in the group, choose the agent and model, and keep project files and saved notes together. How it differs from Claude Code in Slack and Codex Cloud: <a href=\"/guide/claude-code-codex-chat/\">the comparison</a>.",
+    "en": "A coding assistant that connects a project group to Claude Code or Codex on your own machine. Give it tasks in the group, choose the agent and model, and keep project files and saved notes together. How it differs from Claude Tag (which replaced Claude Code in Slack) and Codex Cloud: <a href=\"/guide/claude-code-codex-chat/\">the comparison</a>.",
     "zh": "把项目群连接到自己机器上的 Claude Code 或 Codex 的编码助手。在群里派活，按任务选择执行器与模型，让代码、素材和已保存的项目记忆留在同一个项目里。和官方的 Slack、云端方案有什么不同，见<a href=\"/zh/guide/claude-code-codex-chat/\">这篇对比</a>。"
   },
   "faq.9.q": {

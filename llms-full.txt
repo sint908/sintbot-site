@@ -24,7 +24,7 @@ Generated from https://sintbot.com/ and its guide pages by scripts/build-zh.mjs,
 
 ### What is SintBot?
 
-A coding assistant that connects a project group to Claude Code or Codex on your own machine. Give it tasks in the group, choose the agent and model, and keep project files and saved notes together. How it differs from Claude Code in Slack and Codex Cloud: the comparison.
+A coding assistant that connects a project group to Claude Code or Codex on your own machine. Give it tasks in the group, choose the agent and model, and keep project files and saved notes together. How it differs from Claude Tag (which replaced Claude Code in Slack) and Codex Cloud: the comparison.
 
 ### Which chat platforms can I use?
 
@@ -66,7 +66,7 @@ macOS · Windows · Node.js included · Codex / Claude Code · Slack · Feishu
 
 Also supported: [Feishu](https://sintbot.com/guide/install/#feishu)
 
-No Claude or ChatGPT plan? [Use a DeepSeek, GLM, Kimi or MiniMax key](https://sintbot.com/guide/claude-code-api-key/). Comparing with Claude Code in Slack or Codex Cloud? [See how SintBot differs](https://sintbot.com/guide/claude-code-codex-chat/).
+No Claude or ChatGPT plan? [Use a DeepSeek, GLM, Kimi or MiniMax key](https://sintbot.com/guide/claude-code-api-key/). Comparing with Claude Tag (formerly Claude Code in Slack) or Codex Cloud? [See how SintBot differs](https://sintbot.com/guide/claude-code-codex-chat/).
 
 ### Three steps to your first task
 
@@ -972,25 +972,25 @@ macOS · Claude Code / Codex · Updated December 2, 2026
 
 ### The short answer
 
-- The official Slack integrations work in the cloud. Claude in Slack starts a Claude Code session on claude.ai/code from a GitHub repository; ChatGPT in Slack, which replaced `@Codex`, sends repository work to a Codex Cloud task.
+- The official Slack integrations work in the cloud. Claude Tag, which replaced Claude Code in Slack in October 2026, works on GitHub repositories in a cloud sandbox for each thread; ChatGPT in Slack, which replaced `@Codex`, sends repository work to a Codex Cloud task.
 - To keep the work on your own computer, run an agent on your computer that listens to the chat. SintBot is a free, open-source app that does this for Slack and Feishu, with Claude Code or Codex.
 - Each conversation is bound to one project folder on your computer, and each one has its own coding agent and model.
 
-### Cloud or your own Mac
+### Cloud or your own computer
 
-Compared from each product’s documentation in November 2026:
+Compared from each product’s documentation, last checked in December 2026:
 
-|  | Claude in Slack | ChatGPT in Slack | SintBot |
+|  | Claude Tag | ChatGPT in Slack | SintBot |
 | --- | --- | --- | --- |
-| Where the work runs | A Claude Code cloud session on claude.ai/code | A Codex Cloud task | Claude Code or Codex on your computer |
-| Project files | GitHub repositories only | A published, workspace-shared Codex Cloud environment | Any folder on your computer; GitHub is not needed |
-| Where you ask | Slack channels it was invited to; not DMs | Enabled Slack channels | Slack channels and DMs, Feishu groups |
+| Where the work runs | A cloud sandbox for each Slack thread | A Codex Cloud task | Claude Code or Codex on your computer |
+| Project files | GitHub repositories granted to the Claude GitHub App | A published, workspace-shared Codex Cloud environment | Any folder on your computer; GitHub is not needed |
+| Where you ask | Slack channels and DMs | Enabled Slack channels | Slack channels and DMs, Feishu groups |
 | Models | Claude | OpenAI models in Codex | Claude through Claude Code, GPT through Codex, and other models through compatible endpoints with your own API key |
-| You need | A Pro, Max or Ultra plan and GitHub connected at claude.ai/code | Workspace admin setup and a shared environment | A Mac that stays awake and a Claude or ChatGPT account or a model API key |
+| You need | A Team or Enterprise plan, set up by the organization owner with a Slack admin and a GitHub admin | Workspace admin setup and a shared environment | A computer that stays awake and a Claude or ChatGPT account or a model API key |
 
 Claude Code also has channels, a research preview that relays Telegram, Discord or iMessage to a Claude Code session you keep open on your computer; Slack is not one of them.
 
-Sources: [Claude in Slack](https://code.claude.com/docs/en/slack) · [Claude Code channels](https://code.claude.com/docs/en/channels) · [ChatGPT in Slack](https://learn.chatgpt.com/docs/third-party/slack). These products change; check their pages for the current details.
+Sources: [Claude Tag](https://claude.com/docs/claude-tag/overview) · [Claude Code channels](https://code.claude.com/docs/en/channels) · [ChatGPT in Slack](https://learn.chatgpt.com/docs/third-party/slack). These products change; check their pages for the current details.
 
 ### How SintBot works
 
@@ -1033,7 +1033,7 @@ Yes, through Claude Code, with no Claude subscription: add the model under Model
 
 Yes, per conversation, on its card in the console. Switching the coding agent starts a fresh conversation; project files and saved notes stay.
 
-##### How many projects can one Mac serve?
+##### How many projects can one computer serve?
 
 One conversation per project folder, up to 32 project conversations, across Slack and Feishu.
 
@@ -2802,33 +2802,33 @@ macOS · Claude Code / Codex · 更新于 2026-12-02
 
 ### 简短回答
 
-- 在飞书群或 Slack 里发消息，SintBot 在你的 Mac 上常驻、用长连接收消息，交给本机的 Claude Code 或 Codex 执行。飞书扫码后会自动建好应用和项目群。
-- 一个群绑定 Mac 上的一个项目目录，每个群单独选执行器和型号。
+- 在飞书群或 Slack 里发消息，SintBot 在你的电脑上常驻、用长连接收消息，交给本机的 Claude Code 或 Codex 执行。飞书扫码后会自动建好应用和项目群。
+- 一个群绑定电脑上的一个项目目录，每个群单独选执行器和型号。
 - 模型可以用 Claude、GPT，也可以用 DeepSeek、GLM、Kimi、MiniMax 等，在控制台填自己的 API Key。
 - 免费开源，没有 SintBot 账号；费用只来自你选的模型套餐或 API Key。
 
 ### 云端还是本机
 
-Slack 里的 Claude 和 ChatGPT 是官方接入，工作都在云端。按 2026 年 11 月各产品文档对比：
+Slack 里的 Claude（Claude Tag，2026 年 10 月取代了原来的 Claude Code in Slack）和 ChatGPT 是官方接入，工作都在云端。按各产品文档对比，2026 年 12 月核对：
 
 |  | Slack 里的 Claude / ChatGPT | SintBot |
 | --- | --- | --- |
-| 在哪执行 | Claude Code 云端会话（claude.ai/code）或 Codex Cloud 任务 | 你自己的 Mac |
-| 项目文件 | GitHub 仓库，或工作区共享的云端环境 | Mac 上任意目录，不用放到 GitHub |
-| 在哪派活 | Slack 频道 | 飞书群，Slack 频道和私聊 |
+| 在哪执行 | 云端沙盒（Claude Tag 每个话题一个）或 Codex Cloud 任务 | 你自己的电脑 |
+| 项目文件 | GitHub 仓库，或工作区共享的云端环境 | 电脑上任意目录，不用放到 GitHub |
+| 在哪派活 | Slack 频道和私聊 | 飞书群，Slack 频道和私聊 |
 | 模型 | Claude，或 Codex 里的 OpenAI 模型 | Claude、GPT，以及经兼容接口使用的国产模型 |
 
 Claude Code 另有 channels（研究预览），可以把 Telegram、Discord、iMessage 的消息转给你电脑上开着的 Claude Code 会话，不包括飞书和 Slack。
 
-来源：[Claude in Slack](https://code.claude.com/docs/en/slack) · [Claude Code channels](https://code.claude.com/docs/en/channels) · [ChatGPT in Slack](https://learn.chatgpt.com/docs/third-party/slack)。这些产品会更新，以各自页面为准。
+来源：[Claude Tag](https://claude.com/docs/claude-tag/overview) · [Claude Code channels](https://code.claude.com/docs/en/channels) · [ChatGPT in Slack](https://learn.chatgpt.com/docs/third-party/slack)。这些产品会更新，以各自页面为准。
 
 ### 工作方式
 
-1. SintBot 在 Mac 后台运行，主动连到飞书或 Slack（Socket Mode），不需要公网 IP，也不用开端口。
+1. SintBot 在电脑后台运行，主动连到飞书或 Slack（Socket Mode），不需要公网 IP，也不用开端口。
 2. 绑定群里的一条消息就是一个任务。Claude Code 或 Codex 在这个群的项目目录里工作，用你为它设好的型号、工具和权限。
 3. 进度和结果回到同一个群。任务进行中可以继续补充，也可以查状态或停止。
 
-项目、会话和日志都留在你的 Mac 上，不经过 SintBot 的服务器；提示词和模型读到的代码仍会发给你选的模型服务。
+项目、会话和日志都留在你的电脑上，不经过 SintBot 的服务器；提示词和模型读到的代码仍会发给你选的模型服务。
 
 ### 需要准备
 
@@ -2852,7 +2852,7 @@ Claude Code 另有 channels（研究预览），可以把 Telegram、Discord、i
 
 ##### 项目一定要放到 GitHub 吗？
 
-不用。绑定 Mac 上任意目录即可；新建的飞书群也可以直接用一个按群名新建的文件夹。
+不用。绑定电脑上任意目录即可；新建的飞书群也可以直接用一个按群名新建的文件夹。
 
 ##### 能用 DeepSeek 这类国产模型吗？
 
@@ -2862,7 +2862,7 @@ Claude Code 另有 channels（研究预览），可以把 Telegram、Discord、i
 
 能，按群在控制台群卡上改。换执行器会开新对话，项目文件和已保存的笔记都在。
 
-##### 一台 Mac 能管几个项目？
+##### 一台电脑能管几个项目？
 
 每个群一个项目目录，飞书、Slack 合计最多 32 个项目会话。
 
@@ -2870,7 +2870,7 @@ Claude Code 另有 channels（研究预览），可以把 Telegram、Discord、i
 
 不收费。SintBot 免费开源，许可为 PolyForm Shield 1.0.0，没有 SintBot 账号；费用只来自你选的模型套餐或 API Key。
 
-### 在自己的 Mac 上试试
+### 在自己的电脑上试试
 
 [下载桌面版并接入聊天平台 →](https://sintbot.com/zh/guide/install/#desktop)
 
