@@ -748,11 +748,11 @@ Source: https://sintbot.com/guide/slack/
 
 Send a task in a Slack DM or @mention the bot in a channel. SintBot runs Claude Code or Codex in the project folder on your computer and sends the answer back. A channel reply stays in the task’s thread.
 
-macOS · Claude Code / Codex · Updated November 22, 2026
+macOS · Windows · Claude Code / Codex · Updated December 13, 2026
 
 ### Before you start
 
-Use a Mac that stays awake, and have a Claude or ChatGPT account or a model API key. Setup installs Claude Code and Codex if they are missing, and the desktop app includes Node.js. Follow the [download and first-launch steps](https://sintbot.com/guide/install/#desktop) before connecting a chat platform.
+Use a computer that stays awake, and have a Claude or ChatGPT account or a model API key. Setup installs Claude Code and Codex if they are missing, and the desktop app includes Node.js. Follow the [download and first-launch steps](https://sintbot.com/guide/install/#desktop) before connecting a chat platform.
 
 SLACK · DIRECT MESSAGES AND CHANNELS
 
@@ -767,7 +767,7 @@ Choose a project on your computer, create your own Slack app from a link that is
 
 **Before you start**
 
-Have a Claude or ChatGPT account, or a model API key: setup installs Codex and Claude Code, and you sign in or add the key under Models in the console. You need permission to install apps in the Slack workspace; if yours needs admin approval, create a free workspace of your own. One Slack app serves one Mac.
+Have a Claude or ChatGPT account, or a model API key: setup installs Codex and Claude Code, and you sign in or add the key under Models in the console. You need permission to install apps in the Slack workspace; if yours needs admin approval, create a free workspace of your own. One Slack app serves one computer.
 
 #### 01 Create the app from the setup page
 
@@ -779,9 +779,9 @@ First launch opens setup. Enter a project name and pick “Slack” under Chat p
 2. Select “Open install page” in setup, then in Slack select the install button named after your workspace (for example Install to Acme), and Allow.
 3. Copy the Bot User OAuth Token that starts with `xoxb-`, paste it and select “Connect Slack”.
 
-Both tokens are saved on this Mac only; never post them in a chat. If a token lands in the wrong field, setup says which kind you pasted.
+Both tokens are saved on this computer only; never post them in a chat. If a token lands in the wrong field, setup says which kind you pasted.
 
-If this Mac reaches Slack only through a proxy (for example on mainland-China networks), enter an `http://` address under “Proxy” in the Slack step; it is filled in for you when the terminal that opened setup has a proxy set. The proxy is saved with the connection, so the background service and the desktop app use it later. It is the network proxy of the whole service, so other chat platforms and the local model tools use it too. The host must be an IP address or a host name in plain ASCII.
+If this computer reaches Slack only through a proxy (for example on mainland-China networks), enter an `http://` address under “Proxy” in the Slack step; it is filled in for you when the terminal that opened setup has a proxy set. The proxy is saved with the connection, so the background service and the desktop app use it later. It is the network proxy of the whole service, so other chat platforms and the local model tools use it too. The host must be an IP address or a host name in plain ASCII.
 
 #### 03 Send the bot one message
 
@@ -815,7 +815,7 @@ Create the app by hand: at api.slack.com/apps choose Create New App → From a m
 
 ##### No reply to your message?
 
-In a channel, @mention the bot and check it was invited; when SintBot says the bot is not in the channel, send `/invite @your-bot-name` there, and invite it again after reinstalling the app. Check the connection status under Settings → Slack: if it shows Disconnected, check the network or proxy; if it shows a failed connection, a token was revoked or the app was removed (shown within about 5 minutes), so connect again with new tokens. If this Mac reaches Slack only through a proxy, enter it under “Proxy” in the Slack step of setup and try again; for an installation already in use, set `proxy` in the configuration file (for example `{"https": "http://127.0.0.1:7890"}`) and restart the service. Make sure no other SintBot uses the same app: Slack hands each message to only one of an app’s connections. If another machine seems to be using it, the Slack connection in the console turns yellow with a warning. If more than 10 minutes passed during setup without a message, select Retry on the setup page.
+In a channel, @mention the bot and check it was invited; when SintBot says the bot is not in the channel, send `/invite @your-bot-name` there, and invite it again after reinstalling the app. Check the connection status under Settings → Slack: if it shows Disconnected, check the network or proxy; if it shows a failed connection, a token was revoked or the app was removed (shown within about 5 minutes), so connect again with new tokens. If this computer reaches Slack only through a proxy, enter it under “Proxy” in the Slack step of setup and try again; for an installation already in use, set `proxy` in the configuration file (for example `{"https": "http://127.0.0.1:7890"}`) and restart the service. Make sure no other SintBot uses the same app: Slack hands each message to only one of an app’s connections. If another machine seems to be using it, the Slack connection in the console turns yellow with a warning. If more than 10 minutes passed during setup without a message, select Retry on the setup page.
 
 ### Verify your first real task
 
@@ -837,9 +837,27 @@ Prepare a README.md in the bound folder with a non-sensitive first line you choo
 
 The quick acknowledgement and the progress updates are not the result: wait for the finished reply. When asking for help, share only the failing step and error category, not keys, full logs or project contents.
 
+### Use Codex in Slack
+
+To have Codex change a project on your computer from Slack, switch the bound DM or channel to Codex and send the task there. Codex works in that folder and replies in Slack, so you can run it remotely, even from your phone.
+
+1. In the console under Models · Library, open the Codex card’s settings and Sign in with your ChatGPT account (no card yet: Add model → GPT via Codex). Setup installs Codex if needed.
+2. Set Backend on the conversation’s card under Groups · Projects, or send `!model codex` (the Codex card’s name; @mention the bot in a channel). This starts a new conversation and keeps project files and notes; during a task it applies from the next one.
+3. Keep Full access, the default: on Read-only, Codex cannot write files.
+
+First Codex task (@mention the bot in a channel)
+
+Create codex-check.txt in this project with one line, “written from Slack”, then reply with its full path.
+
+Open that path or run `git status` to see the file. `!status` names the Codex card on its Model line. To add to a running task, @mention the bot in its thread (in a DM, just send it); `!stop` stops it.
+
+#### How this differs from ChatGPT in Slack
+
+ChatGPT in Slack, which replaced `@Codex`, sends repository work to a Codex Cloud task in a workspace-shared environment, in channels, after a workspace admin sets it up. SintBot runs Codex on your computer, in any local folder, in DMs or channels. [Full comparison →](https://sintbot.com/guide/claude-code-codex-chat/)
+
 ### Everyday use and current limits
 
-Send ordinary messages in a DM. In a channel, @mention the bot; for a follow-up, @mention it again in the original thread. Use `!help`, `!status` or `!stop`; `/sint` also works outside threads. Keep the Mac awake. Closing the app window leaves its background service running.
+Send ordinary messages in a DM. In a channel, @mention the bot; for a follow-up, @mention it again in the original thread. Use `!help`, `!status` or `!stop`; `/sint` also works outside threads. Keep the computer awake. Closing the app window leaves its background service running.
 
 While a task runs, a progress message in the task’s thread (in a DM, in the conversation) lists the steps done so far and goes away when the answer arrives; the answer arrives as its own message and ends with a grey line giving the time taken, usage and model. When you @mention the bot inside a thread, it also reads what others said there since its last reply. It can send project files and images back to the thread or DM and read earlier messages when it needs them. Mentioning it in a channel that is not connected to a project gets a one-line hint, and the console lists that channel so you can add it. Connect each Slack app to only one SintBot instance.
 
@@ -972,8 +990,8 @@ macOS · Claude Code / Codex · Updated December 2, 2026
 
 ### The short answer
 
-- The official Slack integrations work in the cloud. Claude Tag, which replaced Claude Code in Slack in October 2026, works on GitHub repositories in a cloud sandbox for each thread; ChatGPT in Slack, which replaced `@Codex`, sends repository work to a Codex Cloud task.
-- To keep the work on your own computer, run an agent on your computer that listens to the chat. SintBot is a free, open-source app that does this for Slack and Feishu, with Claude Code or Codex.
+- To have Claude Code or Codex change a project on your own computer from Slack or Feishu, keep an agent running on that computer that listens to the chat. SintBot is a free, open-source app that does this: you send the task from any device, and the work runs on your computer.
+- The official Slack integrations work in the cloud instead. Claude Tag, which replaced Claude Code in Slack in October 2026, works on GitHub repositories in a cloud sandbox for each thread; ChatGPT in Slack, which replaced `@Codex`, sends repository work to a Codex Cloud task.
 - Each conversation is bound to one project folder on your computer, and each one has its own coding agent and model.
 
 ### Cloud or your own computer
@@ -1054,7 +1072,7 @@ Source: https://sintbot.com/guide/claude-code-api-key/
 
 Claude Code can use any Anthropic-compatible model service. The SintBot console has presets for DeepSeek, Zhipu GLM, Kimi and MiniMax: paste your API key, verify it once, and send tasks from Slack or Feishu while Claude Code works on your computer.
 
-macOS · Claude Code · Updated December 2, 2026
+macOS · Windows · Claude Code · Updated December 13, 2026
 
 ### The short answer
 
@@ -1080,36 +1098,49 @@ Sources: [DeepSeek models and pricing](https://api-docs.deepseek.com/quick_start
 
 1. Download the SintBot desktop app and open it; it starts the setup page on your computer. If Claude Code is missing, setup installs it in the background, and falls back to a mainland mirror when the official npm registry is unreachable.
 2. Name the project and connect your chat: Slack with your own app, or Feishu by scanning a QR code. See the [install guide](https://sintbot.com/guide/install/). With no model set up yet the conversation is still created, marked “waiting for a model”.
-3. Open Models · Library in the console, click Add model, choose DeepSeek, Zhipu GLM, Kimi or MiniMax, paste the API key and click Verify key. Save once it shows “Works ✓”. The first model you add becomes the default, and conversations waiting for a model start using it.
+3. Open Models · Library in the console, click Add model, choose DeepSeek, Zhipu GLM, Kimi or MiniMax, paste the API key and click Check under it. Click Add once it shows “Works ✓”. The first model you add becomes the default, and conversations waiting for a model start using it.
 4. Under Groups · Projects, pick the model and thinking depth for the conversation, or send `/model` in the group at any time (a change made during a task applies from the next task).
 5. Start with a read-only task, for example “Read the README and say in three sentences what this project does.” Once the reply looks right, give it real changes.
 
+### When verification passes
+
+Check runs one short Claude Code turn with this key and the card’s default model, then fetches the provider’s model list. On success a green line appears beside the button, “Works ✓ · N models available”, and “Unverified” beside Add goes away. The check is a real request, so it uses a few tokens. Once added, the card reads “Key set”.
+
+To confirm that your first task ran on this card:
+
+- In Feishu and Slack, the answer ends with a small grey line giving the time taken, tokens and model, for example `DeepSeek Flash (1M)`.
+- Send `/status` (`!status` in Slack): its Model line names the card, the model and the thinking depth. A local chat shows the card and model at the top.
+- The request shows up in the usage records of the provider’s console.
+
+Do not ask the model who it is: through Claude Code, many models say they are Claude. The check covers the default model only, so after choosing another model for a conversation, look at the grey line once more.
+
 ### When verification fails
 
-Verify key runs one very short Claude Code turn. A failure names the reason:
+Check runs one very short Claude Code turn. A failure names the reason:
 
-- Key rejected: check it was copied in full; for providers with an international site, the key must come from the site you connect to.
+- Key rejected: check it was copied in full; for providers with an international site, the key must come from the site you connect to. The presets connect to the mainland site; for a key from an international site, change the endpoint under Advanced.
 - Account cannot be used: most likely no balance, or identity verification is pending in the provider console.
 - Not an Anthropic-format API: the endpoint is a web page or an OpenAI-format address.
 - Cannot connect: check the network; with a global proxy on, let this provider’s endpoint connect directly.
 - Wrong model name, or the key has no access to that model.
+- Anything else: the first line of the original error is shown.
 
-You can save without verifying; the button then reads “Save (not verified)”. A card with no key is refused before a task starts, with a note that it has no API key yet; it never borrows other credentials.
+You can add the card without checking; “Unverified” then shows beside Add. A card with no key is refused before a task starts, with a note that it has no API key yet; it never borrows other credentials.
 
 ### Compared with setting environment variables
 
 Most tutorials set `ANTHROPIC_BASE_URL` and `ANTHROPIC_AUTH_TOKEN` in a terminal before starting Claude Code. SintBot does the same thing, with these differences:
 
 - The settings live on each model card and apply only to that card’s tasks; your terminal environment is untouched.
-- The main, small and sub-agent model mapping and the compaction window are filled in from each provider’s docs, and are visible and editable under Advanced.
+- The main, small and sub-agent model mapping and the compaction window are filled in from each provider’s docs and shown under Advanced, where the small and sub-agent model and the compaction window can be changed.
 - Different conversations can use different providers and models without affecting each other.
-- You follow progress, add requirements and stop tasks from chat, with no terminal left open on the Mac.
+- You follow progress, add requirements and stop tasks from chat, with no terminal left open on your computer.
 
 ### Limits
 
 - These models all run through Claude Code; Codex does not take these keys.
 - Providers differ in how fully they match the Anthropic API, and some models read no images (for example `glm-5.3` and `deepseek-v4-pro`). Try a read-only task before a complex one.
-- The key is stored only in this Mac’s configuration; never post it in chat. Prompts and the code the model reads are sent to the model provider you chose.
+- The key is stored only in this computer’s configuration; never post it in chat. Prompts and the code the model reads are sent to the model provider you chose.
 - Runs on macOS and Windows; the computer needs to stay awake.
 
 ### Questions
@@ -1124,11 +1155,11 @@ Yes. Add several cards under Models · Library and pick one per conversation.
 
 ##### Does my key pass through a SintBot server?
 
-No. The key is stored in your Mac’s configuration, and model requests go from this Mac to the provider’s endpoint.
+No. The key is stored in your computer’s configuration, and model requests go from this computer to the provider’s endpoint.
 
 ##### How do I see usage?
 
-Send `/hud` in the conversation for the current model’s quota and this conversation’s usage; balance and bills are in the provider’s console.
+Send `/hud` in the conversation for the current model’s quota and this conversation’s usage; balance and bills are in the provider’s console. Kimi has no quota lookup yet; check its console.
 
 ##### Is it free?
 
@@ -2576,19 +2607,19 @@ Source: https://sintbot.com/zh/guide/slack/
 
 ## 在 Slack 派活，在自己的电脑上完成
 
-在 Slack 私聊里发任务，或在频道中 @ 机器人。SintBot 调用你 Mac 上的 Claude Code 或 Codex，在绑定的项目目录工作，再将结果回复到会话；频道任务在对应线程回复。
+在 Slack 私聊里发任务，或在频道中 @ 机器人。SintBot 调用你电脑上的 Claude Code 或 Codex，在绑定的项目目录工作，再将结果回复到会话；频道任务在对应线程回复。
 
-macOS · Claude Code / Codex · 更新于 2026-11-22
+macOS · Windows · Claude Code / Codex · 更新于 2026-12-13
 
 ### 开始之前
 
-准备一台保持唤醒的 Mac，以及一个 Claude 或 ChatGPT 账号或一个模型 API Key。Claude Code、Codex 没装的话，接入页会自动装好；桌面 App 自带 Node.js。完整下载和首次启动步骤见[安装指南](https://sintbot.com/zh/guide/install/#desktop)。
+准备一台保持唤醒的电脑，以及一个 Claude 或 ChatGPT 账号或一个模型 API Key。Claude Code、Codex 没装的话，接入页会自动装好；桌面 App 自带 Node.js。完整下载和首次启动步骤见[安装指南](https://sintbot.com/zh/guide/install/#desktop)。
 
 SLACK · 私聊与频道
 
 ### 把项目接入 Slack
 
-在 Mac 上选好项目，用已经填好的链接创建你自己的 Slack 应用，粘贴两枚令牌，再给机器人发一句话。SintBot 通过 Socket Mode 连接，不需要公网地址，免费工作区也能用。
+在电脑上选好项目，用已经填好的链接创建你自己的 Slack 应用，粘贴两枚令牌，再给机器人发一句话。SintBot 通过 Socket Mode 连接，不需要公网地址，免费工作区也能用。
 
 1. **01**创建应用
 2. **02**两枚令牌
@@ -2597,7 +2628,7 @@ SLACK · 私聊与频道
 
 **开始之前**
 
-准备一个 Claude 或 ChatGPT 账号，或一个模型 API Key：Codex、Claude Code 由接入页自动安装，接入后在控制台「模型 · 库」登录或添加。你需要有在 Slack 工作区安装应用的权限；工作区要求管理员审批时，可以自己新建一个免费工作区。一个 Slack 应用只给一台 Mac 用。
+准备一个 Claude 或 ChatGPT 账号，或一个模型 API Key：Codex、Claude Code 由接入页自动安装，接入后在控制台「模型 · 库」登录或添加。你需要有在 Slack 工作区安装应用的权限；工作区要求管理员审批时，可以自己新建一个免费工作区。一个 Slack 应用只给一台电脑用。
 
 #### 01 在接入页创建应用
 
@@ -2609,9 +2640,9 @@ SLACK · 私聊与频道
 2. 在接入页点「打开安装页」，在 Slack 里点 Install to 加工作区名的按钮（例如 Install to Acme），再点 Allow（中文界面是「允许」）。
 3. 复制 `xoxb-` 开头的 Bot User OAuth Token，粘贴后点「连接 Slack」。
 
-两枚令牌只保存在这台 Mac，不要发到聊天里。贴错了框，页面会告诉你贴的是哪一种令牌。
+两枚令牌只保存在这台电脑，不要发到聊天里。贴错了框，页面会告诉你贴的是哪一种令牌。
 
-这台 Mac 要经代理才能访问 Slack 时（例如中国大陆网络），在 Slack 步骤的「代理」里填 `http://` 开头的地址；打开接入页的终端里设置了代理时，这里会自动填上。代理会随连接一起保存，后台服务和桌面 App 以后启动时也走它。它是整个服务的网络代理，其他聊天平台和本机的模型工具也会走它。主机要写 IP 地址或英文域名，中文域名不收。
+这台电脑要经代理才能访问 Slack 时（例如中国大陆网络），在 Slack 步骤的「代理」里填 `http://` 开头的地址；打开接入页的终端里设置了代理时，这里会自动填上。代理会随连接一起保存，后台服务和桌面 App 以后启动时也走它。它是整个服务的网络代理，其他聊天平台和本机的模型工具也会走它。主机要写 IP 地址或英文域名，中文域名不收。
 
 #### 03 给机器人发一句话
 
@@ -2627,7 +2658,7 @@ SintBot 把这个会话绑定到项目，机器人回复「已连接项目 …�
 
 读取这个项目 README.md 的第一行，只回复这一行。不要改任何文件。
 
-把回复和 Mac 上文件的第一行对照。任务进行中，线程或私聊里有一条进度消息，写着用了多久、正在做什么；答案送达后进度消息撤掉，答案末尾有一行灰色小字，写耗时、用量和型号。要停止任务，发 `!stop`（频道里要 @机器人）。接着看[在 Slack 里工作](https://sintbot.com/zh/guide/usage/#slack-workflow)。
+把回复和电脑上文件的第一行对照。任务进行中，线程或私聊里有一条进度消息，写着用了多久、正在做什么；答案送达后进度消息撤掉，答案末尾有一行灰色小字，写耗时、用量和型号。要停止任务，发 `!stop`（频道里要 @机器人）。接着看[在 Slack 里工作](https://sintbot.com/zh/guide/usage/#slack-workflow)。
 
 ##### 先用了本机对话？添加 Slack
 
@@ -2645,7 +2676,7 @@ SintBot 把这个会话绑定到项目，机器人回复「已连接项目 …�
 
 ##### 发了消息没有回复？
 
-在频道里要 @机器人，并确认已经把它请进频道；提示机器人还不在频道里时，在那个频道里发 `/invite @机器人名`，重装应用后也要重新邀请。到「设置 → Slack」看连接状态：显示连接中断时检查网络或代理；显示连接失败说明令牌已被撤销或应用已被移除（最多约 5 分钟后显示），需要用新令牌重新接入。这台 Mac 要经代理才能访问 Slack 时（例如中国大陆网络），在接入页 Slack 步骤的「代理」里填上地址再试；已经在用的安装，在配置文件里设置 `proxy`（如 `{"https": "http://127.0.0.1:7890"}`）后重启服务。确认没有另一台 SintBot 在用同一个应用：Slack 把每条消息只交给应用的其中一条连接。控制台发现可能有另一台机器在用这个应用时，Slack 连接会标黄提示。接入时超过 10 分钟没发消息，在接入页点「重试」。
+在频道里要 @机器人，并确认已经把它请进频道；提示机器人还不在频道里时，在那个频道里发 `/invite @机器人名`，重装应用后也要重新邀请。到「设置 → Slack」看连接状态：显示连接中断时检查网络或代理；显示连接失败说明令牌已被撤销或应用已被移除（最多约 5 分钟后显示），需要用新令牌重新接入。这台电脑要经代理才能访问 Slack 时（例如中国大陆网络），在接入页 Slack 步骤的「代理」里填上地址再试；已经在用的安装，在配置文件里设置 `proxy`（如 `{"https": "http://127.0.0.1:7890"}`）后重启服务。确认没有另一台 SintBot 在用同一个应用：Slack 把每条消息只交给应用的其中一条连接。控制台发现可能有另一台机器在用这个应用时，Slack 连接会标黄提示。接入时超过 10 分钟没发消息，在接入页点「重试」。
 
 ### 验证第一条真实任务
 
@@ -2667,9 +2698,27 @@ SintBot 把这个会话绑定到项目，机器人回复「已连接项目 …�
 
 先到的确认和进度更新不是结果，要等任务完成的回复。求助时只分享失败阶段与错误类别，不分享密钥、完整日志或项目内容。
 
+### 在 Slack 里用 Codex
+
+想从 Slack 让 Codex 改你电脑上的项目：把绑定的私聊或频道切到 Codex，在那里发任务。Codex 在电脑上的项目目录里工作，结果回到 Slack，人不在电脑前用手机也能派活。
+
+1. 在控制台「模型 · 库」打开 Codex 卡的设置，点「登录」，用 ChatGPT 账号登录；还没有这张卡就在「添加模型」里选「GPT via Codex」。Codex 没装的话，接入页会自动装好。
+2. 在「群 · 项目」里这个会话的卡上改「后端」，或在 Slack 里发 `!model codex`（codex 是 Codex 卡的名字；频道里要 @机器人）。换后端会开新对话，项目文件和笔记都在；任务进行中改的，下个任务起生效。
+3. 执行模式保持默认的「完全访问」；改成「只读」后 Codex 不能写文件。
+
+第一条 Codex 任务（频道里要 @它）
+
+在这个项目里新建 codex-check.txt，写一行“从 Slack 写入”，然后回复它的完整路径。
+
+在电脑上打开这个路径，或在项目目录里运行 `git status`，能看到新文件。发 `!status`，回复里 Model 一行（Slack 的提示默认英文）以 Codex 卡的名字开头。任务进行中要补充，在任务线程里 @机器人再说（私聊直接发）；要停就发 `!stop`。
+
+#### 和 ChatGPT in Slack 有什么不同
+
+ChatGPT in Slack 取代了原来的 `@Codex`，把仓库工作交给 Codex Cloud 任务，用工作区共享的云端环境，要工作区管理员设置后在频道里用。SintBot 在你自己的电脑上运行 Codex，项目可以是任意本地目录，私聊和频道都能用，Slack 应用由你自己创建。[完整对比 →](https://sintbot.com/zh/guide/claude-code-codex-chat/)
+
 ### 日常使用与当前范围
 
-私聊直接发消息；频道里需 @ 机器人，跟进时在原线程再次 @。命令使用 `!help`、`!status`、`!stop`；`/sint` 也可在频道中使用。保持 Mac 唤醒，关闭 App 窗口不会停止后台服务。
+私聊直接发消息；频道里需 @ 机器人，跟进时在原线程再次 @。命令使用 `!help`、`!status`、`!stop`；`/sint` 也可在频道中使用。保持电脑唤醒，关闭 App 窗口不会停止后台服务。
 
 任务进行中，任务线程里（私聊里在会话中）有一条进度消息，列出做完的步骤，答案送达后撤掉；答案单独发一条，末尾有一行灰色小字，写耗时、用量和型号。在线程里 @机器人时，它会一并读到它上次回复之后别人在这个线程里说的话。它可以把项目里的文件和图片发回线程或私聊，需要时也能读之前的消息。在还没连接项目的频道里 @它，会收到一句提示，控制台也会列出这个频道，点一下就能添加。每个 Slack 应用只连接一台 SintBot。
 
@@ -2881,14 +2930,14 @@ Source: https://sintbot.com/zh/guide/claude-code-api-key/
 
 ## 没有 Claude 订阅，也能在群里让 Claude Code 改代码
 
-Claude Code 背后的模型可以换成兼容 Anthropic 接口的服务。SintBot 在控制台预设好了 DeepSeek、智谱 GLM、Kimi 和 MiniMax：粘贴自己的 API Key、验证一次，就能在飞书群或 Slack 里派活，Claude Code 在你的 Mac 上改代码。
+Claude Code 背后的模型可以换成兼容 Anthropic 接口的服务。SintBot 在控制台预设好了 DeepSeek、智谱 GLM、Kimi 和 MiniMax：粘贴自己的 API Key、验证一次，就能在飞书群或 Slack 里派活，Claude Code 在你的电脑上改代码。
 
-macOS · Claude Code · 更新于 2026-12-02
+macOS · Windows · Claude Code · 更新于 2026-12-13
 
 ### 简短回答
 
 - 能。Claude Code 是编码执行器，模型请求发到哪里，由接口地址和 Key 决定。DeepSeek、智谱 GLM、Kimi、MiniMax 都提供兼容 Anthropic 的接口。
-- 在 SintBot 控制台「模型 · 库」选一家、粘贴自己的 API Key，就能在飞书群或 Slack 里派活，Claude Code 在你的 Mac 上改代码。不需要 Claude 或 ChatGPT 订阅，也不用登录 Claude 账号。
+- 在 SintBot 控制台「模型 · 库」选一家、粘贴自己的 API Key，就能在飞书群或 Slack 里派活，Claude Code 在你的电脑上改代码。不需要 Claude 或 ChatGPT 订阅，也不用登录 Claude 账号。
 - 其他兼容 Anthropic 接口的服务，选「自定义」，自己填地址、Key 和型号。
 - 模型费用由你选的服务按它的方式收取；SintBot 免费开源，没有 SintBot 账号。
 
@@ -2909,36 +2958,49 @@ macOS · Claude Code · 更新于 2026-12-02
 
 1. 下载桌面版 SintBot，打开后进入本机接入页。没装 Claude Code 的话，接入页会在后台装好；npm 官方源连不上时，自动改用国内镜像。
 2. 在接入页填项目名，用手机飞书扫码确认，SintBot 会建好应用和项目群。还没配模型时群也照样建好，状态是「等模型」。接 Slack 或先用本机对话，见[安装指南](https://sintbot.com/zh/guide/install/)。
-3. 打开控制台「模型 · 库」，点「添加模型」，选 DeepSeek、智谱 GLM、Kimi 或 MiniMax，粘贴 API Key，点「验证 Key」。看到「可用 ✓」再保存。添加的第一个模型自动成为默认，等模型的群就能用了。
+3. 打开控制台「模型 · 库」，点「添加模型」，选 DeepSeek、智谱 GLM、Kimi 或 MiniMax，粘贴 API Key，点 Key 下面的「验证」。看到「可用 ✓」再点「添加」。添加的第一个模型自动成为默认，等模型的群就能用了。
 4. 到「群 · 项目」给这个群选型号和思考深度，也可以随时在群里发 `/model`（任务进行中改的下个任务起生效）。
 5. 先在群里发一个只读任务，例如「读一下 README，用三句话说明这个项目做什么」。回复正常，再派改代码的活。
 
+### 验证通过后
+
+点「验证」后，SintBot 用这个 Key 和这张卡的默认型号跑一轮很短的 Claude Code 对话，再向这家服务取一次型号清单。通过时按钮旁出现绿色的「可用 ✓ · 取到 N 个型号」，「添加」旁的「未验证」随之消失。验证会真的调用一次模型，消耗少量 token。添加后，模型卡上显示「key 已设」。
+
+第一条任务跑完，可以这样确认它用的是这张卡：
+
+- 飞书和 Slack 的回复末尾有一行灰色小字，写耗时、tokens 和型号，例如 `DeepSeek Flash (1M)`。
+- 发 `/status`（Slack 里发 `!status`），「模型」一行写着卡名、型号和思考深度；本机对话的页头也显示卡名和型号。
+- 到这家服务的后台看用量记录，能找到这次调用。
+
+别靠问模型「你是谁」来判断：经 Claude Code 调用时，很多模型会自称 Claude。验证只试了默认型号，给群换了别的型号后，再看一眼那行小字。
+
 ### 验证失败时
 
-「验证 Key」会用 Claude Code 跑一轮很短的对话。失败时按原因提示：
+「验证」会用 Claude Code 跑一轮很短的对话。失败时按原因提示：
 
-- Key 被拒：检查有没有复制完整；有国际站的服务，Key 要和连接的站点是同一个。
+- Key 被拒：检查有没有复制完整；有国际站的服务，Key 要和连接的站点是同一个。预设连的是国内站；用国际站的 Key，在「高级」里把端点改成国际站的地址。
 - 账户不能用：多半是余额不足或还没实名，到这家的后台充值或实名。
 - 不是 Anthropic 格式的接口：地址填成了网页，或者 OpenAI 格式的地址。
 - 连不上：检查网络；开着全局代理的话，把这家的接口设成直连。
 - 型号不对，或这个 Key 没开通这个型号。
+- 其他错误：直接显示原文的第一行。
 
-不验证也能保存，按钮会写「保存（未验证）」。没填 Key 的模型卡，任务启动前就会拒绝，并提示「这张模型卡还没填 API Key」，不会借用别的凭据。
+不验证也能添加，按钮旁会标「未验证」。没填 Key 的模型卡，任务启动前就会拒绝，并提示「这张模型卡还没填 API Key」，不会借用别的凭据。
 
 ### 和手动设环境变量的区别
 
 常见教程是在终端里设 `ANTHROPIC_BASE_URL` 和 `ANTHROPIC_AUTH_TOKEN`，再启动 Claude Code。SintBot 做的是同一件事，区别在于：
 
 - 设置存在每张模型卡上，只用于这张卡的任务，不改终端里的环境变量。
-- 主模型、小模型、子代理的型号映射和压缩窗口，按各家文档预先填好，在「高级」里能看到、能改。
+- 主模型、小模型、子代理的型号映射和压缩窗口，按各家文档预先填好，在「高级」里能看到；小模型、子代理和压缩窗口可以改。
 - 不同的群可以用不同的服务和型号，互不影响。
-- 在群里看进度、补充要求、停止任务，Mac 上不用开着终端。
+- 在群里看进度、补充要求、停止任务，电脑上不用开着终端。
 
 ### 边界
 
 - 国产模型都通过 Claude Code 使用，Codex 不接这些 Key。
 - 各家对 Anthropic 接口的兼容程度不一样，有的型号不读图片（例如 `glm-5.3`、`deepseek-v4-pro`）。复杂任务先用只读任务试一次。
-- Key 只保存在这台 Mac 的配置里，不要发到群里。提示词和模型读到的代码，会发给你选的模型服务。
+- Key 只保存在这台电脑的配置里，不要发到群里。提示词和模型读到的代码，会发给你选的模型服务。
 - 支持 macOS 和 Windows；电脑要保持唤醒。
 
 ### 常见问题
@@ -2953,17 +3015,17 @@ macOS · Claude Code · 更新于 2026-12-02
 
 ##### Key 会经过 SintBot 的服务器吗？
 
-不会。Key 保存在你 Mac 上的配置里，模型请求从这台 Mac 发到这家服务的接口。
+不会。Key 保存在你电脑上的配置里，模型请求从这台电脑发到这家服务的接口。
 
 ##### 怎么看用量？
 
-群里发 `/hud` 看当前模型的额度和本段对话的用量；余额和账单以这家的后台为准。
+群里发 `/hud` 看当前模型的额度和本段对话的用量；余额和账单以这家的后台为准。Kimi 暂时查不了额度，看它的后台。
 
 ##### 收费吗？
 
 不收费。SintBot 免费开源，许可为 PolyForm Shield 1.0.0，没有 SintBot 账号；费用只来自你选的模型服务。
 
-### 在自己的 Mac 上试试
+### 在自己的电脑上试试
 
 [下载桌面版并接入飞书 →](https://sintbot.com/zh/guide/install/#desktop)
 
