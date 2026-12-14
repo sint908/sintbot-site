@@ -748,7 +748,7 @@ Source: https://sintbot.com/guide/slack/
 
 Send a task in a Slack DM or @mention the bot in a channel. SintBot runs Claude Code or Codex in the project folder on your computer and sends the answer back. A channel reply stays in the task’s thread.
 
-macOS · Windows · Claude Code / Codex · Updated December 13, 2026
+macOS · Windows · Claude Code / Codex · Updated December 14, 2026
 
 ### Before you start
 
@@ -847,9 +847,9 @@ To have Codex change a project on your computer from Slack, switch the bound DM 
 
 First Codex task (@mention the bot in a channel)
 
-Create codex-check.txt in this project with one line, “written from Slack”, then reply with its full path.
+Create codex-check.txt in this project with one line, “written from Slack”, then reply with its path in the project.
 
-Open that path or run `git status` to see the file. `!status` names the Codex card on its Model line. To add to a running task, @mention the bot in its thread (in a DM, just send it); `!stop` stops it.
+On your computer, open the project folder or run `git status` there: codex-check.txt is a new file. `!status` names the Codex card on its Model line. To add to a running task, @mention the bot in its thread (in a DM, just send it); `!stop` stops it.
 
 #### How this differs from ChatGPT in Slack
 
@@ -2609,7 +2609,7 @@ Source: https://sintbot.com/zh/guide/slack/
 
 在 Slack 私聊里发任务，或在频道中 @ 机器人。SintBot 调用你电脑上的 Claude Code 或 Codex，在绑定的项目目录工作，再将结果回复到会话；频道任务在对应线程回复。
 
-macOS · Windows · Claude Code / Codex · 更新于 2026-12-13
+macOS · Windows · Claude Code / Codex · 更新于 2026-12-14
 
 ### 开始之前
 
@@ -2708,9 +2708,9 @@ SintBot 把这个会话绑定到项目，机器人回复「已连接项目 …�
 
 第一条 Codex 任务（频道里要 @它）
 
-在这个项目里新建 codex-check.txt，写一行“从 Slack 写入”，然后回复它的完整路径。
+在这个项目里新建 codex-check.txt，写一行“从 Slack 写入”，然后回复它在项目里的路径。
 
-在电脑上打开这个路径，或在项目目录里运行 `git status`，能看到新文件。发 `!status`，回复里 Model 一行（Slack 的提示默认英文）以 Codex 卡的名字开头。任务进行中要补充，在任务线程里 @机器人再说（私聊直接发）；要停就发 `!stop`。
+在电脑上打开项目目录，或在那里运行 `git status`，能看到新文件 codex-check.txt。发 `!status`，回复里 Model 一行（Slack 的提示默认英文）以 Codex 卡的名字开头。任务进行中要补充，在任务线程里 @机器人再说（私聊直接发）；要停就发 `!stop`。
 
 #### 和 ChatGPT in Slack 有什么不同
 
