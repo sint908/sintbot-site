@@ -2185,6 +2185,32 @@ PowerShell
 & "$env:USERPROFILE\.local\share\sintbot\sintbot.cmd" service uninstall
 ```
 
+### 安装常见问题
+
+##### Claude Code 和 Codex 是怎么装上的？装在哪里？
+
+接入页一打开，SintBot 就在后台安装电脑上还没有的 Claude Code 或 Codex，不用等你扫码。装的是 npm 上的官方包 `@anthropic-ai/claude-code` 和 `@openai/codex`，放在 SintBot 安装目录下的 `tools` 文件夹里：不用管理员权限，不动系统的 npm 设置，也不碰你自己装的版本。两个合计约 750 MB，磁盘空闲不到 2 GB 时不装。
+
+##### 连不上 npm 官方源怎么办？
+
+你给 npm 配过源，就用你的源；没配过时先试官方源，连不上就自动改用国内镜像 npmmirror。装失败时接入页会说明是网络、磁盘还是权限的问题，处理后点「重试」；装到一半被打断的，下次服务启动时会接着装。
+
+##### 已经装过 Claude Code 或 Codex，会重复装吗？
+
+不会。已经装好的 Codex、Claude Code 和它们的账号数据会直接使用，SintBot 只装缺的那个，也不会替换或升级你自己装的版本。
+
+##### SintBot 装的 Claude Code，能在终端里直接用吗？
+
+不能直接用。这一份只给 SintBot 自己用，没有加进终端的 `PATH`。想在终端里用 Claude Code 或 Codex，按它们官方的说明另装一份。
+
+##### 装好以后还要做什么？
+
+还要给它一个模型：在控制台「模型 · 库」登录 Claude 或 ChatGPT 账号，或者添加一个模型 API Key。没有订阅的，可以用 DeepSeek、智谱 GLM、Kimi 或 MiniMax 的 Key，经 Claude Code 使用，见[国产模型 Key 指南](https://sintbot.com/zh/guide/claude-code-api-key/)。还没配模型时，项目群照样建好，状态是「等模型」。
+
+##### Windows 上要装 WSL 吗？
+
+不用。SintBot、Claude Code 和 Codex 都直接装在 Windows 上，不经过 WSL。建议装 [Git for Windows](https://git-scm.com/download/win)：Claude Code 有 Git Bash 时用它执行命令，没有时改用 PowerShell；Codex 用 PowerShell。
+
 ##### 备选：通过终端安装与维护
 
 ### 准备项目所在的 Mac
@@ -2932,7 +2958,7 @@ Source: https://sintbot.com/zh/guide/claude-code-api-key/
 
 Claude Code 背后的模型可以换成兼容 Anthropic 接口的服务。SintBot 在控制台预设好了 DeepSeek、智谱 GLM、Kimi 和 MiniMax：粘贴自己的 API Key、验证一次，就能在飞书群或 Slack 里派活，Claude Code 在你的电脑上改代码。
 
-macOS · Windows · Claude Code · 更新于 2026-12-13
+macOS · Windows · Claude Code · 更新于 2026-12-14
 
 ### 简短回答
 
@@ -2953,6 +2979,39 @@ macOS · Windows · Claude Code · 更新于 2026-12-13
 | MiniMax | `MiniMax-M3.1-Flash[1m]` | 按量，或包月 Token Plan |
 
 来源：[DeepSeek 模型与价格](https://api-docs.deepseek.com/quick_start/pricing) · [智谱 GLM Coding Plan](https://docs.bigmodel.cn/cn/coding-plan/overview) · [Kimi 模型列表](https://platform.kimi.com/docs/api/models-overview) · [MiniMax Anthropic 兼容接口](https://platform.minimax.cn/docs/api-reference/text-anthropic-api)。各家会调整型号和价格，以官方页面为准。
+
+### Claude Code 接 DeepSeek：预设里填了什么
+
+DeepSeek 官方教 Claude Code 用户在终端里设一组环境变量。SintBot 的 DeepSeek 预设填的是同一组值，存在模型卡上，你只要粘贴 Key。
+
+| 环境变量 | DeepSeek 给的值 |
+| --- | --- |
+| `ANTHROPIC_BASE_URL` | `https://api.deepseek.com/anthropic` |
+| `ANTHROPIC_AUTH_TOKEN` | 你的 DeepSeek API Key |
+| `ANTHROPIC_MODEL`、`ANTHROPIC_DEFAULT_OPUS_MODEL`、`ANTHROPIC_DEFAULT_SONNET_MODEL` | `deepseek-flash[1m]` |
+| `ANTHROPIC_DEFAULT_HAIKU_MODEL`、`CLAUDE_CODE_SUBAGENT_MODEL` | `deepseek-flash` |
+| `CLAUDE_CODE_EFFORT_LEVEL` | `max` |
+| `CLAUDE_CODE_AUTO_COMPACT_WINDOW` | `786432` |
+
+在 SintBot 里：地址已经填好，Key 粘贴到模型卡上；默认型号和思考深度每个群可以换，群里选的优先；小模型、子代理和压缩窗口在「高级」里可以改。
+
+来源：[DeepSeek 文档 · Claude Code](https://api-docs.deepseek.com/quick_start/agent_integrations/claude_code/)，2026-12-14 核对。DeepSeek 会调整型号，以官方页面为准。
+
+#### Flash 和 V4 Pro 选哪个
+
+预设默认用 `deepseek-flash[1m]`，和 DeepSeek 给 Claude Code 的设置一致。`deepseek-v4-pro` 不读图片，发给它的截图会被换成一段文字；任务里有截图时用 Flash。换型号在控制台「群 · 项目」里选，或在群里发 `/model`。
+
+#### Key 从哪里来
+
+在 DeepSeek 开放平台 [platform.deepseek.com](https://platform.deepseek.com) 创建 API Key。DeepSeek 按量付费，余额不足时「验证」会提示账户不能用，先到后台充值。
+
+#### 终端里已经设过这些变量
+
+不影响 SintBot。它不沿用终端或系统里的 `ANTHROPIC_BASE_URL`、`ANTHROPIC_AUTH_TOKEN`、`ANTHROPIC_MODEL`，每个任务只用这个群所选模型卡上的设置。你在终端里直接运行 Claude Code 时，照旧用你自己设的变量。
+
+#### Windows 上也一样
+
+DeepSeek 文档里，Windows 要在 PowerShell 里用 `$env:` 逐条设变量。在 SintBot 里这些都存在模型卡上，Mac 和 Windows 的操作相同，不用改系统或终端的环境变量。
 
 ### 从零开始
 
