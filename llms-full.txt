@@ -2574,7 +2574,7 @@ App 与后台服务分别更新。安装 App 更新不会替换已经运行的�
 
 Source: https://sintbot.com/zh/guide/slack/
 
-## 在 Slack 派活，在 Mac 上完成
+## 在 Slack 派活，在自己的电脑上完成
 
 在 Slack 私聊里发任务，或在频道中 @ 机器人。SintBot 调用你 Mac 上的 Claude Code 或 Codex，在绑定的项目目录工作，再将结果回复到会话；频道任务在对应线程回复。
 
