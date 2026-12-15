@@ -15,7 +15,7 @@ Generated from https://sintbot.com/ and its guide pages by scripts/build-zh.mjs,
 - Install (terminal, needs Node.js 22+): `curl -fsSL https://sintbot.com/install.sh | bash`, then follow https://sintbot.com/guide/install/#terminal
 - Install (Windows, installer): download https://github.com/sintlab/sintbot/releases/download/setup-win-1/SintBot-Setup-x64.exe and double-click it. The installer is not code-signed: when Windows says it protected your PC, choose More info, then Run anyway. It includes Node.js, needs no administrator rights, runs in the background and opens local setup, see https://sintbot.com/guide/install/#windows
 - Install (Windows, PowerShell, fetches Node.js 22 itself when there is none): `irm https://sintbot.com/install.ps1 | iex`; it runs in the background and opens local setup, see https://sintbot.com/guide/install/#windows-terminal
-- Current versions: service 1.5.17 (npm package `sintbot`), desktop app 0.2.3.
+- Current versions: service 1.5.18 (npm package `sintbot`), desktop app 0.2.3.
 - Updates: from the console, Settings → Software updates.
 - Data: projects, notes and settings are ordinary files on your own computer; chat platforms and model services need a network connection.
 - Author and publisher: SintLab.
@@ -326,7 +326,7 @@ PowerShell
 
 ### Prepare your project Mac
 
-The terminal steps below are for **SintBot 1.5.17** on macOS with Node.js 22 or later; setup installs a missing Codex or Claude Code, and you then sign in to one of them or add an API key under Models in the console. Start with local conversations, or connect 1–32 project conversations: Slack direct messages or channels, with Feishu China groups also supported. The desktop App includes Node.js.
+The terminal steps below are for **SintBot 1.5.18** on macOS with Node.js 22 or later; setup installs a missing Codex or Claude Code, and you then sign in to one of them or add an API key under Models in the console. Start with local conversations, or connect 1–32 project conversations: Slack direct messages or channels, with Feishu China groups also supported. The desktop App includes Node.js.
 
 - You can start with the automatically created project folder or choose an existing project on this Mac.
 - Node.js is version 22 or later.
@@ -361,7 +361,7 @@ curl -fsSL https://sintbot.com/install.sh | bash
 
 **Installation complete**
 
-When you see `Installed and verified SintBot 1.5.17`, installation is complete. Continue with the project and chat platform setup.
+When you see `Installed and verified SintBot 1.5.18`, installation is complete. Continue with the project and chat platform setup.
 
 ##### Optional: preview the installation plan
 
@@ -616,7 +616,7 @@ Make the active navigation item easier to see, using the existing accent color.
 Send an updated screenshot after checking the same two widths.
 ```
 
-**While a task is running in 1.5.17**
+**While a task is running in 1.5.18**
 
 Send additional instructions directly in the project group. Busy follow-ups are on by default for Claude Code and Codex; they queue when disabled or unavailable. “Joined” means the model has read the message, and long-running tools can delay that step.
 
@@ -721,7 +721,7 @@ Click a group’s card in the console; Scheduled tasks is a section of its setti
 
 Project files stay on the machine; chat messages and model requests use the configured external services. Account terms and usage limits apply.
 
-##### Starting and stopping the 1.5.17 foreground installation
+##### Starting and stopping the 1.5.18 foreground installation
 
 Keep the terminal running while you use the connected group. Press Ctrl-C and wait for shutdown to finish. For a normal restart, use the same start command from the installation guide; do not rerun initialization.
 
@@ -1180,9 +1180,23 @@ CHANGELOG
 
 ## What changed in each release
 
-Every SintBot release from 1.4.1 to 1.5.17, newest first, with the notes published for that version.
+Every SintBot release from 1.4.1 to 1.5.18, newest first, with the notes published for that version.
 
-[Latest release: 1.5.17](https://sintbot.com/changelog/#v1.5.17)
+[Latest release: 1.5.18](https://sintbot.com/changelog/#v1.5.18)
+
+2026-12-15
+
+### 1.5.18 · A few fixes
+
+- **A progress message left by a forced stop is taken down**: When the service was ended by force during a task in Slack (the process killed, the computer losing power), its progress message stayed at the last step. The service now deletes it the next time it starts, as it does after a normal stop.
+
+- **Codex step lines for sent files**: When Codex sent a file or an image, the step line in the progress showed a stray quote after the file name. It is gone, in Feishu and in Slack.
+
+- **/resume when nothing is on hold**: Sending /resume (!resume in Slack) when the conversation was not on hold answered "This command is not supported yet". It now says the conversation is not on hold, so you can just send your message.
+
+- **Scheduled script output no longer lets part of a private key through**: Only the end of a scheduled script output over 64 KiB is kept. When the opening line of a private key fell just before that end, the rest of the key was not recognised and could appear in the failure notice and in what the AI was given to look into. Such a partial key is now hidden as a whole.
+
+- **The check before an upgrade no longer rolls it back over one missing executor**: When two or more conversations used the same executor (Claude Code or Codex) that had gone missing, the check before an upgrade let the first through and refused the second, so the upgrade went back to the old version. Both now pass, and the new version installs the executor once when it starts.
 
 2026-12-13
 
@@ -1864,7 +1878,7 @@ Every SintBot release from 1.4.1 to 1.5.17, newest first, with the notes publish
 
 - **Incident seal command**: Restart first; for a group that is still paused, stop the service and run sintbot incident seal --group <group ID>. The old records are kept unchanged, the group reopens with new records, and messages left unfinished before the seal are not processed again.
 
-To update, open Settings → Software updates in the console. This page is generated from [CHANGELOG.en.json](https://github.com/sintlab/sintbot/blob/v1.5.17/CHANGELOG.en.json) at the v1.5.17 tag of the public repository.
+To update, open Settings → Software updates in the console. This page is generated from [CHANGELOG.en.json](https://github.com/sintlab/sintbot/blob/v1.5.18/CHANGELOG.en.json) at the v1.5.18 tag of the public repository.
 
 
 # 中文
@@ -1882,7 +1896,7 @@ To update, open Settings → Software updates in the console. This page is gener
 - 安装（终端，需要 Node.js 22 及以上）：`curl -fsSL https://sintbot.com/install.sh | bash`，后续步骤见 https://sintbot.com/zh/guide/install/#terminal
 - 安装（Windows，安装程序）：下载 https://github.com/sintlab/sintbot/releases/download/setup-win-1/SintBot-Setup-x64.exe 后双击运行。安装程序没有代码签名，Windows 提示时点「更多信息」→「仍要运行」。自带 Node.js，不需要管理员权限，装好后在后台运行并打开本机接入页，说明见 https://sintbot.com/zh/guide/install/#windows
 - 安装（Windows，PowerShell，没有 Node.js 22 时自己取一份）：`irm https://sintbot.com/install.ps1 | iex`，装好后在后台运行并打开本机接入页，说明见 https://sintbot.com/zh/guide/install/#windows-terminal
-- 当前版本：服务 1.5.17（npm 包 `sintbot`），桌面版 0.2.3。
+- 当前版本：服务 1.5.18（npm 包 `sintbot`），桌面版 0.2.3。
 - 更新：在控制台「设置 → 软件更新」里完成。
 - 数据：项目、笔记和设置是你自己电脑上的普通文件；聊天平台和模型服务需要联网。
 - 作者和发布方：SintLab。
@@ -2215,7 +2229,7 @@ PowerShell
 
 ### 准备项目所在的 Mac
 
-以下终端步骤对应 **SintBot 1.5.17**，需要 macOS 和 Node.js 22 及以上；缺的 Codex、Claude Code 由接入页自动安装，之后在控制台「模型 · 库」登录其中一个账号，或添加 API Key。可以先使用本机对话，也可连接共 1–32 个项目对话：中国区飞书群、Slack 私信或频道；桌面 App 已自带 Node.js。
+以下终端步骤对应 **SintBot 1.5.18**，需要 macOS 和 Node.js 22 及以上；缺的 Codex、Claude Code 由接入页自动安装，之后在控制台「模型 · 库」登录其中一个账号，或添加 API Key。可以先使用本机对话，也可连接共 1–32 个项目对话：中国区飞书群、Slack 私信或频道；桌面 App 已自带 Node.js。
 
 - 可以先用自动创建的项目目录，也可以选择这台 Mac 上已有的项目。
 - Node.js 版本为 22 或以上。
@@ -2250,7 +2264,7 @@ curl -fsSL https://sintbot.com/install.sh | bash
 
 **安装完成**
 
-看到 `Installed and verified SintBot 1.5.17` 即表示安装完成。接下来配置飞书和项目。
+看到 `Installed and verified SintBot 1.5.18` 即表示安装完成。接下来配置飞书和项目。
 
 ##### 可选：先预览安装计划
 
@@ -2503,7 +2517,7 @@ APP
 检查同样的两种宽度后，发更新截图。
 ```
 
-**1.5.17 任务进行中如何补充要求**
+**1.5.18 任务进行中如何补充要求**
 
 直接在项目群发送补充。Claude Code 与 Codex 默认开启忙时跟进，关闭或暂不支持时排队。“已加入”表示模型已读取，执行较长的工具步骤时可能需要等待。
 
@@ -2608,7 +2622,7 @@ Claude Code 群在执行器自报支持压缩时，可在两轮之间整理当�
 
 项目文件保存在本机；群消息和模型请求会使用配置的外部服务，并遵循对应账号的条款和用量限制。
 
-##### 1.5.17 前台安装的启动与停止
+##### 1.5.18 前台安装的启动与停止
 
 使用已接入的群时，保持启动终端运行。停止时按 Ctrl-C，等待进程退出。日常重启沿用安装指南里的启动命令，不要重复初始化。
 
@@ -3099,9 +3113,23 @@ Source: https://sintbot.com/zh/changelog/
 
 ## 每个版本改了什么
 
-SintBot 从 1.4.1 到 1.5.17 的每个版本，新版在前，内容与该版发布的更新说明一致。
+SintBot 从 1.4.1 到 1.5.18 的每个版本，新版在前，内容与该版发布的更新说明一致。
 
-[最新版本 1.5.17](https://sintbot.com/zh/changelog/#v1.5.17)
+[最新版本 1.5.18](https://sintbot.com/zh/changelog/#v1.5.18)
+
+2026-12-15
+
+### 1.5.18 · 几处修正
+
+- **强停后留下的进度消息会被收掉**: Slack 里任务进行中服务被强行结束（例如进程被杀、电脑断电）时，那条进度消息之前会一直停在最后一步。现在服务下次启动时会把它删掉，和正常停止时一样。
+
+- **Codex 发文件的步骤行**: Codex 发文件、发图片时，进度里那一行的文件名后面会多出一个引号。现在去掉了，飞书和 Slack 都是。
+
+- **群没有挂起时发 /resume**: 群没有挂起时发 /resume（Slack 里是 !resume），之前回「这个命令暂不支持」。现在说明本群没有挂起，直接发消息就行。
+
+- **定时脚本的输出不再漏出半截私钥**: 定时脚本的输出超过 64 KiB 时只留结尾。如果私钥的开头一行正好被截掉，剩下的半截之前认不出来，可能出现在失败提醒和交给 AI 排查的内容里。现在这样的半截私钥整段遮掉。
+
+- **升级前的检查不再因为同一个缺失的执行器回滚**: 两个以上的群用同一个已经丢失的执行器（Claude Code 或 Codex）时，升级前的检查放过第一个群、拒绝第二个，升级因此退回旧版。现在都放行，新版本启动时装一次就够。
 
 2026-12-13
 
@@ -3783,4 +3811,4 @@ SintBot 从 1.4.1 到 1.5.17 的每个版本，新版在前，内容与该版发
 
 - **新增封存命令**: 先重启服务；仍然暂停的群，在服务停止后运行 sintbot incident seal --group 群 ID。原记录原样封存，这个群换一份新记录重新开放，封存前未完成的消息不会再处理。
 
-在控制台「设置 → 软件更新」里升级。本页由公开仓 v1.5.17 标签里的 [CHANGELOG.json](https://github.com/sintlab/sintbot/blob/v1.5.17/CHANGELOG.json) 生成。
+在控制台「设置 → 软件更新」里升级。本页由公开仓 v1.5.18 标签里的 [CHANGELOG.json](https://github.com/sintlab/sintbot/blob/v1.5.18/CHANGELOG.json) 生成。
