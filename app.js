@@ -14,7 +14,7 @@
   // section and the JSON-LD softwareVersion. Mirror of the latest npm release;
   // keep this aligned with the versioned installation guide.
   // Bump this one line only, then run scripts/build-zh.mjs.
-  const VERSION = "1.5.18";
+  const VERSION = "1.5.19";
 
   const translations = {
   "nav.install": {en:"Install",zh:"安装指南"},
@@ -30,10 +30,10 @@
   "features.1.p": {"en": "Work from your existing group chats through outbound long connections. Share files and images, and see task progress and results in the conversation.", "zh": "通过长连接接入现有群聊，免公网 IP。在对话里发图、传文件，查看任务进度与结果。"},
   "features.1.feishu": {"en": "Feishu", "zh": "飞书"},
   "features.1.slack": {"en": "Slack", "zh": "Slack"},
-  "features.2.h": {"en": "Design, annotate and preview", "zh": "生图、标注、原型预览"},
-  "features.2.p": {"en": "Work from your project’s visual style, generate or edit images, revise from Feishu whiteboard annotations and share interactive prototypes with the team.", "zh": "沿用项目现有风格，生成或修改图片；在飞书画板上标注、按评论迭代，保留设计版本，并把交互原型分享给团队预览。"},
+  "features.2.h": {"en": "Design from screenshots", "zh": "按截图和标注做设计"},
+  "features.2.p": {"en": "Work from your project’s visual style to build interfaces and images. Send annotated screenshots, revise from comments and get results back as images and files.", "zh": "沿用项目现有风格制作界面和图片；把参考图或标注好的截图发到群里，按评论迭代，结果以截图和文件发回群里。"},
   "features.3.h": {"en": "One console for your projects", "zh": "一个控制台管理所有群"},
-  "features.3.p": {"en": "Review group activity, running tasks and queues in one place. Configure models, permissions, plugins and previews for each project.", "zh": "集中查看各群忙闲、实时活动、运行任务和消息队列；按项目管理模型、权限、插件与预览，随时查看进度或停止任务。"},
+  "features.3.p": {"en": "Review group activity, running tasks and queues in one place. Configure models, permissions and plugins for each project.", "zh": "集中查看各群忙闲、实时活动、运行任务和消息队列；按项目管理模型、权限与插件，随时查看进度或停止任务。"},
   "features.4.h": {"en": "Schedule routine tasks", "zh": "定时提醒与自动任务"},
   "features.4.p": {"en": "Schedule one-off or recurring reminders, agent tasks and scripts. Have checks and reports return to the project group at the right time.", "zh": "安排一次性或周期性的提醒、助手任务和脚本，让日常检查、数据汇总和报告按时回到项目群。"},
   "features.5.h": {"en": "Permissions for each group", "zh": "权限按群配置"},
@@ -122,8 +122,8 @@
     "zh": "免费开源"
   },
   "plugin.meta.kind": {
-    "en": "npm · sintbot v1.5.18",
-    "zh": "npm · sintbot v1.5.18"
+    "en": "npm · sintbot v1.5.19",
+    "zh": "npm · sintbot v1.5.19"
   },
   "plat.win": {
     "en": "Windows 10 & 11",
@@ -138,8 +138,8 @@
     "zh": "终端安装（备选）"
   },
   "install.lede": {
-    "en": "Use the <a class=\"install-guide\" href=\"/guide/install/\">1.5.18 installation guide</a> for the full configuration and exact startup commands.",
-    "zh": "完整配置和准确的启动步骤见 <a class=\"install-guide\" href=\"/zh/guide/install/\">1.5.18 安装指南</a>。"
+    "en": "Use the <a class=\"install-guide\" href=\"/guide/install/\">1.5.19 installation guide</a> for the full configuration and exact startup commands.",
+    "zh": "完整配置和准确的启动步骤见 <a class=\"install-guide\" href=\"/zh/guide/install/\">1.5.19 安装指南</a>。"
   },
   "install.quick": {
     "en": "Install with one command. The installer checks your environment, installs SintBot and verifies the result.",
@@ -198,8 +198,8 @@
     "zh": "SintBot 收费吗？"
   },
   "faq.9.a": {
-    "en": "Yes. SintBot is free and open source, with no paid tier and no SintBot account to create. It works through the Claude Code or Codex you already use, so the only costs are the model plans or API keys you choose. Projects, notes and settings stay as ordinary files on your Mac, and updates install from the console.",
-    "zh": "不收费。SintBot 免费开源，没有付费版，也不用注册 SintBot 账号。它通过你已经在用的 Claude Code 或 Codex 工作，费用只来自你自己选的模型套餐或 API Key。项目、笔记和设置都是你 Mac 上的普通文件，更新在控制台里完成。"
+    "en": "Yes. SintBot is free and open source, with no paid tier and no SintBot account to create. It works through the Claude Code or Codex you already use, so the only costs are the model plans or API keys you choose. Projects, notes and settings stay as ordinary files on your computer, and updates install from the console.",
+    "zh": "不收费。SintBot 免费开源，没有付费版，也不用注册 SintBot 账号。它通过你已经在用的 Claude Code 或 Codex 工作，费用只来自你自己选的模型套餐或 API Key。项目、笔记和设置都是你电脑上的普通文件，更新在控制台里完成。"
   },
   "faq.2.q": {
     "en": "Which chat platforms can I use?",
@@ -256,7 +256,7 @@
   },
   "foot.meta": {
     "en": "Not affiliated with Slack, Feishu, Anthropic, OpenAI or any other provider named here. Product names and logos belong to their respective owners.",
-    "zh": "与飞书、Anthropic、OpenAI 或其他提及的服务商无隶属关系，产品名称及标志归其各自所有者。"
+    "zh": "与 Slack、飞书、Anthropic、OpenAI 或其他提及的服务商无隶属关系，产品名称及标志归其各自所有者。"
   },
   "copy": {
     "en": "copy",

@@ -15,7 +15,7 @@ Generated from https://sintbot.com/ and its guide pages by scripts/build-zh.mjs,
 - Install (terminal, needs Node.js 22+): `curl -fsSL https://sintbot.com/install.sh | bash`, then follow https://sintbot.com/guide/install/#terminal
 - Install (Windows, installer): download https://github.com/sintlab/sintbot/releases/download/setup-win-1/SintBot-Setup-x64.exe and double-click it. The installer is not code-signed: when Windows says it protected your PC, choose More info, then Run anyway. It includes Node.js, needs no administrator rights, runs in the background and opens local setup, see https://sintbot.com/guide/install/#windows
 - Install (Windows, PowerShell, fetches Node.js 22 itself when there is none): `irm https://sintbot.com/install.ps1 | iex`; it runs in the background and opens local setup, see https://sintbot.com/guide/install/#windows-terminal
-- Current versions: service 1.5.18 (npm package `sintbot`), desktop app 0.2.3.
+- Current versions: service 1.5.19 (npm package `sintbot`), desktop app 0.2.3.
 - Updates: from the console, Settings → Software updates.
 - Data: projects, notes and settings are ordinary files on your own computer; chat platforms and model services need a network connection.
 - Author and publisher: SintLab.
@@ -52,7 +52,7 @@ Project files and saved shared notes remain. Switching starts a fresh conversati
 
 ### Is SintBot free?
 
-Yes. SintBot is free and open source, with no paid tier and no SintBot account to create. It works through the Claude Code or Codex you already use, so the only costs are the model plans or API keys you choose. Projects, notes and settings stay as ordinary files on your Mac, and updates install from the console.
+Yes. SintBot is free and open source, with no paid tier and no SintBot account to create. It works through the Claude Code or Codex you already use, so the only costs are the model plans or API keys you choose. Projects, notes and settings stay as ordinary files on your computer, and updates install from the console.
 
 Source: https://sintbot.com/guide/install/
 
@@ -326,7 +326,7 @@ PowerShell
 
 ### Prepare your project Mac
 
-The terminal steps below are for **SintBot 1.5.18** on macOS with Node.js 22 or later; setup installs a missing Codex or Claude Code, and you then sign in to one of them or add an API key under Models in the console. Start with local conversations, or connect 1–32 project conversations: Slack direct messages or channels, with Feishu China groups also supported. The desktop App includes Node.js.
+The terminal steps below are for **SintBot 1.5.19** on macOS with Node.js 22 or later; setup installs a missing Codex or Claude Code, and you then sign in to one of them or add an API key under Models in the console. Start with local conversations, or connect 1–32 project conversations: Slack direct messages or channels, with Feishu China groups also supported. The desktop App includes Node.js.
 
 - You can start with the automatically created project folder or choose an existing project on this Mac.
 - Node.js is version 22 or later.
@@ -361,7 +361,17 @@ curl -fsSL https://sintbot.com/install.sh | bash
 
 **Installation complete**
 
-When you see `Installed and verified SintBot 1.5.18`, installation is complete. Continue with the project and chat platform setup.
+When you see `Installed and verified SintBot 1.5.19`, installation is complete. The installer then registers a background service that starts SintBot now and whenever you log in, and opens local setup in your browser. When this Mac already runs SintBot as a background service set up another way, such as the desktop App, that one is left as it is. If SintBot still runs in a terminal, stop it first (Ctrl-C).
+
+##### Optional: install without the background service
+
+Use this command instead to install without registering the background service; the installer then shows how to start SintBot in that terminal or register the background service later.
+
+Terminal
+
+```
+curl -fsSL https://sintbot.com/install.sh | bash -s -- --no-service
+```
 
 ##### Optional: preview the installation plan
 
@@ -387,7 +397,7 @@ SintBot is installed in `~/.local/share/sintbot`. Continue below to connect your
 
 ### Open local setup
 
-Run this command. On the English setup page, Slack is listed first and already selected under Chat platform: follow the [Slack walkthrough](https://sintbot.com/guide/install/#slack) to create the app, paste two tokens and send the bot one message. Feishu is also supported: pick “Feishu” there and follow the [Feishu](https://sintbot.com/guide/install/#feishu) walkthrough. You can also choose “Use on this Mac first”.
+The installer opens it in your browser at `http://127.0.0.1:4600`. On the English setup page, Slack is listed first and already selected under Chat platform: follow the [Slack walkthrough](https://sintbot.com/guide/install/#slack) to create the app, paste two tokens and send the bot one message. Feishu is also supported: pick “Feishu” there and follow the [Feishu](https://sintbot.com/guide/install/#feishu) walkthrough. You can also choose “Use on this Mac first”. Installed without the background service? Open setup with this command:
 
 ```
 "$HOME/.local/share/sintbot/bin/sintbot" start --ui
@@ -403,7 +413,15 @@ For Feishu, the same flow runs as `sintbot connect`; `--name`, `--workdir` and `
 
 ### Everyday start
 
-When setup completes the service is already running; there is nothing else to run. Every later start uses the same command:
+When setup completes the service is already running; there is nothing else to run. It starts again whenever you log in. Manage the background service with `service status`, `restart`, `stop` (it stays stopped, also after you log in again, until `start`) and `uninstall` (settings and history are kept):
+
+Terminal
+
+```
+"$HOME/.local/share/sintbot/bin/sintbot" service status
+```
+
+Installed without the background service, every start uses the same command:
 
 Terminal
 
@@ -411,11 +429,11 @@ Terminal
 "$HOME/.local/share/sintbot/bin/sintbot" start --ui
 ```
 
-Keep the terminal open. Settings shows the Slack and Feishu connection status; Groups · Projects manages bindings. Public console access and administrator sign-in are optional.
+In that case keep the terminal open. Settings shows the Slack and Feishu connection status; Groups · Projects manages bindings. Public console access and administrator sign-in are optional.
 
 ##### The console shows “Needs attention”?
 
-After a power loss or forced restart during a task, the service holds the groups whose result is unknown and lists them on the overview’s “Needs attention” card; the service still starts when every group is held, so the console stays available. Several cases no longer hold a group: Claude Code or Codex failing before it starts on a message, including a Codex program that exits at startup (the group is told why and asked to send the message again); a failure the model reports during a turn, such as an expired sign-in or a network failure (the turn ends with one notice, together with any follow-up merged into it); and a service crash that interrupts a running task (the group is told, and the task is not redone). While an upgrade is still confirming the new version, up to 90 seconds after the switch, an error before starting still holds the group so that a rollback stays safe. A Codex quota that runs out mid-task no longer holds the group; the task ends with a notice. When a group is held, an admin can send `/resume` in the group (`!resume` in Slack) or click “Seal and continue” in the console: the record is archived unchanged, that message is not processed again, and the group continues with a new record; resend the message if needed. Once the held task has fully stopped the service keeps running; otherwise a background service that restarts itself restarts once when the other groups are idle. In a foreground run, seal from a terminal as described in the [full install guide](https://github.com/sintlab/sintbot/blob/main/docs/install.md).
+After a power loss or forced restart during a task, the service holds the groups whose result is unknown and lists them on the overview’s “Needs attention” card; the service still starts when every group is held, so the console stays available. Several cases no longer hold a group: Claude Code or Codex failing before it starts on a message, including a Codex program that exits at startup (the group is told why and asked to send the message again); a failure the model reports during a turn, such as an expired sign-in or a network failure (the turn ends with one notice, together with any follow-up merged into it); and a service crash that interrupts a running task (the group is told, and the task is not redone). While an upgrade is still confirming the new version, until it has connected every group, an error before starting still holds the group so that a rollback stays safe. A Codex quota that runs out mid-task no longer holds the group; the task ends with a notice. When a group is held, an admin can send `/resume` in the group (`!resume` in Slack) or click “Seal and continue” in the console: the record is archived unchanged, that message is not processed again, and the group continues with a new record; resend the message if needed. Once the held task has fully stopped the service keeps running; otherwise a background service that restarts itself restarts once when the other groups are idle. In a foreground run, seal from a terminal as described in the [full install guide](https://github.com/sintlab/sintbot/blob/main/docs/install.md).
 
 **Restart an existing installation directly**
 
@@ -551,7 +569,7 @@ Send a follow-up while the task runs. It joins the current turn when available, 
 
 `/stop` stops the task and clears queued messages. Use `/new` while idle for a new conversation.
 
-Closing the desktop window leaves the bot running. Keep the Mac on and connected, with the SintBot service running, to continue sending tasks from Feishu.
+Closing the desktop window leaves the bot running. Keep the computer on and connected, with the SintBot service running, to continue sending tasks from Feishu.
 
 01
 
@@ -616,7 +634,7 @@ Make the active navigation item easier to see, using the existing accent color.
 Send an updated screenshot after checking the same two widths.
 ```
 
-**While a task is running in 1.5.18**
+**While a task is running in 1.5.19**
 
 Send additional instructions directly in the project group. Busy follow-ups are on by default for Claude Code and Codex; they queue when disabled or unavailable. “Joined” means the model has read the message, and long-running tools can delay that step.
 
@@ -641,7 +659,7 @@ Use the project’s model configuration to choose the route and model. Keep prov
 
 Ask SintBot to record decisions and unfinished work in the project. Switching the backend starts a fresh conversation; changing the model or thinking depth on the same backend continues it. Saved files and shared notes remain either way.
 
-When Codex or Claude Code on this Mac is already signed in, setup reads its live model list and saves the recommended model and thinking depth for the new group; change them later in Groups · Projects. Otherwise the group is created waiting for a model: a message there gets one line asking an admin to add one on the console’s Models page, where the Claude and Codex cards sign in to a Claude or ChatGPT account in the browser, or you add an API key. The first model added becomes the default. Existing group choices are preserved.
+When Codex or Claude Code on this computer is already signed in, setup reads its live model list and saves the recommended model and thinking depth for the new group; change them later in Groups · Projects. Otherwise the group is created waiting for a model: a message there gets one line asking an admin to add one on the console’s Models page, where the Claude and Codex cards sign in to a Claude or ChatGPT account in the browser, or you add an API key. The first model added becomes the default. Existing group choices are preserved.
 
 Model and thinking depth are chosen per group: click the group’s card in the console and change them in its settings panel, or send `/model` in the group for a tap-to-pick card and confirm; text such as `/model high` also works. Both work at any time: a change made while a task runs applies from the next task, and the card and `/status` show it as Pending.
 
@@ -681,7 +699,7 @@ Attach a reference to the group and describe how it should guide the work: layou
 
 ##### Build or refine an interface
 
-Name the page or component, specify what to preserve and ask for desktop and phone checks. Review the delivered screenshot. If the task starts a local preview, open its address on the Mac running SintBot; built-in online previews are not available in this release.
+Name the page or component, specify what to preserve and ask for desktop and phone checks. Review the delivered screenshot. If the task starts a local preview, open its address on the computer running SintBot; built-in online previews are not available in this release.
 
 ##### Generate or revise an image
 
@@ -693,7 +711,7 @@ Attach an annotated screenshot to the group and keep revisions in the project. R
 
 ##### Continue after browser sign-in
 
-If a browser task needs your sign-in or verification, complete it yourself in the browser on your computer, then tell SintBot to continue. A browser takeover link in the group is not available in this release. Do not send passwords or verification codes in the conversation.
+With the robot browser turned on in the console’s Settings (Mac only), a page that needs a person (a sign-in, a code, a slider or a QR scan) brings a takeover card with a picture of the page to a Feishu group, or a link in Slack and local conversations. Open it on your phone or computer, work that page yourself, then tell SintBot to continue. A link is for one page, opens once and lasts a few minutes. With a Public console URL and Public Feishu sign-in on, it opens anywhere; with LAN access only, it opens on phones and computers on the same network as the computer running SintBot; with neither, or without the robot browser, complete the step yourself on that computer, then tell SintBot to continue. For a site that must stay signed in, sign in and ask the AI to add it to the sign-in check; a lost sign-in is reported in the conversation. Do not send passwords or verification codes in the conversation.
 
 07
 
@@ -721,11 +739,11 @@ Click a group’s card in the console; Scheduled tasks is a section of its setti
 
 Project files stay on the machine; chat messages and model requests use the configured external services. Account terms and usage limits apply.
 
-##### Starting and stopping the 1.5.18 foreground installation
+##### Starting, stopping and upgrading the 1.5.19 terminal installation
 
-Keep the terminal running while you use the connected group. Press Ctrl-C and wait for shutdown to finish. For a normal restart, use the same start command from the installation guide; do not rerun initialization.
+The one-line installer runs SintBot as a background service: it starts when you log in, with no terminal to keep open. Manage it with `service status`, `restart`, `stop` and `start` (see the installation guide). Installed with `--no-service`, it runs in a terminal instead: keep the terminal running while you use the connected group, press Ctrl-C and wait for shutdown to finish, and use the same start command from the installation guide for a normal restart; do not rerun initialization.
 
-To upgrade, check Settings → Software updates in the console, then press Ctrl-C, rerun the one-line installer and start with the same command. If your own launchd agent runs SintBot, Upgrade now in the console installs the new version and switches over once every group is idle, and restores the previous version if the new one does not connect.
+To upgrade, use Settings → Software updates in the console. When SintBot runs as a background service (from the installer, the desktop App or your own launchd agent), Upgrade now installs the new version and switches over once every group is idle, and restores the previous version if the new one does not connect. When it runs in a terminal, press Ctrl-C and rerun the one-line installer; SintBot then runs as a background service. To keep it in the terminal, append `-s -- --no-service` and start with the same command.
 
 If a group is paused or startup reports unresolved receipts, preserve the state and inspect what happened, then restart or seal that group as the installation guide describes. Do not delete the journal or repeat a task blindly.
 
@@ -876,13 +894,13 @@ Source: https://sintbot.com/guide/feishu/
 
 ## A Feishu group for your project
 
-Send a task in a Feishu project group, and SintBot runs Claude Code or Codex on your own computer in the folder bound to that group, then posts progress and results back. To set up, choose a project on your computer and confirm with a scan in the Feishu mobile app; the app and the project group are created for you, and your organization may require an admin to approve. Keep the Mac awake and SintBot running; Feishu and your model service still need the internet.
+Send a task in a Feishu project group, and SintBot runs Claude Code or Codex on your own computer in the folder bound to that group, then posts progress and results back. To set up, choose a project on your computer and confirm with a scan in the Feishu mobile app; the app and the project group are created for you, and your organization may require an admin to approve. Keep the computer awake and SintBot running; Feishu and your model service still need the internet.
 
-macOS · Claude Code / Codex · Updated November 26, 2026
+macOS · Windows · Claude Code / Codex · Updated December 15, 2026
 
 ### Before you start
 
-Use a Mac that stays awake, and have a Claude or ChatGPT account or a model API key. Setup installs Claude Code and Codex if they are missing, and the desktop app includes Node.js. Follow the [download and first-launch steps](https://sintbot.com/guide/install/#desktop) before connecting a chat platform.
+Use a computer (Mac or Windows) that stays awake, and have a Claude or ChatGPT account or a model API key. Setup installs Claude Code and Codex if they are missing, and the desktop app includes Node.js. Follow the [download and first-launch steps](https://sintbot.com/guide/install/#desktop) before connecting a chat platform.
 
 FEISHU · PROJECT GROUPS
 
@@ -899,7 +917,7 @@ Choose a project on your computer, confirm on your phone, then send a task in th
 
 Have a Claude or ChatGPT account, or a model API key: setup installs Codex and Claude Code, and you sign in or add the key under Models in the console. Sign in to Feishu China on your phone with an enterprise or team identity; create or join a team first if needed. Your organization may require administrator approval.
 
-#### 01 Choose your project on the Mac
+#### 01 Choose your project on your computer
 
 First launch opens setup. Enter a project name and pick “Feishu” under Chat platform; the English setup page selects Slack until you change it. Use the new project folder or expand “Use an existing project folder”. Select “Connect Feishu”.
 
@@ -911,7 +929,7 @@ Keep setup open on your computer. Use the scanner in the Feishu mobile app to sc
 
 1. Check the enterprise or team selected on your phone.
 2. Review the app’s team and requested permissions.
-3. Confirm on your phone, then return to your Mac.
+3. Confirm on your phone, then return to your computer.
 
 These images show setup states. The pictured code is for this walkthrough; use the fresh code on your own computer to connect.
 
@@ -967,7 +985,7 @@ The quick acknowledgement and the progress updates are not the result: wait for 
 
 This guide covers Feishu project groups. Add context in the group, use `/status` to check activity, `/stop` to cancel, and `/model` to choose a model (a change made during a task applies from the next task). Each group is bound to a local folder; add another group project in the console for another project.
 
-Model availability depends on your installed coding agent and configured services. Verify third-party API access separately, and keep keys out of chat. The Mac must stay awake with SintBot running.
+Model availability depends on your installed coding agent and configured services. Verify third-party API access separately, and keep keys out of chat. The computer must stay awake with SintBot running.
 
 [Read the full usage guide →](https://sintbot.com/guide/usage/)
 
@@ -984,9 +1002,9 @@ Source: https://sintbot.com/guide/claude-code-codex-chat/
 
 ## Run Claude Code or Codex from chat, on your own computer
 
-Send a task in a Slack channel or DM, or a Feishu group. SintBot runs Claude Code or Codex on your computer, in the project folder bound to that conversation, and replies in the same place. The project does not need to be on GitHub, and the Mac needs no public IP.
+Send a task in a Slack channel or DM, or a Feishu group. SintBot runs Claude Code or Codex on your computer, in the project folder bound to that conversation, and replies in the same place. The project does not need to be on GitHub, and the computer needs no public IP.
 
-macOS · Claude Code / Codex · Updated December 2, 2026
+macOS · Windows · Claude Code / Codex · Updated December 15, 2026
 
 ### The short answer
 
@@ -1020,7 +1038,7 @@ Projects, sessions and logs stay on your computer and never pass through a SintB
 
 ### What you need
 
-- A Mac with Apple silicon or Intel, macOS 12 or later, that stays awake. A Windows 10 or 11 PC (x64) also works.
+- A computer that stays awake: a Mac with Apple silicon or Intel on macOS 12 or later, or a PC on Windows 10 version 1809 or later or Windows 11 (x64).
 - A Claude or ChatGPT account, or a model API key. Setup installs Claude Code and Codex if they are missing, and the desktop app includes Node.js.
 - Slack: a workspace where you can create an app. Feishu: Feishu China on your phone, signed in with a team identity.
 
@@ -1180,9 +1198,27 @@ CHANGELOG
 
 ## What changed in each release
 
-Every SintBot release from 1.4.1 to 1.5.18, newest first, with the notes published for that version.
+Every SintBot release from 1.4.1 to 1.5.19, newest first, with the notes published for that version.
 
-[Latest release: 1.5.18](https://sintbot.com/changelog/#v1.5.18)
+[Latest release: 1.5.19](https://sintbot.com/changelog/#v1.5.19)
+
+2026-12-23
+
+### 1.5.19 · A background service from the terminal installer
+
+- **The one-line installer registers a background service (macOS)**: On macOS, the one-line install now registers SintBot as a background service (started now and at every login) and opens the setup page, so no terminal window has to stay open. Append `-s -- --no-service` to skip it. Manage it afterwards with `service status`, `start`, `stop`, `restart` and `uninstall`; the install guide has the full commands. A computer already running the desktop app or another SintBot background service is left as it is.
+
+- **Reinstalling an executor no longer rolls an upgrade back**: When a new version had to install Claude Code or Codex again as it started, the install could take more than a minute and a half, and the upgrade went back to the old version because the conversations had not connected in time. Reinstalling is now a step of its own (up to 35 minutes), with its own row "The new version installs a missing executor" in the upgrade window. This applies to upgrades from 1.5.19 on: the upgrade from 1.5.18 to 1.5.19 still works the old way.
+
+- **Feishu voice messages get an answer**: A voice message in Feishu used to get no response. SintBot now replies that voice messages are not supported yet and asks for text (in English in English conversations), at most once per chat in ten minutes, and starts no task.
+
+- **Slack: the small print under an answer, and code blocks**: When a task had many steps, the grey small print at the end of an answer could lose who joined, the time taken, usage and the model. The earliest steps are now left out first. A ▶ inside a code block is no longer changed.
+
+- **Quota follows a new Claude sign-in**: After signing in to another Claude account from the console, the model cards, the overview and /hud could still show the previous account's quota until the cache expired. They now switch to the new account as soon as the sign-in completes.
+
+- **One failed public address check no longer raises an alarm**: A single failed check of the public address showed it as unreachable in the console. SintBot now checks again a minute later and only then says so.
+
+- **Other fixes**: Setup for a conversation on this computer no longer shows platform steps in the left column; a Feishu group created by the scan keeps its name in the configuration; on Windows the setup page says "this PC"; a model card a conversation uses can no longer be saved without its key; closing the robot browser no longer hangs on a connection that never completes; cancelling a pending model change in the console matches it more reliably; Chinese cards show the number of subagents in Chinese.
 
 2026-12-15
 
@@ -1878,7 +1914,7 @@ Every SintBot release from 1.4.1 to 1.5.18, newest first, with the notes publish
 
 - **Incident seal command**: Restart first; for a group that is still paused, stop the service and run sintbot incident seal --group <group ID>. The old records are kept unchanged, the group reopens with new records, and messages left unfinished before the seal are not processed again.
 
-To update, open Settings → Software updates in the console. This page is generated from [CHANGELOG.en.json](https://github.com/sintlab/sintbot/blob/v1.5.18/CHANGELOG.en.json) at the v1.5.18 tag of the public repository.
+To update, open Settings → Software updates in the console. This page is generated from [CHANGELOG.en.json](https://github.com/sintlab/sintbot/blob/v1.5.19/CHANGELOG.en.json) at the v1.5.19 tag of the public repository.
 
 
 # 中文
@@ -1896,7 +1932,7 @@ To update, open Settings → Software updates in the console. This page is gener
 - 安装（终端，需要 Node.js 22 及以上）：`curl -fsSL https://sintbot.com/install.sh | bash`，后续步骤见 https://sintbot.com/zh/guide/install/#terminal
 - 安装（Windows，安装程序）：下载 https://github.com/sintlab/sintbot/releases/download/setup-win-1/SintBot-Setup-x64.exe 后双击运行。安装程序没有代码签名，Windows 提示时点「更多信息」→「仍要运行」。自带 Node.js，不需要管理员权限，装好后在后台运行并打开本机接入页，说明见 https://sintbot.com/zh/guide/install/#windows
 - 安装（Windows，PowerShell，没有 Node.js 22 时自己取一份）：`irm https://sintbot.com/install.ps1 | iex`，装好后在后台运行并打开本机接入页，说明见 https://sintbot.com/zh/guide/install/#windows-terminal
-- 当前版本：服务 1.5.18（npm 包 `sintbot`），桌面版 0.2.3。
+- 当前版本：服务 1.5.19（npm 包 `sintbot`），桌面版 0.2.3。
 - 更新：在控制台「设置 → 软件更新」里完成。
 - 数据：项目、笔记和设置是你自己电脑上的普通文件；聊天平台和模型服务需要联网。
 - 作者和发布方：SintLab。
@@ -1933,7 +1969,7 @@ SintBot 可接入飞书群、Slack 的频道和私聊。每个群绑定自己的
 
 ### SintBot 收费吗？
 
-不收费。SintBot 免费开源，没有付费版，也不用注册 SintBot 账号。它通过你已经在用的 Claude Code 或 Codex 工作，费用只来自你自己选的模型套餐或 API Key。项目、笔记和设置都是你 Mac 上的普通文件，更新在控制台里完成。
+不收费。SintBot 免费开源，没有付费版，也不用注册 SintBot 账号。它通过你已经在用的 Claude Code 或 Codex 工作，费用只来自你自己选的模型套餐或 API Key。项目、笔记和设置都是你电脑上的普通文件，更新在控制台里完成。
 
 Source: https://sintbot.com/zh/guide/install/
 
@@ -2229,7 +2265,7 @@ PowerShell
 
 ### 准备项目所在的 Mac
 
-以下终端步骤对应 **SintBot 1.5.18**，需要 macOS 和 Node.js 22 及以上；缺的 Codex、Claude Code 由接入页自动安装，之后在控制台「模型 · 库」登录其中一个账号，或添加 API Key。可以先使用本机对话，也可连接共 1–32 个项目对话：中国区飞书群、Slack 私信或频道；桌面 App 已自带 Node.js。
+以下终端步骤对应 **SintBot 1.5.19**，需要 macOS 和 Node.js 22 及以上；缺的 Codex、Claude Code 由接入页自动安装，之后在控制台「模型 · 库」登录其中一个账号，或添加 API Key。可以先使用本机对话，也可连接共 1–32 个项目对话：中国区飞书群、Slack 私信或频道；桌面 App 已自带 Node.js。
 
 - 可以先用自动创建的项目目录，也可以选择这台 Mac 上已有的项目。
 - Node.js 版本为 22 或以上。
@@ -2264,7 +2300,17 @@ curl -fsSL https://sintbot.com/install.sh | bash
 
 **安装完成**
 
-看到 `Installed and verified SintBot 1.5.18` 即表示安装完成。接下来配置飞书和项目。
+看到 `Installed and verified SintBot 1.5.19` 即表示安装完成。接着安装器注册一个后台服务：现在就启动 SintBot，以后每次登录也自动启动，并在浏览器里打开本机接入页。这台 Mac 上已经有用别的方式设置的 SintBot 后台服务时（例如桌面版），保持原样。SintBot 还在终端里前台运行时，先按 Ctrl-C 停掉。
+
+##### 可选：不注册后台服务
+
+改用下面这条命令，只安装、不注册后台服务；装完会告诉你怎么在当前终端启动，或之后再注册后台服务。
+
+Terminal
+
+```
+curl -fsSL https://sintbot.com/install.sh | bash -s -- --no-service
+```
 
 ##### 可选：先预览安装计划
 
@@ -2290,7 +2336,7 @@ SINTBOT="$HOME/.local/share/sintbot/bin/sintbot"
 
 ### 打开本机接入页
 
-运行下方命令后，按独立的[飞书接入图解](https://sintbot.com/zh/guide/install/#feishu)完成项目配置、手机确认和建群。也可以选择「先在本机使用」。
+安装器会在浏览器里打开它（`http://127.0.0.1:4600`），按独立的[飞书接入图解](https://sintbot.com/zh/guide/install/#feishu)完成项目配置、手机确认和建群。也可以选择「先在本机使用」。没有注册后台服务的，用下方命令打开：
 
 ```
 "$HOME/.local/share/sintbot/bin/sintbot" start --ui
@@ -2306,7 +2352,15 @@ SINTBOT="$HOME/.local/share/sintbot/bin/sintbot"
 
 ### 日常启动
 
-接入完成后服务已经在运行，不需要再执行任何命令。以后每次启动都用同一条：
+接入完成后服务已经在运行，不需要再执行任何命令，以后每次登录也会自动启动。后台服务用 `service status` 查看，`restart` 重启，`stop` 停止（重新登录后也不会自己启动，直到 `start`），`uninstall` 移除（设置和历史保留）：
+
+Terminal
+
+```
+"$HOME/.local/share/sintbot/bin/sintbot" service status
+```
+
+没有注册后台服务的，以后每次启动都用同一条：
 
 Terminal
 
@@ -2314,11 +2368,11 @@ Terminal
 "$HOME/.local/share/sintbot/bin/sintbot" start --ui
 ```
 
-保持终端开启。控制台「设置 → 飞书」显示连接状态，「群 · 项目」管理绑定群；公网地址和管理员登录是按需设置，不影响群里的基本使用。
+这种情况下保持终端开启。控制台「设置 → 飞书」显示连接状态，「群 · 项目」管理绑定群；公网地址和管理员登录是按需设置，不影响群里的基本使用。
 
 ##### 控制台出现「需要处理」？
 
-任务进行中断电或强制重启后，服务会把结果不明的群暂停，并在概览页「需要处理」卡里列出；所有群都暂停时服务照常启动，控制台仍可打开。这几种情况不再暂停群：Claude Code 或 Codex 还没开始处理就失败时，包括 Codex 程序一启动就退出，群里会说明原因并请你重发；模型在处理中报告登录失效、网络失败这类错误时，这一轮连同已加入的补话一起以一句提示收尾；服务自身崩溃打断正在运行的任务时，群里会告知，任务不会重做。升级切换后、新版本确认前（最多 90 秒），开工前报错仍按原规则暂停，保证可以回退。Codex 额度在任务中途用完时不再暂停群，这一轮以提示收尾。群被暂停时，管理员可以直接在群里发 `/resume`（Slack 里是 `!resume`），或在控制台点「封存并继续」：原记录原样存档，那条消息不再处理，群用新的记录继续，需要的话把那句话重发一次；上一轮已经完全退出时服务照常运行、不重启，否则由支持自动重启的后台服务在其他群空闲时重启一次。前台运行时按[完整安装指南](https://github.com/sintlab/sintbot/blob/main/docs/zh-CN/install.md)的终端步骤封存。
+任务进行中断电或强制重启后，服务会把结果不明的群暂停，并在概览页「需要处理」卡里列出；所有群都暂停时服务照常启动，控制台仍可打开。这几种情况不再暂停群：Claude Code 或 Codex 还没开始处理就失败时，包括 Codex 程序一启动就退出，群里会说明原因并请你重发；模型在处理中报告登录失效、网络失败这类错误时，这一轮连同已加入的补话一起以一句提示收尾；服务自身崩溃打断正在运行的任务时，群里会告知，任务不会重做。升级切换后、新版本连上全部群之前，开工前报错仍按原规则暂停，保证可以回退。Codex 额度在任务中途用完时不再暂停群，这一轮以提示收尾。群被暂停时，管理员可以直接在群里发 `/resume`（Slack 里是 `!resume`），或在控制台点「封存并继续」：原记录原样存档，那条消息不再处理，群用新的记录继续，需要的话把那句话重发一次；上一轮已经完全退出时服务照常运行、不重启，否则由支持自动重启的后台服务在其他群空闲时重启一次。前台运行时按[完整安装指南](https://github.com/sintlab/sintbot/blob/main/docs/zh-CN/install.md)的终端步骤封存。
 
 **已有安装直接启动**
 
@@ -2438,7 +2492,7 @@ APP
 
 `/stop` 停止当前任务并取消排队；空闲时用 `/new` 开新对话。
 
-关掉桌面窗口后机器人仍在运行。要继续从飞书派活，让 Mac 保持开机、联网，并确保 SintBot 服务正在运行。
+关掉桌面窗口后机器人仍在运行。要继续从飞书派活，让电脑保持开机、联网，并确保 SintBot 服务正在运行。
 
 ### 在 Slack 里开始工作
 
@@ -2450,7 +2504,7 @@ APP
 - 停止任务：在哪说停，就停哪。在任务的线程里 @机器人发 `!stop`，只停这个线程的任务，排队的照常处理。要停整个频道（当前任务和所有排队的），在频道里另发一条消息 @机器人 `!stop`，或者用 `/sint stop`。私聊里直接发 `!stop`。声明为 Slack Agent 的应用，频道线程里还有 Slack 原生的停止（Stop）按钮，效果和在这个线程里发 `!stop` 一样。
 - 没能完成的任务（比如服务中途被停掉），线程里会说这条没有完成。SintBot 不会自己重跑；还需要的话请重发。
 - 频道里每个线程是一件独立的任务。任务进行中，在它的线程里再发一条（同样要 @它），模型读到后会补进当前任务，答案回在这个线程里，答案下面注明加入了谁的补充。在这个线程之外另起的 @ 会作为单独的任务排队：它的线程里会提示「已排队」，答案回在它自己的线程里。最多排两条，再多会请你等当前任务结束后重发。私聊里，任务进行中再发的消息补进当前任务。想让所有消息都排队而不补进，在控制台把这个项目的「忙时跟进」关掉。`!skip` 跳过当前任务，接着处理排队的。
-- 图片和文件随任务一起发，会保存到你的 Mac 供任务读取。超过 30 MB 的文件不下载。
+- 图片和文件随任务一起发，会保存到你的电脑供任务读取。超过 30 MB 的文件不下载。
 - 删除你发的消息等于取消：排队中的消息会被丢弃，正在执行的任务会停止。
 - 机器人可以把项目里的文件和图片发到当前线程或私聊，需要时也能读这个会话或线程之前的消息。很长的答案会分成连续的几条消息。
 
@@ -2517,7 +2571,7 @@ APP
 检查同样的两种宽度后，发更新截图。
 ```
 
-**1.5.18 任务进行中如何补充要求**
+**1.5.19 任务进行中如何补充要求**
 
 直接在项目群发送补充。Claude Code 与 Codex 默认开启忙时跟进，关闭或暂不支持时排队。“已加入”表示模型已读取，执行较长的工具步骤时可能需要等待。
 
@@ -2582,7 +2636,7 @@ Claude Code 群在执行器自报支持压缩时，可在两轮之间整理当�
 
 ##### 制作或优化界面
 
-指明页面和组件，说明要保留的设计，并要求检查桌面与手机效果。先看交付截图；任务启动本地预览后，在运行 SintBot 的 Mac 上打开对应地址核对操作。当前版本没有内置在线预览入口。
+指明页面和组件，说明要保留的设计，并要求检查桌面与手机效果。先看交付截图；任务启动本地预览后，在运行 SintBot 的电脑上打开对应地址核对操作。当前版本没有内置在线预览入口。
 
 ##### 生成或修改图片
 
@@ -2592,9 +2646,9 @@ Claude Code 群在执行器自报支持压缩时，可在两轮之间整理当�
 
 把标注好的截图发到群里，将迭代稿保存在项目中。需要新版时，指向具体图片或评论，让修改要求有明确落点。
 
-##### 浏览器任务需要本人登录
+##### 浏览器任务需要登录或验证
 
-在运行 SintBot 的 Mac 浏览器里亲自完成登录或验证，再告诉 SintBot 继续。当前版本没有群内浏览器接管入口。不要在群聊里发送密码或验证码。
+在控制台「设置」里打开机器人浏览器后（只在 Mac 上有），页面需要真人处理（登录、验证码、滑块、扫码）时，飞书群里会收到一张带页面截图的接管卡，Slack 和本机对话里是一条链接。用手机或电脑打开，直接操作那一页，做完在群里说一声，SintBot 接着做。每条链接只对应一个页面，只能打开一次，几分钟内有效：填了「公网控制台地址」并打开「公网飞书登录」时在哪都能打开；只开了「局域网访问」时，只有和这台电脑连着同一个网络的手机和电脑能打开；两样都没开，或没用机器人浏览器时，在运行 SintBot 的电脑上亲自完成，再告诉 SintBot 继续。要长期保持登录的站点，登录好后跟 AI 说一声「把这个站点加进登录检查」，登录掉了会在群里提醒。不要在群聊里发送密码或验证码。
 
 07
 
@@ -2622,11 +2676,11 @@ Claude Code 群在执行器自报支持压缩时，可在两轮之间整理当�
 
 项目文件保存在本机；群消息和模型请求会使用配置的外部服务，并遵循对应账号的条款和用量限制。
 
-##### 1.5.18 前台安装的启动与停止
+##### 1.5.19 终端安装的启动、停止与升级
 
-使用已接入的群时，保持启动终端运行。停止时按 Ctrl-C，等待进程退出。日常重启沿用安装指南里的启动命令，不要重复初始化。
+一行安装让 SintBot 作为后台服务运行：登录后自动启动，不用开着终端；用 `service status`、`restart`、`stop`、`start` 管理（见安装指南）。用 `--no-service` 安装的在终端前台运行：使用已接入的群时保持启动终端运行，停止时按 Ctrl-C 等待进程退出，日常重启沿用安装指南里的启动命令，不要重复初始化。
 
-升级时，先在控制台「设置 → 软件更新」查看有没有新版本，再按 Ctrl-C 停止、重新运行一行安装命令、用原来的命令启动。如果用你自己的 launchd 后台任务运行，控制台的「现在升级」会等所有群空闲后安装新版本并切换，新版本连不上时自动换回旧版。
+升级用控制台「设置 → 软件更新」：作为后台服务运行时（安装器注册的、桌面版的，或你自己的 launchd 后台任务），「现在升级」会等所有群空闲后安装新版本并切换，新版本连不上时自动换回旧版。前台运行时按 Ctrl-C 停止，再重新运行一行安装命令，之后 SintBot 作为后台服务运行；想继续前台运行，在命令末尾加 `-s -- --no-service`，再用原来的命令启动。
 
 如果某个群被暂停或启动提示未结收据，保留状态，先查清之前的任务是否执行，再按安装指南重启或封存这个群。不要删除日志，也不要盲目重复同一个任务。
 
@@ -2777,19 +2831,19 @@ Source: https://sintbot.com/zh/guide/feishu/
 
 ## 扫码建群，把本机助手接进飞书
 
-在飞书项目群里发任务，SintBot 在你自己的 Mac 上调用 Claude Code 或 Codex，处理这个群绑定的项目目录，再把进展和结果发回群里。接入时在 Mac 上选项目、用手机飞书扫码确认，应用和项目群会自动创建；所在组织可能要求管理员批准。Mac 要保持唤醒、SintBot 保持运行；飞书和所选模型服务仍需联网。
+在飞书项目群里发任务，SintBot 在你自己的电脑上调用 Claude Code 或 Codex，处理这个群绑定的项目目录，再把进展和结果发回群里。接入时在电脑上选项目、用手机飞书扫码确认，应用和项目群会自动创建；所在组织可能要求管理员批准。电脑要保持唤醒、SintBot 保持运行；飞书和所选模型服务仍需联网。
 
-macOS · Claude Code / Codex · 更新于 2026-11-26
+macOS · Windows · Claude Code / Codex · 更新于 2026-12-15
 
 ### 开始之前
 
-准备一台保持唤醒的 Mac，以及一个 Claude 或 ChatGPT 账号或一个模型 API Key。Claude Code、Codex 没装的话，接入页会自动装好；桌面 App 自带 Node.js。完整下载和首次启动步骤见[安装指南](https://sintbot.com/zh/guide/install/#desktop)。
+准备一台保持唤醒的电脑（Mac 或 Windows），以及一个 Claude 或 ChatGPT 账号或一个模型 API Key。Claude Code、Codex 没装的话，接入页会自动装好；桌面 App 自带 Node.js。完整下载和首次启动步骤见[安装指南](https://sintbot.com/zh/guide/install/#desktop)。
 
 FEISHU · 飞书接入
 
 ### 把项目接进飞书群
 
-在 Mac 上选项目，用手机确认授权，再到新群发第一条任务。桌面 App 和终端安装都走同一套接入流程。
+在电脑上选项目，用手机确认授权，再到新群发第一条任务。桌面 App 和终端安装都走同一套接入流程。
 
 1. **01**选项目
 2. **02**手机确认
@@ -2800,7 +2854,7 @@ FEISHU · 飞书接入
 
 一个 Claude 或 ChatGPT 账号，或一个模型 API Key（Codex、Claude Code 由接入页自动安装，接入后在控制台「模型 · 库」登录或添加）；手机登录中国版飞书，并具有企业或团队身份。没有团队时，先在飞书创建或加入团队。团队的应用管理规则可能要求管理员批准。
 
-#### 01 在 Mac 上选好项目
+#### 01 在电脑上选好项目
 
 首次打开 SintBot 会显示接入页。填写项目名称；默认新建项目文件夹，也可以展开「使用已有项目目录」选择已有项目。点击「扫码连接飞书」。
 
@@ -2808,13 +2862,13 @@ FEISHU · 飞书接入
 
 #### 02 用手机飞书确认授权
 
-保持 Mac 的接入页打开，用手机飞书的「扫一扫」扫描你自己页面上的二维码。
+保持电脑上的接入页打开，用手机飞书的「扫一扫」扫描你自己页面上的二维码。
 
 1. 检查手机上当前选择的企业或团队。
 2. 阅读授权页面，确认应用所属团队和申请的权限。
-3. 在手机完成确认，再回到 Mac 等待接入继续。
+3. 在手机完成确认，再回到电脑前等待接入继续。
 
-这里的图片展示界面状态，二维码仅用于图解。实际接入请扫描自己 Mac 上新生成的二维码。
+这里的图片展示界面状态，二维码仅用于图解。实际接入请扫描自己电脑上新生成的二维码。
 
 #### 03 等待应用和项目群创建
 
@@ -2828,7 +2882,7 @@ SintBot 会继续创建应用、检查权限、建立项目群并保存配置。
 
 读取这个项目 README.md 的第一行，只回复这一行。不要修改任何文件。
 
-收到回复后，与 Mac 上项目文件的第一行核对。能收到正确答复，才说明群、执行器和项目目录都接通了。接着按[飞书群使用说明](https://sintbot.com/zh/guide/usage/#feishu-workflow)开始工作。
+收到回复后，与电脑上项目文件的第一行核对。能收到正确答复，才说明群、执行器和项目目录都接通了。接着按[飞书群使用说明](https://sintbot.com/zh/guide/usage/#feishu-workflow)开始工作。
 
 ##### 手机已确认，但没有自动建群？
 
@@ -2868,7 +2922,7 @@ SintBot 会继续创建应用、检查权限、建立项目群并保存配置。
 
 本页介绍飞书项目群接入。群内可以继续补充任务，使用 `/status` 查看状态、`/stop` 停止、`/model` 选择型号（任务进行中改的下个任务起生效）。一个项目群绑定一个本机目录；增加项目时在控制台新建项目群。
 
-模型来自本机执行器与已配置服务。第三方 API Key 的可用性需要单独验证；不要把 Key 发到群里。Mac 应保持唤醒且服务运行。
+模型来自本机执行器与已配置服务。第三方 API Key 的可用性需要单独验证；不要把 Key 发到群里。电脑应保持唤醒且服务运行。
 
 [查看完整使用说明 →](https://sintbot.com/zh/guide/usage/)
 
@@ -2885,9 +2939,9 @@ Source: https://sintbot.com/zh/guide/claude-code-codex-chat/
 
 ## 在群里派活，本机的 Claude Code、Codex 来做
 
-在飞书群或 Slack 里发任务，SintBot 在你自己的 Mac 上调用 Claude Code 或 Codex，在这个群绑定的项目目录里工作，进度和结果回到群里。项目不用放到 GitHub，Mac 也不需要公网 IP。
+在飞书群或 Slack 里发任务，SintBot 在你自己的电脑上调用 Claude Code 或 Codex，在这个群绑定的项目目录里工作，进度和结果回到群里。项目不用放到 GitHub，电脑也不需要公网 IP。
 
-macOS · Claude Code / Codex · 更新于 2026-12-02
+macOS · Windows · Claude Code / Codex · 更新于 2026-12-15
 
 ### 简短回答
 
@@ -2921,7 +2975,7 @@ Claude Code 另有 channels（研究预览），可以把 Telegram、Discord、i
 
 ### 需要准备
 
-- 一台 M 芯片或 Intel 芯片的 Mac，macOS 12 及以上，保持唤醒。Windows 10 / 11 的 x64 电脑也可以。
+- 一台保持唤醒的电脑：M 芯片或 Intel 芯片的 Mac（macOS 12 及以上），或 Windows 10 1809 及以上、Windows 11 的 x64 电脑。
 - 一个 Claude 或 ChatGPT 账号，或一个模型 API Key（国产模型官方 Key，或兼容 Anthropic 接口的服务）。Claude Code、Codex 没装的话，接入页会自动装好；桌面 App 自带 Node.js。
 - 飞书：手机登录飞书中国版，用企业或团队身份扫码。Slack：能在工作区里创建应用。
 
@@ -3113,9 +3167,27 @@ Source: https://sintbot.com/zh/changelog/
 
 ## 每个版本改了什么
 
-SintBot 从 1.4.1 到 1.5.18 的每个版本，新版在前，内容与该版发布的更新说明一致。
+SintBot 从 1.4.1 到 1.5.19 的每个版本，新版在前，内容与该版发布的更新说明一致。
 
-[最新版本 1.5.18](https://sintbot.com/zh/changelog/#v1.5.18)
+[最新版本 1.5.19](https://sintbot.com/zh/changelog/#v1.5.19)
+
+2026-12-23
+
+### 1.5.19 · 终端安装注册后台服务
+
+- **终端一行安装后注册后台服务（macOS）**: 在 macOS 上用一行安装命令装好后，SintBot 会注册成后台服务（现在启动，以后每次登录也启动），并打开本机接入页，不用再开着终端窗口。不想注册时在命令末尾加 `-s -- --no-service`。之后用 `service status`、`start`、`stop`、`restart`、`uninstall` 管理，完整命令见安装指南。已经在用桌面版或别的 SintBot 后台服务的电脑保持原样。
+
+- **升级时补装执行器不再导致回滚**: 新版本启动时要重新安装 Claude Code 或 Codex 的，安装可能超过一分半，之前升级会因为群没及时连上而退回旧版。现在补装是升级里单独的一步（最长 35 分钟），升级窗口里多一行「新版本补装执行器」。这一条从 1.5.19 往后的升级才生效：从 1.5.18 升到 1.5.19 仍按原来的方式。
+
+- **飞书语音消息有回应**: 之前在飞书里发语音消息没有任何反应。现在会回一句「暂不支持语音消息，请发文字。」（英文群回英文），同一个群 10 分钟内只回一次，不起任务。
+
+- **Slack 回答末尾的小字和代码块**: 任务步骤很多时，回答末尾的灰色小字之前可能把谁加入、耗时、用量和型号挤掉，现在先省掉最早的步骤。代码块里的 ▶ 也不再被改动。
+
+- **换 Claude 登录后额度跟着换**: 在控制台换了 Claude 账号登录后，模型卡、概览和 /hud 里的额度之前可能还是上一个账号的，要等缓存过期。现在登录一完成就换成新账号的。
+
+- **公网地址偶尔不通不再马上提示**: 公网地址检测失败一次，控制台就提示不通。现在 1 分钟后再测一次，仍不通才提示。
+
+- **其他修正**: 本机对话接入时，接入页左栏不再显示平台的步骤；扫码新建的飞书群会把群名写进配置；Windows 上接入页说「这台电脑」；群正在用的模型卡改成缺 Key 时不能保存；关闭机器人浏览器时连不上不再卡住；控制台取消等待生效的换模型更准确；中文卡片里的子代理数用中文显示。
 
 2026-12-15
 
@@ -3811,4 +3883,4 @@ SintBot 从 1.4.1 到 1.5.18 的每个版本，新版在前，内容与该版发
 
 - **新增封存命令**: 先重启服务；仍然暂停的群，在服务停止后运行 sintbot incident seal --group 群 ID。原记录原样封存，这个群换一份新记录重新开放，封存前未完成的消息不会再处理。
 
-在控制台「设置 → 软件更新」里升级。本页由公开仓 v1.5.18 标签里的 [CHANGELOG.json](https://github.com/sintlab/sintbot/blob/v1.5.18/CHANGELOG.json) 生成。
+在控制台「设置 → 软件更新」里升级。本页由公开仓 v1.5.19 标签里的 [CHANGELOG.json](https://github.com/sintlab/sintbot/blob/v1.5.19/CHANGELOG.json) 生成。

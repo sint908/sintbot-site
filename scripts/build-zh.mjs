@@ -243,7 +243,7 @@ ${facts("en")}
 - [Installation guide](${SITE}/guide/install/): desktop app download, connecting Slack or Feishu, the terminal alternative and the first task
 - [Usage guide](${SITE}/guide/usage/): task briefs, model selection, project notes and daily workflows
 - Platform walkthroughs: [Slack](${SITE}/guide/slack/), [Feishu](${SITE}/guide/feishu/)
-- [Run Claude Code or Codex from chat on your own Mac](${SITE}/guide/claude-code-codex-chat/): how SintBot differs from cloud Slack integrations, what you need, limits and safety
+- [Run Claude Code or Codex from chat on your computer](${SITE}/guide/claude-code-codex-chat/): how SintBot differs from cloud Slack integrations, what you need, limits and safety
 - [Use Claude Code with a DeepSeek, GLM, Kimi or MiniMax API key, from chat](${SITE}/guide/claude-code-api-key/): no subscription needed; presets, setup from scratch, verification failures, limits
 - [Changelog](${SITE}/changelog/): what changed in each release, generated from the release notes at the version's tag
 - [安装指南](${SITE}/zh/guide/install/): 桌面版下载，连接 Slack、飞书，终端安装与第一条任务
