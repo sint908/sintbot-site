@@ -15,7 +15,7 @@ Generated from https://sintbot.com/ and its guide pages by scripts/build-zh.mjs,
 - Install (terminal, needs Node.js 22+): `curl -fsSL https://sintbot.com/install.sh | bash`, then follow https://sintbot.com/guide/install/#terminal
 - Install (Windows, installer): download https://github.com/sintlab/sintbot/releases/download/setup-win-1/SintBot-Setup-x64.exe and double-click it. The installer is not code-signed: when Windows says it protected your PC, choose More info, then Run anyway. It includes Node.js, needs no administrator rights, runs in the background and opens local setup, see https://sintbot.com/guide/install/#windows
 - Install (Windows, PowerShell, fetches Node.js 22 itself when there is none): `irm https://sintbot.com/install.ps1 | iex`; it runs in the background and opens local setup, see https://sintbot.com/guide/install/#windows-terminal
-- Current versions: service 1.5.19 (npm package `sintbot`), desktop app 0.2.3.
+- Current versions: service 1.5.20 (npm package `sintbot`), desktop app 0.2.3.
 - Updates: from the console, Settings → Software updates.
 - Data: projects, notes and settings are ordinary files on your own computer; chat platforms and model services need a network connection.
 - Author and publisher: SintLab.
@@ -86,7 +86,7 @@ Feishu is also supported. Pick “Feishu” there to scan with a Feishu China te
 
 #### 03 Send your first task
 
-Use Chat for local conversations, or the Slack conversation you connected (@mention the bot in a channel). With Feishu, use the new project group. Ask “Read the first line of README.md and reply with that line only”, then compare the reply with your file. The screen below shows where to enter a local task.
+For a local conversation, open it from the console’s sidebar; otherwise use the Slack conversation you connected (@mention the bot in a channel). With Feishu, use the new project group. Ask “Read the first line of README.md and reply with that line only”, then compare the reply with your file. The screen below shows where to enter a local task.
 
 **Desktop installation is complete**
 
@@ -169,7 +169,7 @@ Once connected, the card shows a status dot, the workspace and the number of bou
 
 ##### Bind another channel
 
-Invite the bot to the channel with `/invite @your-bot-name`, then pick that channel under Groups · Projects → Add a group project in the console and choose its folder and executor. Only channels the bot has joined are listed; if you type in the ID of a channel it has not joined, the console tells you to invite it first. One app can serve several projects but connects to only one SintBot.
+Invite the bot to the channel with `/invite @your-bot-name`, then in the console click + beside Projects in the sidebar, choose Add a group project, pick that channel and choose its folder and executor. Only channels the bot has joined are listed; if you type in the ID of a channel it has not joined, the console tells you to invite it first. One app can serve several projects but connects to only one SintBot.
 
 ##### The link does not open?
 
@@ -234,7 +234,7 @@ Open Settings in the console and expand the Feishu card. You can leave the proje
 
 ##### Connected, but the group gets no reply?
 
-Check Settings → Feishu for connection status and Groups · Projects for the target group, folder and model. Confirm the bot is a member, the app is published, and message permissions and event subscriptions are enabled. Mention the bot if your group requires it.
+Check Settings → Feishu for connection status, then open the target group from the sidebar and check its folder and model on its page and in its settings. Confirm the bot is a member, the app is published, and message permissions and event subscriptions are enabled. Mention the bot if your group requires it.
 
 ### Install on Windows
 
@@ -326,7 +326,7 @@ PowerShell
 
 ### Prepare your project Mac
 
-The terminal steps below are for **SintBot 1.5.19** on macOS with Node.js 22 or later; setup installs a missing Codex or Claude Code, and you then sign in to one of them or add an API key under Models in the console. Start with local conversations, or connect 1–32 project conversations: Slack direct messages or channels, with Feishu China groups also supported. The desktop App includes Node.js.
+The terminal steps below are for **SintBot 1.5.20** on macOS with Node.js 22 or later; setup installs a missing Codex or Claude Code, and you then sign in to one of them or add an API key under Models in the console. Start with local conversations, or connect 1–32 project conversations: Slack direct messages or channels, with Feishu China groups also supported. The desktop App includes Node.js.
 
 - You can start with the automatically created project folder or choose an existing project on this Mac.
 - Node.js is version 22 or later.
@@ -361,7 +361,7 @@ curl -fsSL https://sintbot.com/install.sh | bash
 
 **Installation complete**
 
-When you see `Installed and verified SintBot 1.5.19`, installation is complete. The installer then registers a background service that starts SintBot now and whenever you log in, and opens local setup in your browser. When this Mac already runs SintBot as a background service set up another way, such as the desktop App, that one is left as it is. If SintBot still runs in a terminal, stop it first (Ctrl-C).
+When you see `Installed and verified SintBot 1.5.20`, installation is complete. The installer then registers a background service that starts SintBot now and whenever you log in, and opens local setup in your browser. When this Mac already runs SintBot as a background service set up another way, such as the desktop App, that one is left as it is. If SintBot still runs in a terminal, stop it first (Ctrl-C).
 
 ##### Optional: install without the background service
 
@@ -405,7 +405,7 @@ The installer opens it in your browser at `http://127.0.0.1:4600`. On the Englis
 
 ### Choose the project on the setup page
 
-By default setup creates `~/Projects/sintbot` with a README and binds it to the conversation you connect; for a new Feishu group the folder is named after the group instead (the group “Alex’s SintBot” gets `alex-sintbot`). To connect an existing project, expand “Use an existing project folder” on the page and enter its absolute path; the directory must exist. Do not use your entire home directory as a project. Afterwards, manage project folders and models under Groups · Projects in the console.
+By default setup creates `~/Projects/sintbot` with a README and binds it to the conversation you connect; for a new Feishu group the folder is named after the group instead (the group “Alex’s SintBot” gets `alex-sintbot`). To connect an existing project, expand “Use an existing project folder” on the page and enter its absolute path; the directory must exist. Do not use your entire home directory as a project. Afterwards, open a project from the console’s sidebar and manage its folder and model in its settings (top right of its page).
 
 ##### Prefer the terminal?
 
@@ -429,7 +429,7 @@ Terminal
 "$HOME/.local/share/sintbot/bin/sintbot" start --ui
 ```
 
-In that case keep the terminal open. Settings shows the Slack and Feishu connection status; Groups · Projects manages bindings. Public console access and administrator sign-in are optional.
+In that case keep the terminal open. Settings shows the Slack and Feishu connection status; the sidebar’s Projects list shows the bound groups. Public console access and administrator sign-in are optional.
 
 ##### The console shows “Needs attention”?
 
@@ -471,9 +471,9 @@ Send a command as a message of its own; except for `/issue` and `/model`, add no
 
 In Slack, commands start with `!` instead of `/`, because Slack keeps `/` for itself: `!status`, `!stop`, `!skip`, `!new`, `!model` and `!help`. In a channel, @mention the bot with the command. While the task runs, a progress message shows what it is doing, and the answer ends with a grey line giving the time taken, usage and model; the [Slack walkthrough](https://sintbot.com/guide/slack/) covers everyday use.
 
-With `--ui`, open `http://127.0.0.1:4600` on this Mac to see every group, stop tasks, start a new conversation for an idle group, bind new groups, switch a group's model (a change made during a task applies from the next task) or an idle group's project, remove a group project or disband a Feishu group (the last section of its card’s settings panel), and add or configure models. Set a console password in its settings before enabling LAN access. To add a group without the console, add it to the configuration and restart; it is registered automatically.
+With `--ui`, open `http://127.0.0.1:4600` on this Mac. Each project has a page with its conversation and a box to send tasks; from there you can stop tasks, start a new conversation for an idle group, bind new groups, switch a group's model (a change made during a task applies from the next task) or an idle group's project, remove a group project or disband a Feishu group (the last section of its settings), and add or configure models. Set a console password in its settings before enabling LAN access. To add a group without the console, add it to the configuration and restart; it is registered automatically.
 
-Model and thinking depth are chosen per group: click the group’s card, and in the settings panel that opens, Model has the backend, the model and the thinking depth. Codex and Claude lists are read live from the local executors; DeepSeek, GLM, Kimi and MiniMax lists come live from the provider once the model card has an API key. Those cards keep only the connection and key and have no model field (a custom endpoint still asks for its model name); a group that has not chosen runs the card’s default.
+Model and thinking depth are chosen per group: open the group from the sidebar and its settings at the top right of its page; Model has the backend, the model and the thinking depth. Codex and Claude lists are read live from the local executors; DeepSeek, GLM, Kimi and MiniMax lists come live from the provider once the model card has an API key. Those cards keep only the connection and key and have no model field (a custom endpoint still asks for its model name); a group that has not chosen runs the card’s default.
 
 Model settings are grouped into model and reasoning, context and compaction, and connection; on a DeepSeek, GLM, Kimi or MiniMax card, everything except the API key and name sits under Advanced. For Codex, choose the executor default or a custom context window; known limits are checked on save. Compaction also offers default or custom, with numeric inputs shown only when needed. Codex uses a threshold and Claude Code a compaction window; either may compact earlier. Existing explicit global values become independent settings on existing models. A Claude Code model added now starts with a 500k-token compaction window; a Codex model uses the executor default. Changes apply to the next turn and preserve the session. Capacity details distinguish requested settings from runtime reports.
 
@@ -527,7 +527,7 @@ APP
 
 ### Your desktop workspace
 
-Open Chat to give a local task. Groups · Projects selects the folder, model and thinking depth. Models · Library manages accounts and API keys. Settings → General holds the interface language; Settings also holds the Slack and Feishu connections and software updates. Use “Add a group project” in Groups · Projects and “Add model” in Models · Library to add entries. Start with a read-only task, then adjust execution permissions as needed.
+The sidebar’s Projects list holds every group, channel and local conversation; click one to open its page: a status line, the conversation, and a box at the bottom to send a task, where you can paste a screenshot or drop files. The settings at the top right of the page select the folder, model and thinking depth. Models · Library manages accounts and API keys. Settings → General holds the interface language; Settings also holds the Slack and Feishu connections and software updates. The + beside Projects adds a group project or a local conversation; “Add model” in Models · Library adds a model. Start with a read-only task, then adjust execution permissions as needed.
 
 Local conversations need no Slack or Feishu account. To work in Slack, connect it first; Feishu connects by scanning with your phone. Every route uses the same project and model settings.
 
@@ -537,7 +537,7 @@ Finish the [Slack setup walkthrough](https://sintbot.com/guide/install/#slack) f
 
 - Commands start with `!`, because Slack keeps `/` for its own commands: `!status`, `!stop`, `!skip`, `!new`, `!model` and `!help`. Outside threads, `/sint stop` and the other commands also work.
 - While a task runs, a progress message where the answer will appear (the thread in a channel, the conversation in a direct message) lists the steps done so far, with a grey line below saying how long it has run and what it is doing. When the answer arrives the progress message goes away, and the answer ends with a grey line giving the time taken, usage and model. If you stop the task, the progress message goes away too and the reply to your stop says it stopped; if the task fails, the progress message stays and says so.
-- The bot’s own notices and command replies are in English in Slack. To switch a conversation to Chinese, click its card in the console and choose Notice language under Permissions and behavior; the model still answers in the language you write to it.
+- The bot’s own notices and command replies are in English in Slack. To switch a conversation to Chinese, open it from the console’s sidebar and choose Notice language under Permissions and behavior in its settings; the model still answers in the language you write to it.
 - To stop a task, say stop where the task is. In the task’s thread, @mention the bot with `!stop`: only that thread’s task stops, and queued tasks still run. To stop the whole channel, the current task and everything queued, @mention the bot with `!stop` as a new message in the channel, or use `/sint stop` there. In a direct message, just send `!stop`. Apps declared as a Slack Agent also show Slack’s own Stop button in channel threads; it does the same as `!stop` typed in that thread.
 - If a task could not finish, for example because the service was stopped mid-way, its thread says it did not finish. SintBot never runs it again by itself; send it again if you still need it.
 - In a channel, each thread is its own task. While a task runs, a message in its thread (@mention the bot there) joins that task once the model reads it; the answer arrives in that thread and notes whose follow-ups joined. A new @mention outside that thread waits as a task of its own: its thread says it is queued, and the answer arrives in its own thread. At most two messages wait; beyond that the bot asks you to send again once the current task is done. In a direct message, a message sent while a task runs joins it. To make every message wait instead of joining, turn off busy follow-ups for that project in the console. `!skip` drops the current task and continues with the queue.
@@ -555,7 +555,7 @@ Read the first line of README.md and reply with that line only. Do not change an
 
 #### Check the group and project in the console
 
-Open Groups · Projects, find the group and check its project folder, executor, model and thinking depth. Each group has its own project. Verify these before asking for file changes.
+Open the group from the sidebar and check its project folder, executor, model and thinking depth on its page and in its settings. Each group has its own project. Verify these before asking for file changes.
 
 #### Follow progress
 
@@ -575,7 +575,7 @@ Closing the desktop window leaves the bot running. Keep the computer on and conn
 
 ### Start with a small task
 
-Use local Chat or the group connected to your project. Start with a read-only request whose answer you can check against a local file.
+Use a local conversation or the group connected to your project. Start with a read-only request whose answer you can check against a local file.
 
 Your first message
 
@@ -634,11 +634,11 @@ Make the active navigation item easier to see, using the existing accent color.
 Send an updated screenshot after checking the same two widths.
 ```
 
-**While a task is running in 1.5.19**
+**While a task is running in 1.5.20**
 
 Send additional instructions directly in the project group. Busy follow-ups are on by default for Claude Code and Codex; they queue when disabled or unavailable. “Joined” means the model has read the message, and long-running tools can delay that step.
 
-The console’s Message action also works while a group is busy. It follows the group’s follow-up setting: the message waits for model reading or joins the queue. “Accepted” does not yet confirm that the model has read it. Start a new session only after the group is idle; a model change made while it is busy applies from its next task.
+Writing in the box on a project’s page in the console also works while a group is busy. It follows the group’s follow-up setting: the message waits for model reading or joins the queue. “Accepted” does not yet confirm that the model has read it. Start a new session only after the group is idle; a model change made while it is busy applies from its next task.
 
 04
 
@@ -659,13 +659,13 @@ Use the project’s model configuration to choose the route and model. Keep prov
 
 Ask SintBot to record decisions and unfinished work in the project. Switching the backend starts a fresh conversation; changing the model or thinking depth on the same backend continues it. Saved files and shared notes remain either way.
 
-When Codex or Claude Code on this computer is already signed in, setup reads its live model list and saves the recommended model and thinking depth for the new group; change them later in Groups · Projects. Otherwise the group is created waiting for a model: a message there gets one line asking an admin to add one on the console’s Models page, where the Claude and Codex cards sign in to a Claude or ChatGPT account in the browser, or you add an API key. The first model added becomes the default. Existing group choices are preserved.
+When Codex or Claude Code on this computer is already signed in, setup reads its live model list and saves the recommended model and thinking depth for the new group; change them later in the project’s settings. Otherwise the group is created waiting for a model: a message there gets one line asking an admin to add one on the console’s Models page, where the Claude and Codex cards sign in to a Claude or ChatGPT account in the browser, or you add an API key. The first model added becomes the default. Existing group choices are preserved.
 
-Model and thinking depth are chosen per group: click the group’s card in the console and change them in its settings panel, or send `/model` in the group for a tap-to-pick card and confirm; text such as `/model high` also works. Both work at any time: a change made while a task runs applies from the next task, and the card and `/status` show it as Pending.
+Model and thinking depth are chosen per group: open the group from the console’s sidebar and change them in its settings, or send `/model` in the group for a tap-to-pick card and confirm; text such as `/model high` also works. Both work at any time: a change made while a task runs applies from the next task, and the card and `/status` show it as Pending.
 
-**Codex speed (Fast).** Codex models have a Speed option: Standard or Fast, Standard by default. Three ways to turn it on: send `/model fast` in the group (`/model standard` to go back); the `/model` card gains a Speed row, pick then confirm as usual; the group’s settings panel in the console gains a Speed row. Changing only the speed never resets the session, works while a task is running and applies from the next message. It is remembered per group and per model card: Fast on GPT in one group does not affect that group’s other models. Only models with a Fast tier can turn it on; otherwise the request is refused and nothing changes, and switching to a model without it returns to Standard with a note. The receipt states the cost: the model is unchanged, requests are queued at a higher priority, about 1.5–2x faster depending on the model, and included subscription usage is charged at 2.5x (purchased credits at 2x). When Fast is off, every turn explicitly asks for standard speed. When App Server explicitly reports a fallback, the card footer omits Fast. Older executors and the exec route may not report the effective tier; a Fast label alone is not proof that acceleration took effect.
+**Codex speed (Fast).** Codex models have a Speed option: Standard or Fast, Standard by default. Three ways to turn it on: send `/model fast` in the group (`/model standard` to go back); the `/model` card gains a Speed row, pick then confirm as usual; the group’s settings in the console gain a Speed row. Changing only the speed never resets the session, works while a task is running and applies from the next message. It is remembered per group and per model card: Fast on GPT in one group does not affect that group’s other models. Only models with a Fast tier can turn it on; otherwise the request is refused and nothing changes, and switching to a model without it returns to Standard with a note. The receipt states the cost: the model is unchanged, requests are queued at a higher priority, about 1.5–2x faster depending on the model, and included subscription usage is charged at 2.5x (purchased credits at 2x). When Fast is off, every turn explicitly asks for standard speed. When App Server explicitly reports a fallback, the card footer omits Fast. Older executors and the exec route may not report the effective tier; a Fast label alone is not proof that acceleration took effect.
 
-**API-key models.** In Models · Library choose Add model, pick DeepSeek, GLM, Kimi or MiniMax, paste your own API key (Verify key runs a short test) and name the card; the endpoint and other details are under Advanced. The card has no model field: once the key is in, pick the model and thinking depth per group in Groups · Projects from the provider’s live list. The DeepSeek preset’s model is `deepseek-flash[1m]`. Without a key, the turn is refused before it starts with “this model card has no API key yet”; no other credentials are borrowed. Setting one up from scratch: [Claude Code with your own model API key](https://sintbot.com/guide/claude-code-api-key/).
+**API-key models.** In Models · Library choose Add model, pick DeepSeek, GLM, Kimi or MiniMax, paste your own API key (Verify key runs a short test) and name the card; the endpoint and other details are under Advanced. The card has no model field: once the key is in, pick the model and thinking depth per group in each project’s settings from the provider’s live list. The DeepSeek preset’s model is `deepseek-flash[1m]`. Without a key, the turn is refused before it starts with “this model card has no API key yet”; no other credentials are borrowed. Setting one up from scratch: [Claude Code with your own model API key](https://sintbot.com/guide/claude-code-api-key/).
 
 Model settings are grouped into model and reasoning, context and compaction, and connection; on a DeepSeek, GLM, Kimi or MiniMax card, everything except the API key and name sits under Advanced. For Codex, choose the executor default or a custom context window; known limits are checked on save. Compaction also offers default or custom, with numeric inputs shown only when needed. Codex uses a threshold and Claude Code a compaction window; either may compact earlier. Existing explicit global values become independent settings on existing models. A Claude Code model added now starts with a 500k-token compaction window; a Codex model uses the executor default. Changes apply to the next turn and preserve the session. Capacity details distinguish requested settings from runtime reports.
 
@@ -725,21 +725,21 @@ Keep a clear boundary between the project, the people giving it work and the per
 
 #### Project groups
 
-Each group is bound to its project. Each row of the console overview shows a group project’s state, executor and model, and a context usage bar, with labelled Message, Stop and New chat buttons. Select a group to view its tasks, one per line, then expand replies, tools and usage.
+Each group is bound to its project. The console overview has a table with one row per project: state, model, context, access and scheduled tasks. A project’s page shows its conversation, with a running task’s answer appearing part by part as it is written; New chat, Pause, Stop and the settings sit at the top right.
 
 #### Permissions
 
-A newly connected group starts with full access and plain data output (phone numbers and emails shown as is). Begin with read-only requests to check the connection. To restrict a group, switch it back to read-only or allowlist, and data output back to masked, on its Groups · Projects card.
+A newly connected group starts with full access and plain data output (phone numbers and emails shown as is). Begin with read-only requests to check the connection. To restrict a group, switch it back to read-only or allowlist, and data output back to masked, in its project settings.
 
 #### Scheduled tasks
 
-Click a group’s card in the console; Scheduled tasks is a section of its settings panel. At the set time SintBot can hand a task to the agent, post a reminder or run a command in the project folder, once or on a schedule. Each due time runs at most once, and a run missed while the service was off is not made up.
+Open a group from the console’s sidebar; Scheduled tasks is a section of its settings. At the set time SintBot can hand a task to the agent, post a reminder or run a command in the project folder, once or on a schedule. Each due time runs at most once, and a run missed while the service was off is not made up.
 
 #### Model services
 
 Project files stay on the machine; chat messages and model requests use the configured external services. Account terms and usage limits apply.
 
-##### Starting, stopping and upgrading the 1.5.19 terminal installation
+##### Starting, stopping and upgrading the 1.5.20 terminal installation
 
 The one-line installer runs SintBot as a background service: it starts when you log in, with no terminal to keep open. Manage it with `service status`, `restart`, `stop` and `start` (see the installation guide). Installed with `--no-service`, it runs in a terminal instead: keep the terminal running while you use the connected group, press Ctrl-C and wait for shutdown to finish, and use the same start command from the installation guide for a normal restart; do not rerun initialization.
 
@@ -825,7 +825,7 @@ Once connected, the card shows a status dot, the workspace and the number of bou
 
 ##### Bind another channel
 
-Invite the bot to the channel with `/invite @your-bot-name`, then pick that channel under Groups · Projects → Add a group project in the console and choose its folder and executor. Only channels the bot has joined are listed; if you type in the ID of a channel it has not joined, the console tells you to invite it first. One app can serve several projects but connects to only one SintBot.
+Invite the bot to the channel with `/invite @your-bot-name`, then in the console click + beside Projects in the sidebar, choose Add a group project, pick that channel and choose its folder and executor. Only channels the bot has joined are listed; if you type in the ID of a channel it has not joined, the console tells you to invite it first. One app can serve several projects but connects to only one SintBot.
 
 ##### The link does not open?
 
@@ -860,7 +860,7 @@ The quick acknowledgement and the progress updates are not the result: wait for 
 To have Codex change a project on your computer from Slack, switch the bound DM or channel to Codex and send the task there. Codex works in that folder and replies in Slack, so you can run it remotely, even from your phone.
 
 1. In the console under Models · Library, open the Codex card’s settings and Sign in with your ChatGPT account (no card yet: Add model → GPT via Codex). Setup installs Codex if needed.
-2. Set Backend on the conversation’s card under Groups · Projects, or send `!model codex` (the Codex card’s name; @mention the bot in a channel). This starts a new conversation and keeps project files and notes; during a task it applies from the next one.
+2. Set Backend in the conversation’s settings (open it from the sidebar, then the settings at the top right), or send `!model codex` (the Codex card’s name; @mention the bot in a channel). This starts a new conversation and keeps project files and notes; during a task it applies from the next one.
 3. Keep Full access, the default: on Read-only, Codex cannot write files.
 
 First Codex task (@mention the bot in a channel)
@@ -959,7 +959,7 @@ Open Settings in the console and expand the Feishu card. You can leave the proje
 
 ##### Connected, but the group gets no reply?
 
-Check Settings → Feishu for connection status and Groups · Projects for the target group, folder and model. Confirm the bot is a member, the app is published, and message permissions and event subscriptions are enabled. Mention the bot if your group requires it.
+Check Settings → Feishu for connection status, then open the target group from the sidebar and check its folder and model on its page and in its settings. Confirm the bot is a member, the app is published, and message permissions and event subscriptions are enabled. Mention the bot if your group requires it.
 
 ### Verify your first real task
 
@@ -983,7 +983,7 @@ The quick acknowledgement and the progress updates are not the result: wait for 
 
 ### Everyday use and current limits
 
-This guide covers Feishu project groups. Add context in the group, use `/status` to check activity, `/stop` to cancel, and `/model` to choose a model (a change made during a task applies from the next task). Each group is bound to a local folder; add another group project in the console for another project.
+This guide covers Feishu project groups. Add context in the group, use `/status` to check activity, `/stop` to cancel, and `/model` to choose a model (a change made during a task applies from the next task). Each group is bound to a local folder; add another group project in the console (+ beside Projects in the sidebar) for another project.
 
 Model availability depends on your installed coding agent and configured services. Verify third-party API access separately, and keep keys out of chat. The computer must stay awake with SintBot running.
 
@@ -1067,7 +1067,7 @@ Yes, through Claude Code, with no Claude subscription: add the model under Model
 
 ##### Can I switch between Claude Code and Codex?
 
-Yes, per conversation, on its card in the console. Switching the coding agent starts a fresh conversation; project files and saved notes stay.
+Yes, per conversation, in its settings in the console. Switching the coding agent starts a fresh conversation; project files and saved notes stay.
 
 ##### How many projects can one computer serve?
 
@@ -1117,7 +1117,7 @@ Sources: [DeepSeek models and pricing](https://api-docs.deepseek.com/quick_start
 1. Download the SintBot desktop app and open it; it starts the setup page on your computer. If Claude Code is missing, setup installs it in the background, and falls back to a mainland mirror when the official npm registry is unreachable.
 2. Name the project and connect your chat: Slack with your own app, or Feishu by scanning a QR code. See the [install guide](https://sintbot.com/guide/install/). With no model set up yet the conversation is still created, marked “waiting for a model”.
 3. Open Models · Library in the console, click Add model, choose DeepSeek, Zhipu GLM, Kimi or MiniMax, paste the API key and click Check under it. Click Add once it shows “Works ✓”. The first model you add becomes the default, and conversations waiting for a model start using it.
-4. Under Groups · Projects, pick the model and thinking depth for the conversation, or send `/model` in the group at any time (a change made during a task applies from the next task).
+4. Open the conversation from the console’s sidebar and pick its model and thinking depth in its settings, or send `/model` in the group at any time (a change made during a task applies from the next task).
 5. Start with a read-only task, for example “Read the README and say in three sentences what this project does.” Once the reply looks right, give it real changes.
 
 ### When verification passes
@@ -1198,9 +1198,23 @@ CHANGELOG
 
 ## What changed in each release
 
-Every SintBot release from 1.4.1 to 1.5.19, newest first, with the notes published for that version.
+Every SintBot release from 1.4.1 to 1.5.20, newest first, with the notes published for that version.
 
-[Latest release: 1.5.19](https://sintbot.com/changelog/#v1.5.19)
+[Latest release: 1.5.20](https://sintbot.com/changelog/#v1.5.20)
+
+2026-12-23
+
+### 1.5.20 · One page per project in the console
+
+- **One page per project in the console**: The sidebar lists every group, channel and local conversation; click one to open its page. The header has the name, platform, access and project folder, with New conversation, Pause, Stop and the settings at the right; one line below shows the state, model, context and the turns of this conversation; then comes the conversation, with a box at the bottom to send a task. The Groups · Projects page and the Chat page are gone: the model, access and scheduled tasks are in the settings at the top right of a project's page. The overview keeps a table with one row per project. The + beside Projects in the sidebar adds a group project or a new local conversation.
+
+- **The conversation record**: A project's page records only the messages handed to the bot and what the bot wrote, not other people's chat in the group, and nothing is deleted automatically; the record stays in the data directory. After the upgrade, Feishu and Slack groups get their recent conversation back from the latest task records, and local conversations are brought over from their earlier transcript (older lines have no tools or usage). Removing a project archives its record.
+
+- **Answers drawn in full, shown part by part**: Lists, tables, quotes and code blocks in an answer are drawn as written; a code block can be copied and folds after 24 lines. A running task's answer appears part by part, each part as soon as it is written (as on the group card), held in memory only.
+
+- **Screenshots and files with a task**: Paste a screenshot, drop files or pick them in the box, up to 9 per message and 25 MB each. They are kept in the data directory, never in the project folder; in Feishu and Slack projects they also go into the group, and a failure there does not stop the task. Files never sent are cleared after a day; sent ones stay, and the project's settings show how much room they take under Attachments, where you can clear them.
+
+- **Other fixes**: Feishu and Slack icons in the console are single-colour line drawings; the notice a Slack channel or direct message without a project gets, and hints across the console, now point to the new places.
 
 2026-12-23
 
@@ -1914,7 +1928,7 @@ Every SintBot release from 1.4.1 to 1.5.19, newest first, with the notes publish
 
 - **Incident seal command**: Restart first; for a group that is still paused, stop the service and run sintbot incident seal --group <group ID>. The old records are kept unchanged, the group reopens with new records, and messages left unfinished before the seal are not processed again.
 
-To update, open Settings → Software updates in the console. This page is generated from [CHANGELOG.en.json](https://github.com/sintlab/sintbot/blob/v1.5.19/CHANGELOG.en.json) at the v1.5.19 tag of the public repository.
+To update, open Settings → Software updates in the console. This page is generated from [CHANGELOG.en.json](https://github.com/sintlab/sintbot/blob/v1.5.20/CHANGELOG.en.json) at the v1.5.20 tag of the public repository.
 
 
 # 中文
@@ -1932,7 +1946,7 @@ To update, open Settings → Software updates in the console. This page is gener
 - 安装（终端，需要 Node.js 22 及以上）：`curl -fsSL https://sintbot.com/install.sh | bash`，后续步骤见 https://sintbot.com/zh/guide/install/#terminal
 - 安装（Windows，安装程序）：下载 https://github.com/sintlab/sintbot/releases/download/setup-win-1/SintBot-Setup-x64.exe 后双击运行。安装程序没有代码签名，Windows 提示时点「更多信息」→「仍要运行」。自带 Node.js，不需要管理员权限，装好后在后台运行并打开本机接入页，说明见 https://sintbot.com/zh/guide/install/#windows
 - 安装（Windows，PowerShell，没有 Node.js 22 时自己取一份）：`irm https://sintbot.com/install.ps1 | iex`，装好后在后台运行并打开本机接入页，说明见 https://sintbot.com/zh/guide/install/#windows-terminal
-- 当前版本：服务 1.5.19（npm 包 `sintbot`），桌面版 0.2.3。
+- 当前版本：服务 1.5.20（npm 包 `sintbot`），桌面版 0.2.3。
 - 更新：在控制台「设置 → 软件更新」里完成。
 - 数据：项目、笔记和设置是你自己电脑上的普通文件；聊天平台和模型服务需要联网。
 - 作者和发布方：SintLab。
@@ -1999,7 +2013,7 @@ macOS · Windows · 自带 Node.js · Codex / Claude Code · 飞书可选
 
 #### 03 发出第一条任务
 
-本机使用打开「对话」，连接飞书则到新建的项目群。发送「读取 README.md 第一行，只回复这一行」，再与项目文件核对。下图是在本机对话中填写任务的位置。
+本机使用在控制台侧栏点开本机对话，连接飞书则到新建的项目群。发送「读取 README.md 第一行，只回复这一行」，再与项目文件核对。下图是在本机对话中填写任务的位置。
 
 **桌面安装到这里就完成了**
 
@@ -2086,7 +2100,7 @@ SintBot 会继续创建应用、检查权限、建立项目群并保存配置。
 
 ##### 接入完成，群里却没有回复？
 
-在控制台「设置 → 飞书」检查连接状态，在「群 · 项目」检查目标群、目录和模型。再核对机器人是否已加入群、应用是否发布、消息权限与事件订阅是否完整。需要提及机器人的群，发任务时先 @ 它。
+在控制台「设置 → 飞书」检查连接状态，在侧栏点开目标群，在项目页和右上角的设置里核对目录和模型。再核对机器人是否已加入群、应用是否发布、消息权限与事件订阅是否完整。需要提及机器人的群，发任务时先 @ 它。
 
 ### 把项目接入 Slack
 
@@ -2139,7 +2153,7 @@ SintBot 把这个会话绑定到项目，机器人回复「已连接项目 …�
 
 ##### 再绑一个频道
 
-先用 `/invite @机器人名` 把机器人请进频道，再到控制台「群 · 项目 → 添加群项目」里选这个频道，并选目录和执行器。这里只列出机器人已加入的频道；手填的频道 ID 若机器人还不在里面，控制台会提示先邀请它。一个应用可以服务多个项目，但只连接一台 SintBot。
+先用 `/invite @机器人名` 把机器人请进频道，再到控制台侧栏「项目」旁点 +、选「添加群项目」，选这个频道，并选目录和执行器。这里只列出机器人已加入的频道；手填的频道 ID 若机器人还不在里面，控制台会提示先邀请它。一个应用可以服务多个项目，但只连接一台 SintBot。
 
 ##### 链接打不开？
 
@@ -2265,7 +2279,7 @@ PowerShell
 
 ### 准备项目所在的 Mac
 
-以下终端步骤对应 **SintBot 1.5.19**，需要 macOS 和 Node.js 22 及以上；缺的 Codex、Claude Code 由接入页自动安装，之后在控制台「模型 · 库」登录其中一个账号，或添加 API Key。可以先使用本机对话，也可连接共 1–32 个项目对话：中国区飞书群、Slack 私信或频道；桌面 App 已自带 Node.js。
+以下终端步骤对应 **SintBot 1.5.20**，需要 macOS 和 Node.js 22 及以上；缺的 Codex、Claude Code 由接入页自动安装，之后在控制台「模型 · 库」登录其中一个账号，或添加 API Key。可以先使用本机对话，也可连接共 1–32 个项目对话：中国区飞书群、Slack 私信或频道；桌面 App 已自带 Node.js。
 
 - 可以先用自动创建的项目目录，也可以选择这台 Mac 上已有的项目。
 - Node.js 版本为 22 或以上。
@@ -2300,7 +2314,7 @@ curl -fsSL https://sintbot.com/install.sh | bash
 
 **安装完成**
 
-看到 `Installed and verified SintBot 1.5.19` 即表示安装完成。接着安装器注册一个后台服务：现在就启动 SintBot，以后每次登录也自动启动，并在浏览器里打开本机接入页。这台 Mac 上已经有用别的方式设置的 SintBot 后台服务时（例如桌面版），保持原样。SintBot 还在终端里前台运行时，先按 Ctrl-C 停掉。
+看到 `Installed and verified SintBot 1.5.20` 即表示安装完成。接着安装器注册一个后台服务：现在就启动 SintBot，以后每次登录也自动启动，并在浏览器里打开本机接入页。这台 Mac 上已经有用别的方式设置的 SintBot 后台服务时（例如桌面版），保持原样。SintBot 还在终端里前台运行时，先按 Ctrl-C 停掉。
 
 ##### 可选：不注册后台服务
 
@@ -2344,7 +2358,7 @@ SINTBOT="$HOME/.local/share/sintbot/bin/sintbot"
 
 ### 项目目录在接入页上选
 
-默认在 `~/Projects` 下按群名新建文件夹（例如「张三的 SintBot」群对应 `张三的-sintbot`）和一份 README，并绑定到刚建立的群。要接入已有项目，在页面上展开「使用已有项目目录」填目录的绝对路径，目录必须已存在；不要把整个家目录作为项目目录。之后在控制台「群 · 项目」管理项目目录和模型。
+默认在 `~/Projects` 下按群名新建文件夹（例如「张三的 SintBot」群对应 `张三的-sintbot`）和一份 README，并绑定到刚建立的群。要接入已有项目，在页面上展开「使用已有项目目录」填目录的绝对路径，目录必须已存在；不要把整个家目录作为项目目录。之后在控制台侧栏点开这个项目，在右上角的设置里管理项目目录和模型。
 
 ##### 想在终端里做？
 
@@ -2368,7 +2382,7 @@ Terminal
 "$HOME/.local/share/sintbot/bin/sintbot" start --ui
 ```
 
-这种情况下保持终端开启。控制台「设置 → 飞书」显示连接状态，「群 · 项目」管理绑定群；公网地址和管理员登录是按需设置，不影响群里的基本使用。
+这种情况下保持终端开启。控制台「设置 → 飞书」显示连接状态，侧栏「项目」列出绑定的群；公网地址和管理员登录是按需设置，不影响群里的基本使用。
 
 ##### 控制台出现「需要处理」？
 
@@ -2408,9 +2422,9 @@ Terminal
 
 命令单独发一条；除 `/issue` 和 `/model` 外，后面不要跟别的字。飞书应用订阅了消息撤回事件时，撤回自己发的消息即取消那件事。已交给执行器的补话被撤回时取消整轮，包括已受理但尚未读取的补话。
 
-带 `--ui` 启动后，在本机打开 `http://127.0.0.1:4600`，可以查看各群、停止任务、给空闲的群开新会话、绑定新群、给群切换模型（任务进行中改的下个任务起生效）、给空闲的群切换项目目录、移除群项目或解散飞书群（群卡片设置面板的最后一节），以及添加和设置模型。开启局域网访问前，先在控制台设置里设访问密码。不用控制台也能加群：在配置里加上新群后重启，会自动登记。
+带 `--ui` 启动后，在本机打开 `http://127.0.0.1:4600`，每个项目一页，可以看对话记录、直接发任务、停止任务、给空闲的群开新会话、绑定新群、给群切换模型（任务进行中改的下个任务起生效）、给空闲的群切换项目目录、移除群项目或解散飞书群（项目设置的最后一节），以及添加和设置模型。开启局域网访问前，先在控制台设置里设访问密码。不用控制台也能加群：在配置里加上新群后重启，会自动登记。
 
-型号与思考深度按群选：在「群 · 项目」里点这个群的卡片，右侧设置面板的「模型」一节选后端、型号和思考深度。Codex、Claude 的清单取自本机执行器的实时数据；DeepSeek、GLM、Kimi、MiniMax 的模型卡填好 API Key 后，清单实时取自该家服务。这些模型卡只管连接和 Key，没有型号栏（自定义端点仍要手填型号）；群里没选时用卡上的默认型号。
+型号与思考深度按群选：在侧栏点开这个群，打开右上角的设置，在「模型」一节选后端、型号和思考深度。Codex、Claude 的清单取自本机执行器的实时数据；DeepSeek、GLM、Kimi、MiniMax 的模型卡填好 API Key 后，清单实时取自该家服务。这些模型卡只管连接和 Key，没有型号栏（自定义端点仍要手填型号）；群里没选时用卡上的默认型号。
 
 模型设置分为型号与推理、上下文与压缩、连接与登录；DeepSeek、GLM、Kimi、MiniMax 的卡除 API Key 和名称外，其余都收在「高级」里。Codex 窗口可选执行器默认或自定义，保存时校验已知上限；压缩也只保留默认与自定义，按需显示数值。Codex 使用阈值，Claude Code 使用压缩窗口，实际都可能提前触发。旧显式全局值转为原有模型的独立设置；新添加的 Claude Code 模型默认带 50 万 token 的压缩窗口，Codex 模型使用执行器默认。设置从下轮生效并保留会话；容量详情区分设置值与实际回报。
 
@@ -2464,7 +2478,7 @@ APP
 
 ### 桌面 App 的日常入口
 
-打开 SintBot 后，在「对话」里直接发任务；「群 · 项目」选择工作目录、型号和思考深度；「模型 · 库」管理账号与 API Key；「设置 → 通用设置」切换界面语言，「设置」也能查看飞书、Slack 连接和软件更新。「群 · 项目」点「添加群项目」，「模型 · 库」点「添加模型」即可新增。先用只读任务核对项目，再按需要调整执行权限。
+打开 SintBot 后，侧栏「项目」列出每个群、频道和本机对话，点一个进入它的页面：上面一行是状态，中间是对话记录，在下面的输入框直接发任务，可以粘贴截图、拖入文件。页面右上角的设置里选工作目录、型号和思考深度；「模型 · 库」管理账号与 API Key；「设置 → 通用设置」切换界面语言，「设置」也能查看飞书、Slack 连接和软件更新。「项目」旁的 + 添加群项目或本机对话，「模型 · 库」点「添加模型」添加模型。先用只读任务核对项目，再按需要调整执行权限。
 
 本机对话无需 Slack 或飞书账号。Slack 使用应用令牌连接，飞书可扫码接入；各平台与本机对话采用相同的模型和项目设置方式。
 
@@ -2478,7 +2492,7 @@ APP
 
 #### 在控制台核对群和项目
 
-打开「群 · 项目」，找到对应群，确认项目目录、执行器、型号与思考深度。一个群对应自己的项目；检查完再开始修改文件的任务。
+在侧栏点开对应的群，在项目页的状态条和右上角的设置里确认项目目录、执行器、型号与思考深度。一个群对应自己的项目；检查完再开始修改文件的任务。
 
 #### 查看进度
 
@@ -2500,7 +2514,7 @@ APP
 
 - 命令以 `!` 开头，因为 `/` 被 Slack 留给它自己的命令：`!status`、`!stop`、`!skip`、`!new`、`!model`、`!help`。线程之外也可以用 `/sint stop` 等斜杠命令。
 - 任务进行中，答案将要出现的地方（频道里是线程，私聊里是对话）会有一条进度消息，列出做完的步骤，下面一行灰色小字写用了多久、正在做什么。答案送达后进度消息撤掉，答案末尾有一行灰色小字，写耗时、用量和型号。你停止任务时，进度消息也会撤掉，停止的回复里写明已停止；任务出错时，进度消息留着，写明没有完成。
-- 在 Slack 里，机器人自己的提示和命令回复默认是英文。要改成中文，在控制台点这个会话的卡片，在设置面板的「权限与行为」里选「提示语言」；模型仍按你对它说话的语言回答。
+- 在 Slack 里，机器人自己的提示和命令回复默认是英文。要改成中文，在控制台侧栏点开这个会话，在右上角设置的「权限与行为」里选「提示语言」；模型仍按你对它说话的语言回答。
 - 停止任务：在哪说停，就停哪。在任务的线程里 @机器人发 `!stop`，只停这个线程的任务，排队的照常处理。要停整个频道（当前任务和所有排队的），在频道里另发一条消息 @机器人 `!stop`，或者用 `/sint stop`。私聊里直接发 `!stop`。声明为 Slack Agent 的应用，频道线程里还有 Slack 原生的停止（Stop）按钮，效果和在这个线程里发 `!stop` 一样。
 - 没能完成的任务（比如服务中途被停掉），线程里会说这条没有完成。SintBot 不会自己重跑；还需要的话请重发。
 - 频道里每个线程是一件独立的任务。任务进行中，在它的线程里再发一条（同样要 @它），模型读到后会补进当前任务，答案回在这个线程里，答案下面注明加入了谁的补充。在这个线程之外另起的 @ 会作为单独的任务排队：它的线程里会提示「已排队」，答案回在它自己的线程里。最多排两条，再多会请你等当前任务结束后重发。私聊里，任务进行中再发的消息补进当前任务。想让所有消息都排队而不补进，在控制台把这个项目的「忙时跟进」关掉。`!skip` 跳过当前任务，接着处理排队的。
@@ -2512,7 +2526,7 @@ APP
 
 ### 从一个小任务开始
 
-在本机「对话」或已经绑定项目的群里，先发一条只读请求，选择一个能直接对照本地文件核验的问题。
+在本机对话或已经绑定项目的群里，先发一条只读请求，选择一个能直接对照本地文件核验的问题。
 
 第一条消息
 
@@ -2520,7 +2534,7 @@ APP
 读取这个项目 README 的第一行，只回复这一行。不要修改任何文件。
 ```
 
-1. **在对话或项目群发送**在本机「对话」输入任务，或把请求发到已配置的项目群。如果接入时设置了需要提及机器人，就先 @ 它。
+1. **在对话或项目群发送**在本机对话页下方的输入框输入任务，或把请求发到已配置的项目群。如果接入时设置了需要提及机器人，就先 @ 它。
 2. **查看返回内容**SintBot 在这个群绑定的项目目录里工作，把进度和最终回复发回原对话。
 3. **与文件核对**检查回复是否和 README 一致，确认群消息、编码助手和回复这条路径完整可用。
 
@@ -2571,11 +2585,11 @@ APP
 检查同样的两种宽度后，发更新截图。
 ```
 
-**1.5.19 任务进行中如何补充要求**
+**1.5.20 任务进行中如何补充要求**
 
 直接在项目群发送补充。Claude Code 与 Codex 默认开启忙时跟进，关闭或暂不支持时排队。“已加入”表示模型已读取，执行较长的工具步骤时可能需要等待。
 
-群忙时也可以使用控制台「插话」：按本群跟进设置，等待模型读取或进入队列。「已受理」不代表模型已经读取。新会话仍需等群空闲后操作；群忙时改的模型，下个任务起生效。
+群忙时也可以在控制台项目页的输入框插话：按本群跟进设置，等待模型读取或进入队列。「已受理」不代表模型已经读取。新会话仍需等群空闲后操作；群忙时改的模型，下个任务起生效。
 
 04
 
@@ -2596,13 +2610,13 @@ APP
 
 让 SintBot 把决定和未完成事项写进项目。换后端会开启新的对话，同一后端换型号或调深度接着当前对话；保存的文件和共享笔记都会保留。
 
-本机的 Codex 或 Claude Code 已经登录时，接入会读取它的实时模型清单，把推荐型号和思考深度保存为新群的初始设置，之后可在「群 · 项目」修改。都没登录时群照样建好，状态是「等模型」：在群里发消息只会收到一句提示，请管理员到控制台「模型 · 库」添加模型——Claude 卡和 Codex 卡可以直接在浏览器登录 Claude 或 ChatGPT 账号，也可以添加 API Key。添加的第一个模型自动成为默认。已有群的选择保持不变。
+本机的 Codex 或 Claude Code 已经登录时，接入会读取它的实时模型清单，把推荐型号和思考深度保存为新群的初始设置，之后可在项目设置里修改。都没登录时群照样建好，状态是「等模型」：在群里发消息只会收到一句提示，请管理员到控制台「模型 · 库」添加模型——Claude 卡和 Codex 卡可以直接在浏览器登录 Claude 或 ChatGPT 账号，也可以添加 API Key。添加的第一个模型自动成为默认。已有群的选择保持不变。
 
-型号与思考深度按群选：在控制台「群 · 项目」卡上改，或在群里发 `/model` 打开点选卡，选好后点「确认更新」；也可以直接发 `/model high` 这类文字。随时可改：任务进行中改的下个任务起生效，卡片和 `/status` 上显示为「待生效」。
+型号与思考深度按群选：在控制台这个群的项目设置里改，或在群里发 `/model` 打开点选卡，选好后点「确认更新」；也可以直接发 `/model high` 这类文字。随时可改：任务进行中改的下个任务起生效，卡片和 `/status` 上显示为「待生效」。
 
-**Codex 速度（Fast）。**Codex 模型多一个「速度」选项：标准或 Fast，默认标准。三种开法：群里发 `/model fast`（回到标准发 `/model 标准`）；`/model` 弹出的模型卡上多一行「速度」，照旧先选、再确认；控制台里这个群的设置面板多一行「速度」。只改速度不会重置会话，任务进行中也能改，下一条消息生效。按群、按模型卡分开记：这个群在 GPT 上开了 Fast，不影响它在别的模型上的设置。只有支持 Fast 的型号才能开，否则直接拒绝、什么都不改；换到不支持的型号时自动回到标准并说一句。开的回执会写明代价：模型能力不变，只是请求排进更高优先级，约快 1.5–2 倍（因型号而异），订阅包含的额度按标准的 2.5 倍扣，另购 credits 按 2 倍扣。没开 Fast 时，每一轮都明确要求标准速度。App Server 明确回报回退时，卡片页脚不再显示 Fast；旧执行器或 exec 路线可能不回报实际档位，不能仅凭 Fast 标记证明加速已生效。
+**Codex 速度（Fast）。**Codex 模型多一个「速度」选项：标准或 Fast，默认标准。三种开法：群里发 `/model fast`（回到标准发 `/model 标准`）；`/model` 弹出的模型卡上多一行「速度」，照旧先选、再确认；控制台里这个群的项目设置多一行「速度」。只改速度不会重置会话，任务进行中也能改，下一条消息生效。按群、按模型卡分开记：这个群在 GPT 上开了 Fast，不影响它在别的模型上的设置。只有支持 Fast 的型号才能开，否则直接拒绝、什么都不改；换到不支持的型号时自动回到标准并说一句。开的回执会写明代价：模型能力不变，只是请求排进更高优先级，约快 1.5–2 倍（因型号而异），订阅包含的额度按标准的 2.5 倍扣，另购 credits 按 2 倍扣。没开 Fast 时，每一轮都明确要求标准速度。App Server 明确回报回退时，卡片页脚不再显示 Fast；旧执行器或 exec 路线可能不回报实际档位，不能仅凭 Fast 标记证明加速已生效。
 
-**API Key 模型。**在「模型 · 库」点「添加模型」，选 DeepSeek、GLM、Kimi 或 MiniMax，粘贴自己的 API Key（可点「验证 Key」先试跑一次）并起个名字；端点等其余设置收在「高级」里。卡上没有型号栏：填好 Key 后，到「群 · 项目」从该家的实时清单里逐群选型号与思考深度。DeepSeek 预设的型号为 `deepseek-flash[1m]`。没填 Key 时启动前会拒绝并提示「这张模型卡还没填 API Key」，不会借用其他凭据。从零开始的步骤见[用国产模型 API Key 跑 Claude Code](https://sintbot.com/zh/guide/claude-code-api-key/)。
+**API Key 模型。**在「模型 · 库」点「添加模型」，选 DeepSeek、GLM、Kimi 或 MiniMax，粘贴自己的 API Key（可点「验证 Key」先试跑一次）并起个名字；端点等其余设置收在「高级」里。卡上没有型号栏：填好 Key 后，到各群的项目设置里从该家的实时清单逐群选型号与思考深度。DeepSeek 预设的型号为 `deepseek-flash[1m]`。没填 Key 时启动前会拒绝并提示「这张模型卡还没填 API Key」，不会借用其他凭据。从零开始的步骤见[用国产模型 API Key 跑 Claude Code](https://sintbot.com/zh/guide/claude-code-api-key/)。
 
 模型设置分为型号与推理、上下文与压缩、连接与登录；DeepSeek、GLM、Kimi、MiniMax 的卡除 API Key 和名称外，其余都收在「高级」里。Codex 窗口可选执行器默认或自定义，保存时校验已知上限；压缩也只保留默认与自定义，按需显示数值。Codex 使用阈值，Claude Code 使用压缩窗口，实际都可能提前触发。旧显式全局值转为原有模型的独立设置；新添加的 Claude Code 模型默认带 50 万 token 的压缩窗口，Codex 模型使用执行器默认。设置从下轮生效并保留会话；容量详情区分设置值与实际回报。
 
@@ -2662,21 +2676,21 @@ Claude Code 群在执行器自报支持压缩时，可在两轮之间整理当�
 
 #### 项目群
 
-每个群绑定对应项目。控制台概览每行显示一个群项目的状态、执行器和模型，以及上下文用量条，行内有「插话」「停止」「新对话」按钮。选择群后查看任务动态，每个任务一行，展开可读回复、工具与用量。
+每个群绑定对应项目。控制台概览的项目表每行一个项目：状态、模型、上下文、权限和定时任务。点进项目页看对话记录，进行中任务的回答写出一段就显示一段；页头右端有新对话、暂停、停止和设置。
 
 #### 操作权限
 
-新接入的群默认完全访问、数据明文（手机号和邮箱原样显示）。初次接入先发只读请求核对连接。要收紧权限，在「群 · 项目」卡里改回只读或白名单，数据输出改回遮盖。
+新接入的群默认完全访问、数据明文（手机号和邮箱原样显示）。初次接入先发只读请求核对连接。要收紧权限，在项目设置里改回只读或白名单，数据输出改回遮盖。
 
 #### 定时任务
 
-在控制台点群卡片，设置面板里有「定时任务」一节。到点可以把任务交给助手、只发一句提醒，或在项目目录里运行一条命令，一次性或周期执行都行。每次到点至多执行一次，服务没运行时错过的不补。
+在控制台项目页右上角的设置里有「定时任务」一节。到点可以把任务交给助手、只发一句提醒，或在项目目录里运行一条命令，一次性或周期执行都行。每次到点至多执行一次，服务没运行时错过的不补。
 
 #### 模型服务
 
 项目文件保存在本机；群消息和模型请求会使用配置的外部服务，并遵循对应账号的条款和用量限制。
 
-##### 1.5.19 终端安装的启动、停止与升级
+##### 1.5.20 终端安装的启动、停止与升级
 
 一行安装让 SintBot 作为后台服务运行：登录后自动启动，不用开着终端；用 `service status`、`restart`、`stop`、`start` 管理（见安装指南）。用 `--no-service` 安装的在终端前台运行：使用已接入的群时保持启动终端运行，停止时按 Ctrl-C 等待进程退出，日常重启沿用安装指南里的启动命令，不要重复初始化。
 
@@ -2762,7 +2776,7 @@ SintBot 把这个会话绑定到项目，机器人回复「已连接项目 …�
 
 ##### 再绑一个频道
 
-先用 `/invite @机器人名` 把机器人请进频道，再到控制台「群 · 项目 → 添加群项目」里选这个频道，并选目录和执行器。这里只列出机器人已加入的频道；手填的频道 ID 若机器人还不在里面，控制台会提示先邀请它。一个应用可以服务多个项目，但只连接一台 SintBot。
+先用 `/invite @机器人名` 把机器人请进频道，再到控制台侧栏「项目」旁点 +、选「添加群项目」，选这个频道，并选目录和执行器。这里只列出机器人已加入的频道；手填的频道 ID 若机器人还不在里面，控制台会提示先邀请它。一个应用可以服务多个项目，但只连接一台 SintBot。
 
 ##### 链接打不开？
 
@@ -2797,7 +2811,7 @@ SintBot 把这个会话绑定到项目，机器人回复「已连接项目 …�
 想从 Slack 让 Codex 改你电脑上的项目：把绑定的私聊或频道切到 Codex，在那里发任务。Codex 在电脑上的项目目录里工作，结果回到 Slack，人不在电脑前用手机也能派活。
 
 1. 在控制台「模型 · 库」打开 Codex 卡的设置，点「登录」，用 ChatGPT 账号登录；还没有这张卡就在「添加模型」里选「GPT via Codex」。Codex 没装的话，接入页会自动装好。
-2. 在「群 · 项目」里这个会话的卡上改「后端」，或在 Slack 里发 `!model codex`（codex 是 Codex 卡的名字；频道里要 @机器人）。换后端会开新对话，项目文件和笔记都在；任务进行中改的，下个任务起生效。
+2. 在这个会话的项目设置（侧栏点开它，右上角的设置）里改「后端」，或在 Slack 里发 `!model codex`（codex 是 Codex 卡的名字；频道里要 @机器人）。换后端会开新对话，项目文件和笔记都在；任务进行中改的，下个任务起生效。
 3. 执行模式保持默认的「完全访问」；改成「只读」后 Codex 不能写文件。
 
 第一条 Codex 任务（频道里要 @它）
@@ -2896,7 +2910,7 @@ SintBot 会继续创建应用、检查权限、建立项目群并保存配置。
 
 ##### 接入完成，群里却没有回复？
 
-在控制台「设置 → 飞书」检查连接状态，在「群 · 项目」检查目标群、目录和模型。再核对机器人是否已加入群、应用是否发布、消息权限与事件订阅是否完整。需要提及机器人的群，发任务时先 @ 它。
+在控制台「设置 → 飞书」检查连接状态，在侧栏点开目标群，在项目页和右上角的设置里核对目录和模型。再核对机器人是否已加入群、应用是否发布、消息权限与事件订阅是否完整。需要提及机器人的群，发任务时先 @ 它。
 
 ### 验证第一条真实任务
 
@@ -2988,7 +3002,7 @@ Claude Code 另有 channels（研究预览），可以把 Telegram、Discord、i
 ### 边界与安全
 
 - 支持 macOS 和 Windows。任务在这台电脑上执行，要保持唤醒。
-- 能在绑定群里给机器人发消息的人，都能让编码助手在这个项目目录里干活。新接入的群默认完全访问；多人群建议在控制台「群 · 项目」改成只读或白名单。
+- 能在绑定群里给机器人发消息的人，都能让编码助手在这个项目目录里干活。新接入的群默认完全访问；多人群建议在控制台这个群的项目设置里改成只读或白名单。
 - 飞书只支持中国版，需要企业或团队身份。
 
 ### 常见问题
@@ -3003,7 +3017,7 @@ Claude Code 另有 channels（研究预览），可以把 Telegram、Discord、i
 
 ##### Claude Code 和 Codex 能换吗？
 
-能，按群在控制台群卡上改。换执行器会开新对话，项目文件和已保存的笔记都在。
+能，按群在控制台的项目设置里改。换执行器会开新对话，项目文件和已保存的笔记都在。
 
 ##### 一台电脑能管几个项目？
 
@@ -3067,7 +3081,7 @@ DeepSeek 官方教 Claude Code 用户在终端里设一组环境变量。SintBot
 
 #### Flash 和 V4 Pro 选哪个
 
-预设默认用 `deepseek-flash[1m]`，和 DeepSeek 给 Claude Code 的设置一致。`deepseek-v4-pro` 不读图片，发给它的截图会被换成一段文字；任务里有截图时用 Flash。换型号在控制台「群 · 项目」里选，或在群里发 `/model`。
+预设默认用 `deepseek-flash[1m]`，和 DeepSeek 给 Claude Code 的设置一致。`deepseek-v4-pro` 不读图片，发给它的截图会被换成一段文字；任务里有截图时用 Flash。换型号在控制台这个群的项目设置里选，或在群里发 `/model`。
 
 #### Key 从哪里来
 
@@ -3086,7 +3100,7 @@ DeepSeek 文档里，Windows 要在 PowerShell 里用 `$env:` 逐条设变量。
 1. 下载桌面版 SintBot，打开后进入本机接入页。没装 Claude Code 的话，接入页会在后台装好；npm 官方源连不上时，自动改用国内镜像。
 2. 在接入页填项目名，用手机飞书扫码确认，SintBot 会建好应用和项目群。还没配模型时群也照样建好，状态是「等模型」。接 Slack 或先用本机对话，见[安装指南](https://sintbot.com/zh/guide/install/)。
 3. 打开控制台「模型 · 库」，点「添加模型」，选 DeepSeek、智谱 GLM、Kimi 或 MiniMax，粘贴 API Key，点 Key 下面的「验证」。看到「可用 ✓」再点「添加」。添加的第一个模型自动成为默认，等模型的群就能用了。
-4. 到「群 · 项目」给这个群选型号和思考深度，也可以随时在群里发 `/model`（任务进行中改的下个任务起生效）。
+4. 在侧栏点开这个群，到右上角的设置里给它选型号和思考深度，也可以随时在群里发 `/model`（任务进行中改的下个任务起生效）。
 5. 先在群里发一个只读任务，例如「读一下 README，用三句话说明这个项目做什么」。回复正常，再派改代码的活。
 
 ### 验证通过后
@@ -3167,9 +3181,23 @@ Source: https://sintbot.com/zh/changelog/
 
 ## 每个版本改了什么
 
-SintBot 从 1.4.1 到 1.5.19 的每个版本，新版在前，内容与该版发布的更新说明一致。
+SintBot 从 1.4.1 到 1.5.20 的每个版本，新版在前，内容与该版发布的更新说明一致。
 
-[最新版本 1.5.19](https://sintbot.com/zh/changelog/#v1.5.19)
+[最新版本 1.5.20](https://sintbot.com/zh/changelog/#v1.5.20)
+
+2026-12-23
+
+### 1.5.20 · 控制台每个项目一页
+
+- **控制台每个项目一页**: 侧栏列出所有群、频道和本机对话，点一个就进入它的页面：页头是名字、平台、权限和项目目录，右端有新对话、暂停、停止和设置；下面一行是状态、模型、上下文和本段对话的轮数；中间是对话记录，最下面直接发任务。原来的「群 · 项目」页和「对话」页去掉了，模型、权限、定时任务都在项目页右上角的设置里。概览留一张项目表，每行一个项目。侧栏「项目」旁的 + 添加群项目或新建本机对话。
+
+- **对话记录**: 项目页只记交给机器人处理的消息和机器人发出的文字，不记群里其他人的闲聊，不自动删除，记录存在数据目录里。升级后，飞书和 Slack 群从最近的任务记录里补回近期的对话，本机对话从原来的记录导入（旧记录里没有工具和用量）。移除项目时记录归档。
+
+- **回答排版完整，写出一段显示一段**: 回答里的列表、表格、引用和代码块按原样画出，代码块可以复制，超过 24 行先收起。进行中任务的回答写出一段就显示一段（和群里卡片一样），只在内存里，不落盘。
+
+- **发任务可以带截图和文件**: 输入框里可以粘贴截图、拖入或选文件，一条最多 9 个、单个 25 MB。附件存在数据目录，不放进项目目录；飞书、Slack 项目里同时发进群，发群失败不影响任务。没发出去的一天后清掉，发出去的不自动删，在项目设置的「附件」一节查看占用、清理。
+
+- **其他修正**: 控制台里的飞书、Slack 图标改成单色线条；Slack 里还没连接项目的频道和私聊收到的提示、控制台各处提示改说新的入口。
 
 2026-12-23
 
@@ -3883,4 +3911,4 @@ SintBot 从 1.4.1 到 1.5.19 的每个版本，新版在前，内容与该版发
 
 - **新增封存命令**: 先重启服务；仍然暂停的群，在服务停止后运行 sintbot incident seal --group 群 ID。原记录原样封存，这个群换一份新记录重新开放，封存前未完成的消息不会再处理。
 
-在控制台「设置 → 软件更新」里升级。本页由公开仓 v1.5.19 标签里的 [CHANGELOG.json](https://github.com/sintlab/sintbot/blob/v1.5.19/CHANGELOG.json) 生成。
+在控制台「设置 → 软件更新」里升级。本页由公开仓 v1.5.20 标签里的 [CHANGELOG.json](https://github.com/sintlab/sintbot/blob/v1.5.20/CHANGELOG.json) 生成。
