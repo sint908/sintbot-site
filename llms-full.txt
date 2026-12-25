@@ -15,7 +15,7 @@ Generated from https://sintbot.com/ and its guide pages by scripts/build-zh.mjs,
 - Install (terminal, needs Node.js 22+): `curl -fsSL https://sintbot.com/install.sh | bash`, then follow https://sintbot.com/guide/install/#terminal
 - Install (Windows, installer): download https://github.com/sintlab/sintbot/releases/download/setup-win-1/SintBot-Setup-x64.exe and double-click it. The installer is not code-signed: when Windows says it protected your PC, choose More info, then Run anyway. It includes Node.js, needs no administrator rights, runs in the background and opens local setup, see https://sintbot.com/guide/install/#windows
 - Install (Windows, PowerShell, fetches Node.js 22 itself when there is none): `irm https://sintbot.com/install.ps1 | iex`; it runs in the background and opens local setup, see https://sintbot.com/guide/install/#windows-terminal
-- Current versions: service 1.6.2 (npm package `sintbot`), desktop app 0.2.4.
+- Current versions: service 1.6.3 (npm package `sintbot`), desktop app 0.2.4.
 - Updates: from the console, Settings → Software updates.
 - Data: projects, notes and settings are ordinary files on your own computer; chat platforms and model services need a network connection.
 - Author and publisher: SintLab.
@@ -326,7 +326,7 @@ PowerShell
 
 ### Prepare your project Mac
 
-The terminal steps below are for **SintBot 1.6.2** on macOS with Node.js 22 or later; setup installs a missing Codex or Claude Code, and you then sign in to one of them or add an API key under Models in the console. Start with local conversations, or connect 1–32 project conversations: Slack direct messages or channels, with Feishu China groups also supported. The desktop App includes Node.js.
+The terminal steps below are for **SintBot 1.6.3** on macOS with Node.js 22 or later; setup installs a missing Codex or Claude Code, and you then sign in to one of them or add an API key under Models in the console. Start with local conversations, or connect 1–32 project conversations: Slack direct messages or channels, with Feishu China groups also supported. The desktop App includes Node.js.
 
 - You can start with the automatically created project folder or choose an existing project on this Mac.
 - Node.js is version 22 or later.
@@ -361,7 +361,7 @@ curl -fsSL https://sintbot.com/install.sh | bash
 
 **Installation complete**
 
-When you see `Installed and verified SintBot 1.6.2`, installation is complete. The installer then registers a background service that starts SintBot now and whenever you log in, and opens local setup in your browser. When this Mac already runs SintBot as a background service set up another way, such as the desktop App, that one is left as it is. If SintBot still runs in a terminal, stop it first (Ctrl-C).
+When you see `Installed and verified SintBot 1.6.3`, installation is complete. The installer then registers a background service that starts SintBot now and whenever you log in, and opens local setup in your browser. When this Mac already runs SintBot as a background service set up another way, such as the desktop App, that one is left as it is. If SintBot still runs in a terminal, stop it first (Ctrl-C).
 
 ##### Optional: install without the background service
 
@@ -473,7 +473,7 @@ In Slack, commands start with `!` instead of `/`, because Slack keeps `/` for it
 
 With `--ui`, open `http://127.0.0.1:4600` on this Mac. Each project has a page with its conversation and a box to send tasks; from there you can stop tasks, start a new conversation for an idle group, bind new groups, switch a group's model (a change made during a task applies from the next task) or an idle group's project, remove a group project or disband a Feishu group (the last section of its settings), and add or configure models. Set a console password in its settings before enabling LAN access. To add a group without the console, add it to the configuration and restart; it is registered automatically.
 
-Model and thinking depth are chosen per group: open the group from the sidebar and its settings at the top right of its page; Model has the backend, the model and the thinking depth. Codex and Claude lists are read live from the local executors; DeepSeek, GLM, Kimi and MiniMax lists come live from the provider once the model card has an API key. Those cards keep only the connection and key and have no model field (a custom endpoint still asks for its model name); a group that has not chosen runs the card’s default.
+Model and thinking depth are chosen per group: open the group from the sidebar and its settings at the top right of its page; Model has the backend, the model and the thinking depth. Codex and Claude lists are read live from the local executors; DeepSeek, GLM, Kimi and MiniMax lists come live from the provider once the model card has an API key. Those cards keep only the connection and key and have no model field (a custom endpoint’s card has one: the models its endpoint lists, plus Custom… to type one); a group that has not chosen runs the card’s default.
 
 Model settings are grouped into model and reasoning, context and compaction, and connection; on a DeepSeek, GLM, Kimi or MiniMax card, everything except the API key and name sits under Advanced. For Codex, choose the executor default or a custom context window; known limits are checked on save. Compaction also offers default or custom, with numeric inputs shown only when needed. Codex uses a threshold and Claude Code a compaction window; either may compact earlier. Existing explicit global values become independent settings on existing models. A Claude Code model added now starts with a 500k-token compaction window; a Codex model uses the executor default. Changes apply to the next turn and preserve the session. Capacity details distinguish requested settings from runtime reports.
 
@@ -634,7 +634,7 @@ Make the active navigation item easier to see, using the existing accent color.
 Send an updated screenshot after checking the same two widths.
 ```
 
-**While a task is running in 1.6.2**
+**While a task is running in 1.6.3**
 
 Send additional instructions directly in the project group. Busy follow-ups are on by default for Claude Code and Codex; they queue when disabled or unavailable. “Joined” means the model has read the message, and long-running tools can delay that step.
 
@@ -739,7 +739,7 @@ Open a group from the console’s sidebar; Scheduled tasks is a section of its s
 
 Project files stay on the machine; chat messages and model requests use the configured external services. Account terms and usage limits apply.
 
-##### Starting, stopping and upgrading the 1.6.2 terminal installation
+##### Starting, stopping and upgrading the 1.6.3 terminal installation
 
 The one-line installer runs SintBot as a background service: it starts when you log in, with no terminal to keep open. Manage it with `service status`, `restart`, `stop` and `start` (see the installation guide). Installed with `--no-service`, it runs in a terminal instead: keep the terminal running while you use the connected group, press Ctrl-C and wait for shutdown to finish, and use the same start command from the installation guide for a normal restart; do not rerun initialization.
 
@@ -1096,7 +1096,7 @@ macOS · Windows · Claude Code · Updated December 13, 2026
 
 - Yes. Claude Code is the coding agent; where its model requests go is set by an endpoint and a key. DeepSeek, Zhipu GLM, Kimi and MiniMax each offer an Anthropic-compatible API.
 - In the SintBot console, under Models · Library, pick one and paste your own API key. Then send tasks from Slack or Feishu, and Claude Code works on your computer. No Claude or ChatGPT subscription, and no Claude sign-in.
-- For any other Anthropic-compatible service, choose Custom and enter the endpoint, key and model yourself.
+- For any other Anthropic-compatible service, choose Custom and enter the endpoint and key yourself, then pick a model from the ones it lists or type one.
 - You pay the model provider on its own terms. SintBot is free and open source, with no SintBot account.
 
 ### The four presets
@@ -1198,9 +1198,19 @@ CHANGELOG
 
 ## What changed in each release
 
-Every SintBot release from 1.4.1 to 1.6.2, newest first, with the notes published for that version.
+Every SintBot release from 1.4.1 to 1.6.3, newest first, with the notes published for that version.
 
-[Latest release: 1.6.2](https://sintbot.com/changelog/#v1.6.2)
+[Latest release: 1.6.3](https://sintbot.com/changelog/#v1.6.3)
+
+2026-12-25
+
+### 1.6.3 · Custom model cards pick a model and show usage
+
+- **Custom model cards pick their model**: Once a Custom model card has its endpoint and key, its model and small model are picked from a list of the models the endpoint lists (image, video, speech and embedding models left out), with Custom… for one the list does not have. A group can also pick its own; a group that has not runs the card’s model. When the endpoint lists nothing, the group settings say which model the group picked and offer Back to the card’s model.
+
+- **Custom model cards show usage**: When the endpoint gives its usage in the shape of Claude subscription usage (`/api/oauth/usage`), the card’s line in the library, the overview’s Model usage card and /hud in the group show the 5-hour and 7-day windows with their reset times. An endpoint without it shows no usage as before and is not asked again for six hours.
+
+- **Model lists leave out aliases**: A model the endpoint lists under a name of the form “alias → model” is left out of the lists and out of the count Verify gives; typing the alias in /model in a group stores the model it stands for.
 
 2026-12-25
 
@@ -1958,7 +1968,7 @@ Every SintBot release from 1.4.1 to 1.6.2, newest first, with the notes publishe
 
 - **Incident seal command**: Restart first; for a group that is still paused, stop the service and run sintbot incident seal --group <group ID>. The old records are kept unchanged, the group reopens with new records, and messages left unfinished before the seal are not processed again.
 
-To update, open Settings → Software updates in the console. This page is generated from [CHANGELOG.en.json](https://github.com/sintlab/sintbot/blob/v1.6.2/CHANGELOG.en.json) at the v1.6.2 tag of the public repository.
+To update, open Settings → Software updates in the console. This page is generated from [CHANGELOG.en.json](https://github.com/sintlab/sintbot/blob/v1.6.3/CHANGELOG.en.json) at the v1.6.3 tag of the public repository.
 
 
 # 中文
@@ -1976,7 +1986,7 @@ To update, open Settings → Software updates in the console. This page is gener
 - 安装（终端，需要 Node.js 22 及以上）：`curl -fsSL https://sintbot.com/install.sh | bash`，后续步骤见 https://sintbot.com/zh/guide/install/#terminal
 - 安装（Windows，安装程序）：下载 https://github.com/sintlab/sintbot/releases/download/setup-win-1/SintBot-Setup-x64.exe 后双击运行。安装程序没有代码签名，Windows 提示时点「更多信息」→「仍要运行」。自带 Node.js，不需要管理员权限，装好后在后台运行并打开本机接入页，说明见 https://sintbot.com/zh/guide/install/#windows
 - 安装（Windows，PowerShell，没有 Node.js 22 时自己取一份）：`irm https://sintbot.com/install.ps1 | iex`，装好后在后台运行并打开本机接入页，说明见 https://sintbot.com/zh/guide/install/#windows-terminal
-- 当前版本：服务 1.6.2（npm 包 `sintbot`），桌面版 0.2.4。
+- 当前版本：服务 1.6.3（npm 包 `sintbot`），桌面版 0.2.4。
 - 更新：在控制台「设置 → 软件更新」里完成。
 - 数据：项目、笔记和设置是你自己电脑上的普通文件；聊天平台和模型服务需要联网。
 - 作者和发布方：SintLab。
@@ -2309,7 +2319,7 @@ PowerShell
 
 ### 准备项目所在的 Mac
 
-以下终端步骤对应 **SintBot 1.6.2**，需要 macOS 和 Node.js 22 及以上；缺的 Codex、Claude Code 由接入页自动安装，之后在控制台「模型 · 库」登录其中一个账号，或添加 API Key。可以先使用本机对话，也可连接共 1–32 个项目对话：中国区飞书群、Slack 私信或频道；桌面 App 已自带 Node.js。
+以下终端步骤对应 **SintBot 1.6.3**，需要 macOS 和 Node.js 22 及以上；缺的 Codex、Claude Code 由接入页自动安装，之后在控制台「模型 · 库」登录其中一个账号，或添加 API Key。可以先使用本机对话，也可连接共 1–32 个项目对话：中国区飞书群、Slack 私信或频道；桌面 App 已自带 Node.js。
 
 - 可以先用自动创建的项目目录，也可以选择这台 Mac 上已有的项目。
 - Node.js 版本为 22 或以上。
@@ -2344,7 +2354,7 @@ curl -fsSL https://sintbot.com/install.sh | bash
 
 **安装完成**
 
-看到 `Installed and verified SintBot 1.6.2` 即表示安装完成。接着安装器注册一个后台服务：现在就启动 SintBot，以后每次登录也自动启动，并在浏览器里打开本机接入页。这台 Mac 上已经有用别的方式设置的 SintBot 后台服务时（例如桌面版），保持原样。SintBot 还在终端里前台运行时，先按 Ctrl-C 停掉。
+看到 `Installed and verified SintBot 1.6.3` 即表示安装完成。接着安装器注册一个后台服务：现在就启动 SintBot，以后每次登录也自动启动，并在浏览器里打开本机接入页。这台 Mac 上已经有用别的方式设置的 SintBot 后台服务时（例如桌面版），保持原样。SintBot 还在终端里前台运行时，先按 Ctrl-C 停掉。
 
 ##### 可选：不注册后台服务
 
@@ -2454,7 +2464,7 @@ Terminal
 
 带 `--ui` 启动后，在本机打开 `http://127.0.0.1:4600`，每个项目一页，可以看对话记录、直接发任务、停止任务、给空闲的群开新会话、绑定新群、给群切换模型（任务进行中改的下个任务起生效）、给空闲的群切换项目目录、移除群项目或解散飞书群（项目设置的最后一节），以及添加和设置模型。开启局域网访问前，先在控制台设置里设访问密码。不用控制台也能加群：在配置里加上新群后重启，会自动登记。
 
-型号与思考深度按群选：在侧栏点开这个群，打开右上角的设置，在「模型」一节选后端、型号和思考深度。Codex、Claude 的清单取自本机执行器的实时数据；DeepSeek、GLM、Kimi、MiniMax 的模型卡填好 API Key 后，清单实时取自该家服务。这些模型卡只管连接和 Key，没有型号栏（自定义端点仍要手填型号）；群里没选时用卡上的默认型号。
+型号与思考深度按群选：在侧栏点开这个群，打开右上角的设置，在「模型」一节选后端、型号和思考深度。Codex、Claude 的清单取自本机执行器的实时数据；DeepSeek、GLM、Kimi、MiniMax 的模型卡填好 API Key 后，清单实时取自该家服务。这些模型卡只管连接和 Key，没有型号栏（自定义端点的卡有：从这个地址列出的型号里选，或选「自定义…」手填）；群里没选时用卡上的默认型号。
 
 模型设置分为型号与推理、上下文与压缩、连接与登录；DeepSeek、GLM、Kimi、MiniMax 的卡除 API Key 和名称外，其余都收在「高级」里。Codex 窗口可选执行器默认或自定义，保存时校验已知上限；压缩也只保留默认与自定义，按需显示数值。Codex 使用阈值，Claude Code 使用压缩窗口，实际都可能提前触发。旧显式全局值转为原有模型的独立设置；新添加的 Claude Code 模型默认带 50 万 token 的压缩窗口，Codex 模型使用执行器默认。设置从下轮生效并保留会话；容量详情区分设置值与实际回报。
 
@@ -2615,7 +2625,7 @@ APP
 检查同样的两种宽度后，发更新截图。
 ```
 
-**1.6.2 任务进行中如何补充要求**
+**1.6.3 任务进行中如何补充要求**
 
 直接在项目群发送补充。Claude Code 与 Codex 默认开启忙时跟进，关闭或暂不支持时排队。“已加入”表示模型已读取，执行较长的工具步骤时可能需要等待。
 
@@ -2720,7 +2730,7 @@ Claude Code 群在执行器自报支持压缩时，可在两轮之间整理当�
 
 项目文件保存在本机；群消息和模型请求会使用配置的外部服务，并遵循对应账号的条款和用量限制。
 
-##### 1.6.2 终端安装的启动、停止与升级
+##### 1.6.3 终端安装的启动、停止与升级
 
 一行安装让 SintBot 作为后台服务运行：登录后自动启动，不用开着终端；用 `service status`、`restart`、`stop`、`start` 管理（见安装指南）。用 `--no-service` 安装的在终端前台运行：使用已接入的群时保持启动终端运行，停止时按 Ctrl-C 等待进程退出，日常重启沿用安装指南里的启动命令，不要重复初始化。
 
@@ -3076,7 +3086,7 @@ macOS · Windows · Claude Code · 更新于 2026-12-14
 
 - 能。Claude Code 是编码执行器，模型请求发到哪里，由接口地址和 Key 决定。DeepSeek、智谱 GLM、Kimi、MiniMax 都提供兼容 Anthropic 的接口。
 - 在 SintBot 控制台「模型 · 库」选一家、粘贴自己的 API Key，就能在飞书群或 Slack 里派活，Claude Code 在你的电脑上改代码。不需要 Claude 或 ChatGPT 订阅，也不用登录 Claude 账号。
-- 其他兼容 Anthropic 接口的服务，选「自定义」，自己填地址、Key 和型号。
+- 其他兼容 Anthropic 接口的服务，选「自定义」，自己填地址和 Key，再从这个地址列出的型号里选，或手填型号。
 - 模型费用由你选的服务按它的方式收取；SintBot 免费开源，没有 SintBot 账号。
 
 ### 四家预设
@@ -3211,9 +3221,19 @@ Source: https://sintbot.com/zh/changelog/
 
 ## 每个版本改了什么
 
-SintBot 从 1.4.1 到 1.6.2 的每个版本，新版在前，内容与该版发布的更新说明一致。
+SintBot 从 1.4.1 到 1.6.3 的每个版本，新版在前，内容与该版发布的更新说明一致。
 
-[最新版本 1.6.2](https://sintbot.com/zh/changelog/#v1.6.2)
+[最新版本 1.6.3](https://sintbot.com/zh/changelog/#v1.6.3)
+
+2026-12-25
+
+### 1.6.3 · 自定义模型卡选型号、看用量
+
+- **自定义模型卡可以选型号**: 「自定义」模型卡填好接入地址和 Key 后，型号和小模型改成下拉选择，清单取自这个地址列出的型号（生图、视频、语音、向量这类不列），列表里没有的可以选「自定义…」手填。各群也可以单独选型号，没选的群用卡上的型号。地址列不出型号时，群设置里会写明本群选的是哪个型号，并给出「改回卡上的型号」。
+
+- **自定义模型卡显示用量**: 接入地址按 Claude 订阅用量的格式给出用量（`/api/oauth/usage`）时，模型库里这张卡的额度行、概览「模型额度」卡和群里的 /hud 会显示 5 小时、7 天两个窗口的用量和重置时间。没有这个接口的地址照旧显示不支持，6 小时内不再去问。
+
+- **型号清单不列别名**: 接入地址列出的型号里，显示名写成「别名 → 型号」的不再出现在下拉和「验证」的型号数里；在群里用 /model 打别名，存成它指向的型号。
 
 2026-12-25
 
@@ -3971,4 +3991,4 @@ SintBot 从 1.4.1 到 1.6.2 的每个版本，新版在前，内容与该版发�
 
 - **新增封存命令**: 先重启服务；仍然暂停的群，在服务停止后运行 sintbot incident seal --group 群 ID。原记录原样封存，这个群换一份新记录重新开放，封存前未完成的消息不会再处理。
 
-在控制台「设置 → 软件更新」里升级。本页由公开仓 v1.6.2 标签里的 [CHANGELOG.json](https://github.com/sintlab/sintbot/blob/v1.6.2/CHANGELOG.json) 生成。
+在控制台「设置 → 软件更新」里升级。本页由公开仓 v1.6.3 标签里的 [CHANGELOG.json](https://github.com/sintlab/sintbot/blob/v1.6.3/CHANGELOG.json) 生成。
