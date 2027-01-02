@@ -1006,7 +1006,7 @@ Source: https://sintbot.com/guide/claude-code-codex-chat/
 
 Send a task in a Slack channel or DM, or a Feishu group. SintBot runs Claude Code or Codex on your computer, in the project folder bound to that conversation, and replies in the same place. The project does not need to be on GitHub, and the computer needs no public IP.
 
-macOS · Windows · Claude Code / Codex · Updated December 15, 2026
+macOS · Windows · Claude Code / Codex · Updated January 2, 2027
 
 ### The short answer
 
@@ -1016,7 +1016,7 @@ macOS · Windows · Claude Code / Codex · Updated December 15, 2026
 
 ### Cloud or your own computer
 
-Compared from each product’s documentation, last checked in December 2026:
+Compared from each product’s documentation, last checked in January 2027:
 
 |  | Claude Tag | ChatGPT in Slack | SintBot |
 | --- | --- | --- | --- |
@@ -1024,7 +1024,7 @@ Compared from each product’s documentation, last checked in December 2026:
 | Project files | GitHub repositories granted to the Claude GitHub App | A published, workspace-shared Codex Cloud environment | Any folder on your computer; GitHub is not needed |
 | Where you ask | Slack channels and DMs | Enabled Slack channels | Slack channels and DMs, Feishu groups |
 | Models | Claude | OpenAI models in Codex | Claude through Claude Code, GPT through Codex, and other models through compatible endpoints with your own API key |
-| You need | A Team or Enterprise plan, set up by the organization owner with a Slack admin and a GitHub admin | Workspace admin setup and a shared environment | A computer that stays awake and a Claude or ChatGPT account or a model API key |
+| You need | A Team or Enterprise plan, set up by the organization owner with a Slack admin; a GitHub admin to connect repositories | Workspace admin setup and a shared environment | A computer that stays awake and a Claude or ChatGPT account or a model API key |
 
 Claude Code also has channels, a research preview that relays Telegram, Discord or iMessage to a Claude Code session you keep open on your computer; Slack is not one of them.
 
@@ -3049,7 +3049,7 @@ Source: https://sintbot.com/zh/guide/claude-code-codex-chat/
 
 在飞书群或 Slack 里发任务，SintBot 在你自己的电脑上调用 Claude Code 或 Codex，在这个群绑定的项目目录里工作，进度和结果回到群里。项目不用放到 GitHub，电脑也不需要公网 IP。
 
-macOS · Windows · Claude Code / Codex · 更新于 2026-12-15
+macOS · Windows · Claude Code / Codex · 更新于 2027-01-02
 
 ### 简短回答
 
@@ -3060,7 +3060,7 @@ macOS · Windows · Claude Code / Codex · 更新于 2026-12-15
 
 ### 云端还是本机
 
-Slack 里的 Claude（Claude Tag，2026 年 10 月取代了原来的 Claude Code in Slack）和 ChatGPT 是官方接入，工作都在云端。按各产品文档对比，2026 年 12 月核对：
+Slack 里的 Claude（Claude Tag，2026 年 10 月取代了原来的 Claude Code in Slack）和 ChatGPT 是官方接入，工作都在云端。按各产品文档对比，2027 年 1 月核对：
 
 |  | Slack 里的 Claude / ChatGPT | SintBot |
 | --- | --- | --- |
