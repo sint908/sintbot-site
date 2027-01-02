@@ -48,7 +48,7 @@ Generated from https://sintbot.com/ by scripts/build-zh.mjs — the same facts a
 
 ### What is SintBot?
 
-A coding assistant that connects a project group to Claude Code or Codex on your own machine. Give it tasks in the group, choose the agent and model, and keep project files and saved notes together. How it differs from Claude Tag (which replaced Claude Code in Slack) and Codex Cloud: the comparison.
+A coding assistant that connects a Slack channel or Feishu group to Claude Code or Codex on your own machine. Give it tasks there, choose the agent and model, and keep project files and saved notes together. How it differs from Claude Tag (which replaced Claude Code in Slack) and Codex Cloud: the comparison.
 
 ### Which chat platforms can I use?
 
@@ -72,7 +72,7 @@ Use Claude through Claude Code, GPT through Codex, or add DeepSeek, GLM, Kimi or
 
 ### What stays when I switch models?
 
-Project files and saved shared notes remain. Switching starts a fresh conversation; record decisions and unfinished work in the project so the next agent can read them and continue.
+Project files and saved shared notes always remain. Changing the model or thinking depth within one provider also keeps the conversation; moving to another provider, or between Claude Code and Codex, starts a fresh one. Before that, record decisions and unfinished work in the project so the next agent can read them and continue.
 
 ### Is SintBot free?
 
@@ -126,7 +126,7 @@ SintBot 可接入飞书群、Slack 的频道和私聊。每个群绑定自己的
 
 ### 换模型之后，什么会保留？
 
-项目文件和已保存的共享笔记保留。切换会开启新对话；把决定和待办写进项目，下一位助手即可读取记录，接着推进。
+项目文件和已保存的共享笔记都保留。同一家换型号、调思考深度，接着当前对话；换到另一家，或在 Claude Code 和 Codex 之间切换，会开启新对话。切换前把决定和待办写进项目，下一位助手即可读取记录，接着推进。
 
 ### SintBot 收费吗？
 

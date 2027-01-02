@@ -102,7 +102,7 @@
       <!-- English -->
       <section lang="en">
         <h1>Privacy Policy</h1>
-        <p class="doc__updated">Last updated: December 7, 2026</p>
+        <p class="doc__updated">Last updated: January 2, 2027</p>
 
         <p>SintBot ("we", "us") operates the website <a href="https://sintbot.com/">sintbot.com</a> and publishes two pieces of free software: <code>sintbot</code>, the self-hosted daemon, and <code>cc-bot</code>, the Claude Code plugin. This policy explains what little data the site touches, and what the software does and does not send. We keep it deliberately minimal.</p>
 
@@ -119,17 +119,17 @@
         <p>The <code>cc-bot</code> software runs entirely on your own machine. It does not send your code, credentials, or data to us. It communicates only with the services you configure (such as your Slack or Lark workspace and the AI models you connect).</p>
 
         <h2>The sintbot daemon</h2>
-        <p>The <code>sintbot</code> daemon runs on your own machines. We run no server for it and receive nothing from it: no telemetry, no usage data. Its records — sessions, run logs, usage counters — are written on the machine it runs on and stay there. What leaves that machine goes only to the services you set up: prompts, group messages and the files and command output the model reads go to the model provider you chose for that group (through the <code>claude</code> or <code>codex</code> command-line tools, whose own behavior is up to their providers); messages, files and cards go through your chat platform; quota and balance lookups for the console use the logins or keys already on the machine. Its local console page loads fonts from Google Fonts in the browser that opens it. Outgoing messages are redacted first, masking strings that look like secrets before they reach your workspace.</p>
+        <p>The <code>sintbot</code> daemon runs on your own machines. We run no server for it and receive nothing from it: no telemetry, no usage data. Its records — sessions, run logs, usage counters — are written on the machine it runs on and stay there. What leaves that machine goes only to the services you set up: prompts, group messages and the files and command output the model reads go to the model provider you chose for that group (through the <code>claude</code> or <code>codex</code> command-line tools, whose own behavior is up to their providers); messages, files and cards go through your chat platform; quota, balance and model-list lookups use the logins or keys already on the machine and go to that provider. Its local console page carries its own fonts and loads nothing from other websites. Outgoing messages are redacted first, masking strings that look like secrets before they reach your workspace.</p>
         <p>Your workspace provider and your chosen AI providers handle data under their own privacy policies. Which providers see your data is entirely determined by how you configure the daemon.</p>
 
-        <h2>The install script</h2>
-        <p>If you run <code class="url">https://sintbot.com/install.sh</code>, it downloads packages from the npm registry (or the npmmirror mirror when the official one is unreachable) and, if you agree, Node.js through Homebrew. Those services handle the downloads under their own policies; the script sends nothing to us.</p>
+        <h2>Updates and downloads</h2>
+        <p>About once a day the daemon asks the npm registry (or the npmmirror mirror) for the latest SintBot version number. Upgrading it, and installing or upgrading Claude Code and Codex, downloads packages from npm, from npmmirror, or from the registry you have set for npm. The desktop app for macOS asks GitHub for a newer app shortly after it opens and every six hours after that, and downloads one only when you agree. These requests carry no account, project or usage information; npm, npmmirror and GitHub see what any download shows them, such as your IP address, under their own policies.</p>
+
+        <h2>The installers</h2>
+        <p>The install script for macOS, <code class="url">https://sintbot.com/install.sh</code>, downloads SintBot from the npm registry. The one for Windows, <code class="url">https://sintbot.com/install.ps1</code>, does the same and, when the PC has no Node.js 22, fetches it from nodejs.org or the npmmirror mirror. The Windows installer (<code>SintBot-Setup-x64.exe</code>, downloaded from GitHub) brings its own Node.js and downloads SintBot from npm. None of them sends anything to us.</p>
 
         <h2>Keyword research with the Google Ads API</h2>
         <p>To plan this site’s content and promotion, we use an internal tool, <a href="./keyword-research.html">SintBot Keyword Research</a>, that reads keyword statistics (keyword ideas, search volume, competition and bid ranges) from SintBot’s own Google Ads account through the Google Ads API. It does not access anyone else’s Google account, it collects nothing about visitors to this site or users of the software, and the data it reads is not sold or shared with third parties. Its use of information received from Google APIs adheres to the <a href="https://developers.google.com/terms/api-services-user-data-policy" target="_blank" rel="noopener">Google API Services User Data Policy</a>, including the Limited Use requirements.</p>
-
-        <h2>The desktop pet</h2>
-        <p>The desktop pet mentioned on our site is in development and is not yet released or distributed. It collects nothing today. If and when it ships, this policy will be updated before it is made available.</p>
 
         <h2>Contact</h2>
         <p>Questions about privacy? Email <a href="mailto:support@sintbot.com">support@sintbot.com</a>.</p>
@@ -138,7 +138,7 @@
       <!-- 中文 -->
       <section class="doc__lang" lang="zh">
         <h1>隐私政策</h1>
-        <p class="doc__updated">最后更新：2026 年 12 月 7 日</p>
+        <p class="doc__updated">最后更新：2027 年 1 月 2 日</p>
 
         <p>SintBot（「我们」）运营网站 <a href="https://sintbot.com/">sintbot.com</a>，并发布两个免费软件：自托管守护进程 <code>sintbot</code> 与 Claude Code 插件 <code>cc-bot</code>。本政策说明本站接触到的极少量数据，以及这些软件会与不会发送什么。我们刻意把它做到最简。</p>
 
@@ -155,17 +155,17 @@
         <p><code>cc-bot</code> 软件完全运行在你自己的机器上，不会把你的代码、凭证或数据传给我们。它只与你自己配置的服务通信（比如你的 Slack / 飞书 workspace 和你接入的 AI 模型）。</p>
 
         <h2>sintbot 守护进程</h2>
-        <p><code>sintbot</code> 守护进程运行在你自己的机器上。我们没有为它运行任何服务器，也不从它接收任何东西：没有遥测、没有使用数据。它产生的记录——会话、运行日志、用量计数——写在它所运行的那台机器上并留在那里。会离开这台机器的只发往你自己设置的服务：每一轮的提示词、群消息以及模型读到的文件与命令输出，经 <code>claude</code> 或 <code>codex</code> 命令行发给你给这个群选的模型服务商（这两个命令行自身的行为由其提供方决定）；消息、文件与卡片经你的聊天平台收发；控制台查询额度与余额时，用的是这台机器上已有的登录态或 key。它的本地控制台页面会在打开它的浏览器里从 Google Fonts 加载字体。出站消息会先经过脱敏，把疑似密钥的字符串遮掉，再发进你的 workspace。</p>
+        <p><code>sintbot</code> 守护进程运行在你自己的机器上。我们没有为它运行任何服务器，也不从它接收任何东西：没有遥测、没有使用数据。它产生的记录——会话、运行日志、用量计数——写在它所运行的那台机器上并留在那里。会离开这台机器的只发往你自己设置的服务：每一轮的提示词、群消息以及模型读到的文件与命令输出，经 <code>claude</code> 或 <code>codex</code> 命令行发给你给这个群选的模型服务商（这两个命令行自身的行为由其提供方决定）；消息、文件与卡片经你的聊天平台收发；查询额度、余额和型号清单时，用这台机器上已有的登录态或 key，直接问对应的服务商。它的本地控制台页面自带字体，不从别的网站加载任何东西。出站消息会先经过脱敏，把疑似密钥的字符串遮掉，再发进你的 workspace。</p>
         <p>你的 workspace 服务商与你选用的 AI 服务商，按它们各自的隐私政策处理数据。哪些服务商会看到你的数据，完全由你如何配置这个守护进程决定。</p>
 
-        <h2>一键安装脚本</h2>
-        <p>如果你运行 <code class="url">https://sintbot.com/install.sh</code>，它会从 npm 官方源（官方源连不上时从国内镜像 npmmirror）下载软件包，经你同意后还会通过 Homebrew 安装 Node.js。这些下载由相应服务按它们自己的政策处理；脚本不会向我们发送任何东西。</p>
+        <h2>更新和下载</h2>
+        <p>守护进程大约每天向 npm 官方源（连不上时向国内镜像 npmmirror）问一次 SintBot 的最新版本号。升级 SintBot，安装或升级 Claude Code 和 Codex 时，从 npm、npmmirror 或你给 npm 配的源下载软件包。macOS 桌面 App 打开后不久、之后每六小时向 GitHub 查一次新版 App，你同意后才下载。这些请求不带账号、项目或使用信息；npm、npmmirror 和 GitHub 能看到任何下载都会带上的信息（比如 IP 地址），按它们自己的政策处理。</p>
+
+        <h2>安装程序和安装脚本</h2>
+        <p>macOS 的安装脚本 <code class="url">https://sintbot.com/install.sh</code> 从 npm 官方源下载 SintBot。Windows 的安装脚本 <code class="url">https://sintbot.com/install.ps1</code> 也一样，电脑上没有 Node.js 22 时，还会从 nodejs.org 或国内镜像 npmmirror 取一份。Windows 安装程序（<code>SintBot-Setup-x64.exe</code>，从 GitHub 下载）自带 Node.js，从 npm 下载 SintBot。它们都不会向我们发送任何东西。</p>
 
         <h2>用 Google Ads API 做关键词调研</h2>
         <p>为了规划本站的内容和推广，我们使用一个内部工具<a href="./keyword-research.html">「SintBot 关键词调研」</a>，通过 Google Ads API 从 SintBot 自己的 Google Ads 账号读取关键词统计数据（关键词建议、搜索量、竞争程度和出价区间）。它不访问任何其他人的 Google 账号，不收集本站访客或软件用户的任何信息，读到的数据不出售、也不分享给第三方。它使用从 Google API 获得的信息遵守 <a href="https://developers.google.com/terms/api-services-user-data-policy" target="_blank" rel="noopener">Google API 服务用户数据政策</a>，包括其中的「有限使用」要求。</p>
-
-        <h2>桌宠</h2>
-        <p>本站提到的桌宠仍在研发中，尚未发布、也未对外分发，目前不收集任何数据。若将来上线，我们会在它对外提供之前先更新本政策。</p>
 
         <h2>联系</h2>
         <p>有隐私方面的问题？请写信至 <a href="mailto:support@sintbot.com">support@sintbot.com</a>。</p>

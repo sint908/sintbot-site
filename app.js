@@ -26,7 +26,7 @@
   "features.kicker": {"en": "MORE THAN A CHAT REPLY", "zh": "从对话到完整的工作流程"},
   "features.h": {"en": "Code, design and manage<br><em>in one project</em>", "zh": "<span class=\"zh-title-line\">代码、设计与项目管理</span><span class=\"zh-title-line\"><em>同一套工作流</em></span>"},
   "features.lede": {"en": "Connect the channels, tools and routines your team uses, with the project as the shared context.", "zh": "把团队的聊天平台、设计工具和日常任务接到一起，围绕同一个项目持续协作。"},
-  "features.1.h": {"en": "Your project groups, connected", "zh": "接入团队的项目群"},
+  "features.1.h": {"en": "Your channels, connected", "zh": "接入团队的项目群"},
   "features.1.p": {"en": "Work from your existing group chats through outbound long connections. Share files and images, and see task progress and results in the conversation.", "zh": "通过长连接接入现有群聊，免公网 IP。在对话里发图、传文件，查看任务进度与结果。"},
   "features.1.feishu": {"en": "Feishu", "zh": "飞书"},
   "features.1.slack": {"en": "Slack", "zh": "Slack"},
@@ -35,12 +35,12 @@
   "features.3.h": {"en": "One console for your projects", "zh": "一个控制台管理所有群"},
   "features.3.p": {"en": "Review group activity, running tasks and queues in one place. Configure models, permissions and plugins for each project.", "zh": "集中查看各群忙闲、实时活动、运行任务和消息队列；按项目管理模型、权限与插件，随时查看进度或停止任务。"},
   "features.4.h": {"en": "Schedule routine tasks", "zh": "定时提醒与自动任务"},
-  "features.4.p": {"en": "Schedule one-off or recurring reminders, agent tasks and scripts. Have checks and reports return to the project group at the right time.", "zh": "安排一次性或周期性的提醒、助手任务和脚本，让日常检查、数据汇总和报告按时回到项目群。"},
+  "features.4.p": {"en": "Schedule one-off or recurring reminders, agent tasks and scripts. Have checks and reports return to the channel at the right time.", "zh": "安排一次性或周期性的提醒、助手任务和脚本，让日常检查、数据汇总和报告按时回到项目群。"},
   "features.5.h": {"en": "Permissions for each group", "zh": "权限按群配置"},
   "features.5.p": {"en": "Choose read-only, developer or full-trust permissions and configure allowed tools. Mask secrets in outgoing messages and manage personal-data handling per group.", "zh": "按群选择只读、开发或全信任权限，配置允许使用的工具。消息发出前遮盖密钥，个人信息的处理方式按群设置。"},
   "features.6.h": {"en": "Take over for sign-in", "zh": "登录时接管浏览器"},
   "features.6.p": {"en": "When a browser task needs sign-in or verification, open its takeover card on your phone or computer. Complete the step yourself, then let the agent continue.", "zh": "浏览器任务遇到登录或验证时，群里会给出页面截图和接管入口。用手机或电脑完成操作后，助手沿用登录状态继续工作。"},
-  "flow.ui.task": {"en": "Project group · example", "zh": "项目群 · 示例"},
+  "flow.ui.task": {"en": "Project channel · example", "zh": "项目群 · 示例"},
   "flow.ui.ask": {"en": "Update the homepage. Keep the current look.", "zh": "调整首页，沿用现在的视觉风格。"},
   "flow.ui.context": {"en": "Reference attached", "zh": "已附参考图"},
   "flow.ui.received": {"en": "Working in this project", "zh": "正在项目中处理"},
@@ -58,7 +58,7 @@
     "zh": "SintBot 是跑在你本地电脑上的免费开源 AI 助理：在飞书或 Slack 里交代一句，本机的 Claude Code / Codex 就开工。一个人用或进项目群都行，模型可选 GPT、Claude、GLM、DeepSeek、MiniMax、Kimi，项目文件与共享记忆留在本机。"
   },
   "meta.ogAlt": {
-    "en": "SintBot — project groups, Claude Code and Codex, local project files",
+    "en": "SintBot — project channels, Claude Code and Codex, local project files",
     "zh": "SintBot｜飞书、Slack × Claude Code / Codex，项目记忆延续"
   },
   "nav.platforms": {
@@ -74,7 +74,7 @@
     "zh": "常见问题"
   },
   "hero.eyebrow": {
-    "en": "One project group. Your choice of model.",
+    "en": "One channel per project. Your choice of model.",
     "zh": "一群一项目，模型由你选择"
   },
   "hero.titleEn": {
@@ -82,7 +82,7 @@
     "zh": "<span class=\"zh-title-line hero__lead\">把你的</span><span class=\"zh-title-line hero__main\"><span class=\"zh-latin\">Agents</span><svg class=\"hero__spark\" aria-hidden=\"true\"><use href=\"#i-spark\"/></svg></span><span class=\"zh-title-line hero__tail\">接进项目群</span>"
   },
   "hero.lede": {
-    "en": "A free, open-source personal AI agent on your own computer. Message it in Slack or Feishu and it puts Claude Code or Codex to work: your assistant when you are on your own, the team's teammate in a channel or project group. Choose GPT, Claude, GLM, DeepSeek, MiniMax or Kimi. Your files and project memory stay on your machine.",
+    "en": "A free, open-source personal AI agent on your own computer. Message it in Slack or Feishu and it puts Claude Code or Codex to work: your assistant when you are on your own, the team's teammate in a shared channel. Choose GPT, Claude, GLM, DeepSeek, MiniMax or Kimi. Your files and project memory stay on your machine.",
     "zh": "跑在你本地电脑上的免费开源 AI 助理。在飞书或 Slack 里交代一句，它就让 Claude Code 或 Codex 开工：一个人用是助理，进了项目群是团队的同事。GPT、Claude、GLM、DeepSeek、MiniMax、Kimi，按任务选择。项目文件与写下的记忆，留在自己的机器上。"
   },
   "hero.cta.primary": {
@@ -174,8 +174,8 @@
     "zh": "启动并验证消息"
   },
   "install.4.after": {
-    "en": "After setup completes, the service starts and the console opens. Keep the terminal open and verify one read-only reply in the new group.",
-    "zh": "接入完成后服务启动，页面切到控制台。保持终端开启，在新群验证一条只读答复。"
+    "en": "After setup completes, the console opens and SintBot keeps running in the background, also after you log in again. Check one read-only reply in the new conversation.",
+    "zh": "接入完成后页面切到控制台，SintBot 在后台一直运行，以后登录也自动启动。在新群验证一条只读答复。"
   },
   "faq.kicker": {
     "en": "A FEW GOOD QUESTIONS",
@@ -190,7 +190,7 @@
     "zh": "SintBot 是什么？"
   },
   "faq.1.a": {
-    "en": "A coding assistant that connects a project group to Claude Code or Codex on your own machine. Give it tasks in the group, choose the agent and model, and keep project files and saved notes together. How it differs from Claude Tag (which replaced Claude Code in Slack) and Codex Cloud: <a href=\"/guide/claude-code-codex-chat/\">the comparison</a>.",
+    "en": "A coding assistant that connects a Slack channel or Feishu group to Claude Code or Codex on your own machine. Give it tasks there, choose the agent and model, and keep project files and saved notes together. How it differs from Claude Tag (which replaced Claude Code in Slack) and Codex Cloud: <a href=\"/guide/claude-code-codex-chat/\">the comparison</a>.",
     "zh": "把项目群连接到自己机器上的 Claude Code 或 Codex 的编码助手。在群里派活，按任务选择执行器与模型，让代码、素材和已保存的项目记忆留在同一个项目里。和官方的 Slack、云端方案有什么不同，见<a href=\"/zh/guide/claude-code-codex-chat/\">这篇对比</a>。"
   },
   "faq.9.q": {
@@ -239,7 +239,7 @@
     "zh": "免费开源。选好编码助手，带着项目一起往前走。"
   },
   "foot.tag": {
-    "en": "Project groups · Claude Code & Codex · Switchable models",
+    "en": "Project channels · Claude Code & Codex · Switchable models",
     "zh": "项目群驱动 · Claude Code 与 Codex · 模型可切换"
   },
   "foot.by": {
@@ -330,8 +330,8 @@
     "zh": "群里就能切"
   },
   "models.1.body": {
-    "en": "Choose a configured model in the group for the next turn. Switching starts a fresh conversation; project files and saved memory remain.",
-    "zh": "在群里选择已配置的模型，让下一轮用它开工。切换会开启新对话，项目文件和已保存的记忆保留。"
+    "en": "Choose a configured model in the chat for the next task. Another model from the same provider keeps the conversation; another provider starts a fresh one. Project files and saved notes remain.",
+    "zh": "在群里选择已配置的模型，下个任务起用它开工。同一家换型号接着当前对话，换到另一家会开启新对话，项目文件和已保存的记忆都保留。"
   },
   "models.2.title": {
     "en": "Choose a model for each project",
@@ -346,7 +346,7 @@
     "zh": "记忆比模型活得久"
   },
   "models.3.body": {
-    "en": "Keep project conventions, decisions and unfinished work in local shared files such as <code>CLAUDE.md</code> and <code>AGENTS.md</code>. After switching models, a fresh conversation can read those notes and continue.",
+    "en": "Keep project conventions, decisions and unfinished work in local shared files such as <code>CLAUDE.md</code> and <code>AGENTS.md</code>. After you switch providers, the fresh conversation can read those notes and continue.",
     "zh": "把项目约定、决定和未完成事项写进 <code>CLAUDE.md</code>、<code>AGENTS.md</code> 等共享文件，留在本地。换模型后，新对话可以读取这些记录继续工作。"
   },
   "faq.7.q": {
@@ -362,8 +362,8 @@
     "zh": "换模型之后，什么会保留？"
   },
   "faq.8.a": {
-    "en": "Project files and saved shared notes remain. Switching starts a fresh conversation; record decisions and unfinished work in the project so the next agent can read them and continue.",
-    "zh": "项目文件和已保存的共享笔记保留。切换会开启新对话；把决定和待办写进项目，下一位助手即可读取记录，接着推进。"
+    "en": "Project files and saved shared notes always remain. Changing the model or thinking depth within one provider also keeps the conversation; moving to another provider, or between Claude Code and Codex, starts a fresh one. Before that, record decisions and unfinished work in the project so the next agent can read them and continue.",
+    "zh": "项目文件和已保存的共享笔记都保留。同一家换型号、调思考深度，接着当前对话；换到另一家，或在 Claude Code 和 Codex 之间切换，会开启新对话。切换前把决定和待办写进项目，下一位助手即可读取记录，接着推进。"
   },
   "hero.cta.install": {
     "en": "Install SintBot",

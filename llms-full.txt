@@ -24,7 +24,7 @@ Generated from https://sintbot.com/ and its guide pages by scripts/build-zh.mjs,
 
 ### What is SintBot?
 
-A coding assistant that connects a project group to Claude Code or Codex on your own machine. Give it tasks in the group, choose the agent and model, and keep project files and saved notes together. How it differs from Claude Tag (which replaced Claude Code in Slack) and Codex Cloud: the comparison.
+A coding assistant that connects a Slack channel or Feishu group to Claude Code or Codex on your own machine. Give it tasks there, choose the agent and model, and keep project files and saved notes together. How it differs from Claude Tag (which replaced Claude Code in Slack) and Codex Cloud: the comparison.
 
 ### Which chat platforms can I use?
 
@@ -48,7 +48,7 @@ Use Claude through Claude Code, GPT through Codex, or add DeepSeek, GLM, Kimi or
 
 ### What stays when I switch models?
 
-Project files and saved shared notes remain. Switching starts a fresh conversation; record decisions and unfinished work in the project so the next agent can read them and continue.
+Project files and saved shared notes always remain. Changing the model or thinking depth within one provider also keeps the conversation; moving to another provider, or between Claude Code and Codex, starts a fresh one. Before that, record decisions and unfinished work in the project so the next agent can read them and continue.
 
 ### Is SintBot free?
 
@@ -149,7 +149,7 @@ If this Mac reaches Slack only through a proxy (for example on mainland-China ne
 
 When setup shows “Waiting for your message…”, select “Open the bot in Slack” and send it any message within 10 minutes. To use a channel instead, invite the bot with `/invite @your-bot-name` and @mention it there.
 
-SintBot binds that conversation to the project, the bot replies “已连接项目 …” (project connected) and setup opens the console.
+SintBot binds that conversation to the project, the bot replies “Connected to project …” and setup opens the console.
 
 #### 04 Send your first task
 
@@ -177,7 +177,7 @@ Create the app by hand: at api.slack.com/apps choose Create New App → From a m
 
 ##### No reply to your message?
 
-In a channel, @mention the bot and check it was invited; when SintBot says the bot is not in the channel, send `/invite @your-bot-name` there, and invite it again after reinstalling the app. Check the connection status under Settings → Slack: if it shows Disconnected, check the network or proxy; if it shows a failed connection, a token was revoked or the app was removed (shown within about 5 minutes), so connect again with new tokens. If this Mac reaches Slack only through a proxy, enter it under “Proxy” in the Slack step of setup and try again; for an installation already in use, set `proxy` in the configuration file (for example `{"https": "http://127.0.0.1:7890"}`) and restart the service. Make sure no other SintBot uses the same app: Slack hands each message to only one of an app’s connections. If another machine seems to be using it, the Slack connection in the console turns yellow with a warning. If more than 10 minutes passed during setup without a message, select Retry on the setup page.
+In a channel, @mention the bot and check it was invited; when SintBot says the bot is not in the channel, send `/invite @your-bot-name` there, and invite it again after reinstalling the app. Check the connection status under Settings → Slack: if it shows Disconnected, check the network or proxy; if it shows a failed connection, a token was revoked or the app was removed (shown within about 5 minutes), so connect again with new tokens. If this Mac reaches Slack only through a proxy, enter it under “Proxy” in the Slack step of setup and try again; for an installation already in use, set the network proxy under Settings → General in the console and restart the service. Make sure no other SintBot uses the same app: Slack hands each message to only one of an app’s connections. If another machine seems to be using it, the Slack connection in the console turns yellow with a warning. If more than 10 minutes passed during setup without a message, select Retry on the setup page.
 
 ### Connect your project to Feishu
 
@@ -583,7 +583,7 @@ Your first message
 Read the first line of this project’s README and reply with that line. Do not change any files.
 ```
 
-1. **Send the request**Write it in the configured project group. If your setup requires mentions, mention the bot.
+1. **Send the request**Write it in the channel or group bound to the project. If your setup requires mentions, mention the bot.
 2. **Follow the response**SintBot works in the bound project directory and returns progress and the final reply to the same conversation.
 3. **Check the result**Compare the reply with your README. This checks the full path from group message to agent and back.
 
@@ -636,7 +636,7 @@ Send an updated screenshot after checking the same two widths.
 
 **While a task is running in 1.6.8**
 
-Send additional instructions directly in the project group. Busy follow-ups are on by default for Claude Code and Codex; they queue when disabled or unavailable. “Joined” means the model has read the message, and long-running tools can delay that step.
+Send additional instructions directly in the same conversation. Busy follow-ups are on by default for Claude Code and Codex; they queue when disabled or unavailable. “Joined” means the model has read the message, and long-running tools can delay that step.
 
 Writing in the box on a project’s page in the console also works while a group is busy. It follows the group’s follow-up setting: the message waits for model reading or joins the queue. “Accepted” does not yet confirm that the model has read it. Start a new session only after the group is idle; a model change made while it is busy applies from its next task.
 
@@ -705,6 +705,8 @@ Name the page or component, specify what to preserve and ask for desktop and pho
 
 State the image’s purpose and the changes you want. When the existing image matters, provide it as the reference and identify the parts to keep.
 
+From 1.6.7, SintBot can make and change pictures itself when the project runs on a Claude Code model card whose endpoint also offers the OpenAI image interface (its model list has gpt-image models). The original is saved in the project’s `generated/` folder and posted to the chat. With other models, what you get depends on the tools the coding agent has.
+
 ##### Review an annotated design
 
 Attach an annotated screenshot to the group and keep revisions in the project. Refer to a specific image or comment when requesting the next version.
@@ -723,9 +725,9 @@ Open SintBot from Applications or the menu bar. Closing the window keeps the ser
 
 Keep a clear boundary between the project, the people giving it work and the permissions available to the agent.
 
-#### Project groups
+#### Channels and groups
 
-Each group is bound to its project. The console overview has a table with one row per project: state, model, context, access and scheduled tasks. A project’s page shows its conversation, with a running task’s answer appearing part by part as it is written; under it, as on the Feishu reply card, what it is doing now, the main agent and each subagent (model, what it is on, how long it has run), and a note when it has been quiet for a while. Once it is done, open “Process” to see every step, each subagent and the tools it used. Files the bot sent to the group and project files its answer names are listed under the answer: videos and audio play in place, documents download, and on this computer you can show them in Finder. Select part of an answer or a message and click “Quote” to take it into your next message; the quote key under an answer quotes all of it (the first 1,000 characters of a long one). A file over 25 MB cannot be attached: put it in the project folder and write its path in your message. New chat, Pause, Stop and the settings sit at the top right.
+Each one is bound to its project. The console overview has a table with one row per project: state, model, context, access and scheduled tasks. A project’s page shows its conversation, with a running task’s answer appearing part by part as it is written; under it, as on the Feishu reply card, what it is doing now, the main agent and each subagent (model, what it is on, how long it has run), and a note when it has been quiet for a while. Once it is done, open “Process” to see every step, each subagent and the tools it used. Files the bot sent to the group and project files its answer names are listed under the answer: videos and audio play in place, documents download, and on this computer you can show them in Finder. Select part of an answer or a message and click “Quote” to take it into your next message; the quote key under an answer quotes all of it (the first 1,000 characters of a long one). A file over 25 MB cannot be attached: put it in the project folder and write its path in your message. New chat, Pause, Stop and the settings sit at the top right.
 
 #### Permissions
 
@@ -766,7 +768,7 @@ Source: https://sintbot.com/guide/slack/
 
 Send a task in a Slack DM or @mention the bot in a channel. SintBot runs Claude Code or Codex in the project folder on your computer and sends the answer back. A channel reply stays in the task’s thread.
 
-macOS · Windows · Claude Code / Codex · Updated December 14, 2026
+macOS · Windows · Claude Code / Codex · Updated January 2, 2027
 
 ### Before you start
 
@@ -805,7 +807,7 @@ If this computer reaches Slack only through a proxy (for example on mainland-Chi
 
 When setup shows “Waiting for your message…”, select “Open the bot in Slack” and send it any message within 10 minutes. To use a channel instead, invite the bot with `/invite @your-bot-name` and @mention it there.
 
-SintBot binds that conversation to the project, the bot replies “已连接项目 …” (project connected) and setup opens the console.
+SintBot binds that conversation to the project, the bot replies “Connected to project …” and setup opens the console.
 
 #### 04 Send your first task
 
@@ -833,7 +835,7 @@ Create the app by hand: at api.slack.com/apps choose Create New App → From a m
 
 ##### No reply to your message?
 
-In a channel, @mention the bot and check it was invited; when SintBot says the bot is not in the channel, send `/invite @your-bot-name` there, and invite it again after reinstalling the app. Check the connection status under Settings → Slack: if it shows Disconnected, check the network or proxy; if it shows a failed connection, a token was revoked or the app was removed (shown within about 5 minutes), so connect again with new tokens. If this computer reaches Slack only through a proxy, enter it under “Proxy” in the Slack step of setup and try again; for an installation already in use, set `proxy` in the configuration file (for example `{"https": "http://127.0.0.1:7890"}`) and restart the service. Make sure no other SintBot uses the same app: Slack hands each message to only one of an app’s connections. If another machine seems to be using it, the Slack connection in the console turns yellow with a warning. If more than 10 minutes passed during setup without a message, select Retry on the setup page.
+In a channel, @mention the bot and check it was invited; when SintBot says the bot is not in the channel, send `/invite @your-bot-name` there, and invite it again after reinstalling the app. Check the connection status under Settings → Slack: if it shows Disconnected, check the network or proxy; if it shows a failed connection, a token was revoked or the app was removed (shown within about 5 minutes), so connect again with new tokens. If this computer reaches Slack only through a proxy, enter it under “Proxy” in the Slack step of setup and try again; for an installation already in use, set the network proxy under Settings → General in the console and restart the service. Make sure no other SintBot uses the same app: Slack hands each message to only one of an app’s connections. If another machine seems to be using it, the Slack connection in the console turns yellow with a warning. If more than 10 minutes passed during setup without a message, select Retry on the setup page.
 
 ### Verify your first real task
 
@@ -2069,7 +2071,7 @@ SintBot 可接入飞书群、Slack 的频道和私聊。每个群绑定自己的
 
 ### 换模型之后，什么会保留？
 
-项目文件和已保存的共享笔记保留。切换会开启新对话；把决定和待办写进项目，下一位助手即可读取记录，接着推进。
+项目文件和已保存的共享笔记都保留。同一家换型号、调思考深度，接着当前对话；换到另一家，或在 Claude Code 和 Codex 之间切换，会开启新对话。切换前把决定和待办写进项目，下一位助手即可读取记录，接着推进。
 
 ### SintBot 收费吗？
 
@@ -2223,7 +2225,7 @@ SintBot 会继续创建应用、检查权限、建立项目群并保存配置。
 
 接入页显示「等待你的消息…」时，点「在 Slack 里打开机器人」，在 10 分钟内给它发任意一句话。想用频道：先用 `/invite @机器人名` 把它请进频道，再在频道里 @它。
 
-SintBot 把这个会话绑定到项目，机器人回复「已连接项目 …」，接入页随后打开控制台。
+SintBot 把这个会话绑定到项目，机器人回复「Connected to project …」（已连接项目；机器人在 Slack 里的提示默认是英文），接入页随后打开控制台。
 
 #### 04 发第一条任务
 
@@ -2251,7 +2253,7 @@ SintBot 把这个会话绑定到项目，机器人回复「已连接项目 …�
 
 ##### 发了消息没有回复？
 
-在频道里要 @机器人，并确认已经把它请进频道；提示机器人还不在频道里时，在那个频道里发 `/invite @机器人名`，重装应用后也要重新邀请。到「设置 → Slack」看连接状态：显示连接中断时检查网络或代理；显示连接失败说明令牌已被撤销或应用已被移除（最多约 5 分钟后显示），需要用新令牌重新接入。这台 Mac 要经代理才能访问 Slack 时（例如中国大陆网络），在接入页 Slack 步骤的「代理」里填上地址再试；已经在用的安装，在配置文件里设置 `proxy`（如 `{"https": "http://127.0.0.1:7890"}`）后重启服务。确认没有另一台 SintBot 在用同一个应用：Slack 把每条消息只交给应用的其中一条连接。控制台发现可能有另一台机器在用这个应用时，Slack 连接会标黄提示。接入时超过 10 分钟没发消息，在接入页点「重试」。
+在频道里要 @机器人，并确认已经把它请进频道；提示机器人还不在频道里时，在那个频道里发 `/invite @机器人名`，重装应用后也要重新邀请。到「设置 → Slack」看连接状态：显示连接中断时检查网络或代理；显示连接失败说明令牌已被撤销或应用已被移除（最多约 5 分钟后显示），需要用新令牌重新接入。这台 Mac 要经代理才能访问 Slack 时（例如中国大陆网络），在接入页 Slack 步骤的「代理」里填上地址再试；已经在用的安装，在控制台「设置 → 通用设置」里填网络代理，重启服务后生效。确认没有另一台 SintBot 在用同一个应用：Slack 把每条消息只交给应用的其中一条连接。控制台发现可能有另一台机器在用这个应用时，Slack 连接会标黄提示。接入时超过 10 分钟没发消息，在接入页点「重试」。
 
 ### 在 Windows 上安装
 
@@ -2746,6 +2748,8 @@ Claude Code 群在执行器自报支持压缩时，可在两轮之间整理当�
 
 说明用途与修改要求。原图内容很重要时，把它作为参考附件，并指出主体、构图或配色中需要保留的部分。
 
+1.6.7 起，项目用的是 Claude Code 模型卡、接入地址又提供 OpenAI 图像接口（型号清单里有 gpt-image）时，SintBot 自己就能出图、改图：原图存进项目的 `generated/` 文件夹，并发到对话里。用其他模型时，能不能出图取决于编码助手自己的工具。
+
 ##### 用标注图评审
 
 把标注好的截图发到群里，将迭代稿保存在项目中。需要新版时，指向具体图片或评论，让修改要求有明确落点。
@@ -2807,7 +2811,7 @@ Source: https://sintbot.com/zh/guide/slack/
 
 在 Slack 私聊里发任务，或在频道中 @ 机器人。SintBot 调用你电脑上的 Claude Code 或 Codex，在绑定的项目目录工作，再将结果回复到会话；频道任务在对应线程回复。
 
-macOS · Windows · Claude Code / Codex · 更新于 2026-12-14
+macOS · Windows · Claude Code / Codex · 更新于 2027-01-02
 
 ### 开始之前
 
@@ -2846,7 +2850,7 @@ SLACK · 私聊与频道
 
 接入页显示「等待你的消息…」时，点「在 Slack 里打开机器人」，在 10 分钟内给它发任意一句话。想用频道：先用 `/invite @机器人名` 把它请进频道，再在频道里 @它。
 
-SintBot 把这个会话绑定到项目，机器人回复「已连接项目 …」，接入页随后打开控制台。
+SintBot 把这个会话绑定到项目，机器人回复「Connected to project …」（已连接项目；机器人在 Slack 里的提示默认是英文），接入页随后打开控制台。
 
 #### 04 发第一条任务
 
@@ -2874,7 +2878,7 @@ SintBot 把这个会话绑定到项目，机器人回复「已连接项目 …�
 
 ##### 发了消息没有回复？
 
-在频道里要 @机器人，并确认已经把它请进频道；提示机器人还不在频道里时，在那个频道里发 `/invite @机器人名`，重装应用后也要重新邀请。到「设置 → Slack」看连接状态：显示连接中断时检查网络或代理；显示连接失败说明令牌已被撤销或应用已被移除（最多约 5 分钟后显示），需要用新令牌重新接入。这台电脑要经代理才能访问 Slack 时（例如中国大陆网络），在接入页 Slack 步骤的「代理」里填上地址再试；已经在用的安装，在配置文件里设置 `proxy`（如 `{"https": "http://127.0.0.1:7890"}`）后重启服务。确认没有另一台 SintBot 在用同一个应用：Slack 把每条消息只交给应用的其中一条连接。控制台发现可能有另一台机器在用这个应用时，Slack 连接会标黄提示。接入时超过 10 分钟没发消息，在接入页点「重试」。
+在频道里要 @机器人，并确认已经把它请进频道；提示机器人还不在频道里时，在那个频道里发 `/invite @机器人名`，重装应用后也要重新邀请。到「设置 → Slack」看连接状态：显示连接中断时检查网络或代理；显示连接失败说明令牌已被撤销或应用已被移除（最多约 5 分钟后显示），需要用新令牌重新接入。这台电脑要经代理才能访问 Slack 时（例如中国大陆网络），在接入页 Slack 步骤的「代理」里填上地址再试；已经在用的安装，在控制台「设置 → 通用设置」里填网络代理，重启服务后生效。确认没有另一台 SintBot 在用同一个应用：Slack 把每条消息只交给应用的其中一条连接。控制台发现可能有另一台机器在用这个应用时，Slack 连接会标黄提示。接入时超过 10 分钟没发消息，在接入页点「重试」。
 
 ### 验证第一条真实任务
 
